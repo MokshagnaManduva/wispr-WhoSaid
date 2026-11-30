@@ -68,6 +68,17 @@ def exists(demo_id: str) -> bool:
     return (demo_id == "clinic" and available()) or _sample(demo_id) is not None
 
 
+def _title(demo_id: str) -> str:
+    return _meta()["title"] if demo_id == "clinic" else f"{_sample(demo_id)['title']} (demo)"
+
+
+def existing(demo_id: str) -> int | None:
+    """The copy of this demo that's already open (so tapping a demo again doesn't make a duplicate)."""
+    row = db.row("SELECT id FROM recordings WHERE is_demo = 1 AND title = ? AND status != 'error'"
+                 " ORDER BY id DESC LIMIT 1", _title(demo_id))
+    return row["id"] if row else None
+
+
 def create_recording(demo_id: str = "clinic") -> int:
     if demo_id == "clinic":
         meta, src = _meta(), config.DEMO_DIR / "conversation.wav"

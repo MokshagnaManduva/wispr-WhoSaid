@@ -211,6 +211,8 @@ def load_demo(body: DemoBody | None = None):
     demo_id = (body.id if body else "clinic") or "clinic"
     if not demo.exists(demo_id):
         raise HTTPException(404, "That demo isn't available")
+    if (already := demo.existing(demo_id)) is not None:
+        return {"id": already}
     if guard.queue_full():
         raise HTTPException(503, "WhoSaid is busy with other recordings. Please try again in a few minutes.")
     rec_id = demo.create_recording(demo_id)
