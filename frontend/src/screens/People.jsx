@@ -25,7 +25,7 @@ export default function People({ startAdding }) {
   const load = () => api.people().then(setPeople).catch(() => {})
   useEffect(() => { load() }, [])
   useEffect(() => {
-    if (startAdding) startFlow()
+    if (startAdding && !api.static) startFlow()
     return () => { v.cancelFlow(); clearInterval(timerRef.current); recRef.current?.cancel() }
   }, [startAdding]) // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -101,7 +101,12 @@ export default function People({ startAdding }) {
       <p className="muted">Register a voice once and WhoSaid names that person automatically in every conversation.
         Only a voiceprint is kept, not the recording.</p>
 
-      {!step && <button className="btn primary big" onClick={startFlow}>+ Add a person</button>}
+      {!step && !api.static && <button className="btn primary big" onClick={startFlow}>+ Add a person</button>}
+      {api.static && (
+        <div className="note">Adding a new voice needs the full app (<code>docker compose up</code> from
+          {' '}<a href="https://github.com/MokshagnaManduva/wispr-WhoSaid" target="_blank" rel="noreferrer">GitHub</a>).
+          In this online demo, voices you name in a conversation are added here.</div>
+      )}
 
       {step && step !== 'done' && (
         <section className="enrol">

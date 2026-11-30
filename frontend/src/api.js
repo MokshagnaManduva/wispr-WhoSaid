@@ -1,4 +1,6 @@
-// Thin wrapper over the WhoSaid backend.
+// Thin wrapper over the WhoSaid backend. The browser-only build (VITE_STATIC) swaps in staticApi.js.
+import { staticApi } from './staticApi.js'
+
 async function call(method, url, body) {
   const opts = { method, headers: {} }
   if (body instanceof FormData) opts.body = body
@@ -24,7 +26,8 @@ function audioForm(blob, fields = {}) {
   return fd
 }
 
-export const api = {
+const serverApi = {
+  static: false,
   status: () => call('GET', '/api/status'),
   people: () => call('GET', '/api/people'),
   registerPerson: (name, blob) => call('POST', '/api/people', audioForm(blob, { name, consent: 'true' })),
@@ -48,15 +51,35 @@ export const api = {
   clipUrl: (id, start, end) => `/api/recordings/${id}/clip?start=${start.toFixed(2)}&end=${end.toFixed(2)}`,
 }
 
-// Play an audio URL and resolve when it finishes (or fails).
+export const api = import.meta.env.VITE_STATIC ? staticApi : serverApi
+
+// Play an audio URL and resolve when it finishes (or fails). A "#t=start,end" URL plays just that part:
+// the file is fetched once and played from memory, so seeking works on any static host.
 let currentAudio = null
+const blobs = {}
 export function playUrl(url) {
   stopAudio()
+  const m = /^(.*)#t=([\d.]+),([\d.]+)$/.exec(url)
   return new Promise((resolve) => {
-    const a = new Audio(url)
-    currentAudio = a
-    a.onended = a.onerror = () => resolve()
-    a.play().catch(() => resolve())
+    let done = false
+    let a = null
+    const finish = () => { if (!done) { done = true; a?.pause(); resolve() } }
+    const start = (src, from, to) => {
+      if (done) return
+      a = new Audio(src)
+      currentAudio = a
+      a.onended = a.onerror = finish
+      if (to != null) {
+        a.addEventListener('loadedmetadata', () => { a.currentTime = from })
+        a.addEventListener('timeupdate', () => { if (a.currentTime >= to) finish() })
+      }
+      a.play().catch(finish)
+    }
+    currentAudio = { pause: finish }
+    if (!m) return start(url)
+    const [, file, from, to] = m
+    ;(blobs[file] ||= fetch(file).then((r) => r.blob()).then((b) => URL.createObjectURL(b)))
+      .then((src) => start(src, parseFloat(from), parseFloat(to)), finish)
   })
 }
 export function stopAudio() {

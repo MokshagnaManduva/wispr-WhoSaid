@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { api } from './api.js'
 import { setAi, smartIntent } from './understand.js'
-import { Icon, ThemeToggle } from './ui.jsx'
+import { FullAppOnly, Icon, ThemeToggle } from './ui.jsx'
 import { MicIcon, VoiceBar, useVoice } from './voice.jsx'
 import Home from './screens/Home.jsx'
 import Recording from './screens/Recording.jsx'
@@ -70,7 +70,7 @@ export default function App() {
 
   let screen
   switch (route.name) {
-    case 'record': screen = <Recording />; break
+    case 'record': screen = api.static ? <FullAppOnly what="Recording" /> : <Recording />; break
     case 'processing': screen = <Processing id={route.id} />; break
     case 'name': screen = <NameSpeakers id={route.id} auto={route.extra === 'auto'} />; break
     case 'results': screen = <Results id={route.id} status={status} />; break
@@ -125,7 +125,7 @@ export default function App() {
           <a href="#/settings" className={section === 'settings' ? 'on' : ''}><Icon name="settings" /> Settings</a>
           <span className={`key-pill ${status.sarvam || status.claude ? 'on' : ''}`}
             title="Sarvam: speech-to-text. Claude: summaries, answers, translation, voice commands.">
-            {[status.sarvam && 'Sarvam', status.claude && 'Claude'].filter(Boolean).join(' + ') || 'Keys not set'}</span>
+            {[status.sarvam && 'Sarvam', status.claude && 'Claude'].filter(Boolean).join(' + ') || (status.static ? 'Online demo' : 'Keys not set')}</span>
         </div>
       </aside>
 

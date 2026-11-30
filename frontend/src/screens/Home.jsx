@@ -85,14 +85,22 @@ export default function Home({ status, onDemo }) {
         </div>
         <div className="row">
 
-          <button className="btn" onClick={() => fileRef.current.click()} disabled={!!busy}>
-            <Icon name="upload" /> {busy === 'upload' ? 'Uploading…' : 'Upload audio'}</button>
+          {!status.static && <button className="btn" onClick={() => fileRef.current.click()} disabled={!!busy}>
+            <Icon name="upload" /> {busy === 'upload' ? 'Uploading…' : 'Upload audio'}</button>}
           <input ref={fileRef} type="file" hidden onChange={upload}
             accept="audio/*,video/*,.webm,.ogg,.opus,.mp3,.m4a,.mp4,.aac,.wav,.flac,.3gp,.amr,.mov,.mkv,.caf" />
         </div>
       </div>
 
-      {!status.sarvam && (
+      {status.static && (
+        <div className="note">
+          <b>Online demo.</b> This version runs the four demos in your browser: name the voices by speaking, ask
+          questions, play every line. To record or upload your own audio, run the full app from{' '}
+          <a href="https://github.com/MokshagnaManduva/wispr-WhoSaid" target="_blank" rel="noreferrer">GitHub</a>{' '}
+          with one command: <code>docker compose up</code>.
+        </div>
+      )}
+      {!status.sarvam && !status.static && (
         <div className="note">
           <b>Transcription key not set.</b> Telling voices apart, naming them and the demo all work without it. Add a
           Sarvam key in <code>.env</code> to turn new recordings into text.
@@ -121,9 +129,9 @@ export default function Home({ status, onDemo }) {
       )}
 
       <section className={`pane ${dragging ? 'dropping' : ''}`}
-        onDragOver={(e) => { e.preventDefault(); setDragging(true) }}
+        onDragOver={(e) => { e.preventDefault(); if (!status.static) setDragging(true) }}
         onDragLeave={() => setDragging(false)}
-        onDrop={(e) => { e.preventDefault(); setDragging(false); upload(e) }}>
+        onDrop={(e) => { e.preventDefault(); setDragging(false); if (!status.static) upload(e) }}>
         <div className="toolbar">
           <label className="search">
             <Icon name="search" />
@@ -137,8 +145,8 @@ export default function Home({ status, onDemo }) {
           </label>
         </div>
 
-        <p className="muted small drop-hint">Drop an audio file here or use <b>Upload audio</b>: MP3, M4A, WAV, OGG or a
-          WhatsApp voice note, up to {limits.upload_mb} MB and {limits.minutes} minutes.</p>
+        {!status.static && <p className="muted small drop-hint">Drop an audio file here or use <b>Upload audio</b>: MP3, M4A, WAV, OGG or a
+          WhatsApp voice note, up to {limits.upload_mb} MB and {limits.minutes} minutes.</p>}
         {recs.length === 0 && <p className="muted empty">Nothing yet. Record one or try a demo.</p>}
         {recs.length > 0 && shown.length === 0 && <p className="muted empty">No conversation matches “{query}”.</p>}
         {shown.length > 0 && (

@@ -225,7 +225,8 @@ export function fmtTime(s) {
 export function fillTags(text, speakers) {
   if (!text) return ''
   const byId = Object.fromEntries((speakers || []).map((s) => [s.id, s.label]))
-  return text.replace(/\[S(\d+)\]/g, (m, id) => byId[id] || 'someone')
+  // Summaries tag people as [S12]; some models drop the brackets, so accept a bare S12 for known speakers too.
+  return text.replace(/\[S(\d+)\]|\bS(\d+)\b/g, (m, a, b) => (a ? byId[a] || 'someone' : byId[b] || m))
 }
 
 // Speaker colours are CSS variables (--spk-0..11 in styles.css) so they follow light/dark mode.

@@ -25,6 +25,7 @@ screenshots/
 # ---- build output ----
 node_modules/
 frontend/dist/
+frontend/dist-static/
 backend/static/
 
 # ---- Python ----

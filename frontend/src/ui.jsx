@@ -76,3 +76,19 @@ export function ThemeToggle() {
     </button>
   )
 }
+
+// Shown in the browser-only demo build for things that need the server (recording, uploads, new voices).
+export function FullAppOnly({ what = 'This' }) {
+  return (
+    <div className="stack">
+      <h1>{what} needs the full app</h1>
+      <div className="note">
+        This online version runs the four demos in your browser, with no server. {what} uses WhoSaid's voice
+        models on a server. Run the full app on your computer with one command:
+        <pre><code>git clone https://github.com/MokshagnaManduva/wispr-WhoSaid{'\n'}cd wispr-WhoSaid{'\n'}docker compose up --build</code></pre>
+        Then open <code>http://localhost:3000</code>.
+      </div>
+      <a className="btn primary" href="#/home">Try a demo instead</a>
+    </div>
+  )
+}

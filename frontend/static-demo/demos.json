@@ -1,0 +1,52 @@
+{
+ "demos": [
+  {
+   "id": "clinic",
+   "title": "Clinic visit",
+   "subtitle": "A doctor, a patient and her son, in Hindi and English. One voice is already registered.",
+   "language": "hi-IN",
+   "people": 3,
+   "real": false
+  },
+  {
+   "id": "hindi_001",
+   "title": "Talking about Premchand",
+   "subtitle": "Three people discuss the life of writer Munshi Premchand, in Hindi.",
+   "language": "hi-IN",
+   "people": 3,
+   "duration": 75.3,
+   "source": "Indic DiarBench by Sarvam AI and AI4Bharat (recording hindi_nf_001), CC BY 4.0: https://huggingface.co/datasets/sarvamai/indic-diarbench",
+   "real": true
+  },
+  {
+   "id": "hindi_093",
+   "title": "Friends on AI tools",
+   "subtitle": "Two friends compare AI tools for presentations, in Hindi and English.",
+   "language": "hi-IN",
+   "people": 2,
+   "duration": 60.4,
+   "source": "Indic DiarBench by Sarvam AI and AI4Bharat (recording hindi_nf_022), CC BY 4.0: https://huggingface.co/datasets/sarvamai/indic-diarbench",
+   "real": true
+  },
+  {
+   "id": "telugu_024",
+   "title": "Group discussion",
+   "subtitle": "Four people debate the pros and cons of a policy, in Telugu.",
+   "language": "te-IN",
+   "people": 4,
+   "duration": 201.6,
+   "source": "Indic DiarBench by Sarvam AI and AI4Bharat (recording telugu_nf_002), CC BY 4.0: https://huggingface.co/datasets/sarvamai/indic-diarbench",
+   "real": true
+  }
+ ],
+ "people": [
+  {
+   "id": 1,
+   "name": "Dr Rao",
+   "is_demo": true,
+   "consent_at": 1795798527.458887,
+   "created_at": 1795798527.4588873,
+   "samples": 1
+  }
+ ]
+}

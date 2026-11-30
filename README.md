@@ -102,6 +102,20 @@ Spoken replies: speechSynthesis         3D-Speaker ERes2Net: a voiceprint per 1.
 Silero VAD (MIT), 3D-Speaker ERes2Net (Apache-2.0), run with sherpa-onnx (Apache-2.0). Speech-to-text,
 translation and LLM by Sarvam AI. The demo conversation is synthesised with text-to-speech voices.
 
+## Online demo (no server)
+
+**Live:** https://mokshagnamanduva-whosaid.static.hf.space
+
+A browser-only build of the same app, hosted free as a static Hugging Face Space. The four demo conversations
+were processed ahead of time by the real pipeline (`scripts/export_static_demo.py`, output in
+`frontend/static-demo/`). In the browser you can open them, name voices by speaking, merge speakers, move
+lines, switch to English, ask questions (keyword search) and play every line. Recording, uploads and adding
+new voices need the full app above. Build it with:
+
+```
+cd frontend && npm run build:static   # writes frontend/dist-static/
+```
+
 ## Demo conversations
 
 - **Clinic visit**: scripted, synthesised voices (`scripts/make_demo.py`), with Dr Rao pre-registered.
