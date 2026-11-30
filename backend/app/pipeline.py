@@ -97,16 +97,27 @@ def _overlap(a0, a1, b0, b1) -> float:
 
 
 def _best_line(start: float, end: float, lines: list[dict]) -> dict | None:
-    """The transcript text for one detected turn: every line mostly inside it (in order), else the
-    single line overlapping it most. A long turn can cover several short transcript lines."""
-    inside = [ln for ln in lines
-              if _overlap(start, end, ln["start"], ln["end"]) >= 0.5 * max(0.01, ln["end"] - ln["start"])]
-    if len(inside) > 1:
-        first = inside[0]
-        return {**first, "text": " ".join(ln["text"] for ln in inside),
-                "translation": " ".join(ln["translation"] for ln in inside if ln.get("translation")) or None}
-    best = max(lines, key=lambda ln: _overlap(start, end, ln["start"], ln["end"]), default=None)
-    return best if best and _overlap(start, end, best["start"], best["end"]) > 0 else None
+    """The transcript text for one detected turn, from a demo's human transcript. Each overlapping line gives
+    the share of its words that falls inside the turn (by time), so a long line that spans several turns is
+    split between them instead of repeated in each."""
+    def share(text: str | None, ln: dict) -> str:
+        words = (text or "").split()
+        if not words:
+            return ""
+        span = max(0.01, ln["end"] - ln["start"])
+        a = (max(start, ln["start"]) - ln["start"]) / span
+        b = (min(end, ln["end"]) - ln["start"]) / span
+        i, j = round(a * len(words)), round(b * len(words))
+        return " ".join(words[i:max(j, i + 1) if b - a > 0.15 else j])
+
+    parts = [(ln, share(ln["text"], ln), share(ln.get("translation"), ln))
+             for ln in lines if _overlap(start, end, ln["start"], ln["end"]) > 0]
+    parts = [p for p in parts if p[1]]
+    if not parts:
+        return None
+    first = max(parts, key=lambda p: len(p[1]))[0]
+    return {**first, "text": " ".join(p[1] for p in parts),
+            "translation": " ".join(p[2] for p in parts if p[2]) or None}
 
 
 def _letter_map(d: voice.Diarization, speaker_ids: dict[int, int], lines: list[dict]) -> dict[str, int]:

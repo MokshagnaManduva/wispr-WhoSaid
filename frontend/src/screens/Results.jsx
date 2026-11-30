@@ -3,6 +3,7 @@ import { api, playUrl, stopAudio } from '../api.js'
 import { go } from '../App.jsx'
 import { fillTags, speakerColor, fmtTime, isYes, norm, shareIntent } from '../lang.js'
 import { Avatar, Icon } from '../ui.jsx'
+import { downloadText, toSrt } from '../subtitles.js'
 import { MicIcon, useVoice, useVoiceHandler } from '../voice.jsx'
 
 const LOW_CONFIDENCE = 0.55
@@ -119,6 +120,14 @@ export default function Results({ id, status }) {
   }))
   const talkTotal = talk.reduce((a, t) => a + t.secs, 0) || 1
 
+  // Timed subtitles for this conversation, in the language currently shown.
+  const subtitles = () => {
+    const name = (seg) => (byId[seg.speaker_id]?.label || '').replace(/\?$/, '')
+    const pick = (seg) => (view === 'english' && seg.translation ? seg.translation : seg.text)
+    const file = `${rec.title.replace(/[^\p{L}\p{N} _-]+/gu, '').trim() || 'whosaid'}${view === 'english' ? ' (English)' : ''}.srt`
+    downloadText(file, toSrt(rec.segments, name, pick))
+  }
+
   return (
     <div className="split">
       <div className="split-head page-head">
@@ -131,6 +140,9 @@ export default function Results({ id, status }) {
           <a className={`btn ${unnamed ? 'primary' : ''}`} href={`#/name/${id}`}>
             {unnamed ? `Name ${unnamed} new voice${unnamed > 1 ? 's' : ''}` : 'Edit names'}</a>
           <button className="btn" onClick={() => share('')}><Icon name="share" /> Share</button>
+          <button className="btn" onClick={subtitles} disabled={!rec.segments.some((s) => s.text)}
+            title="Download the transcript as timed subtitles, in the language shown (Original or English)">
+            <Icon name="list" /> Subtitles (.srt)</button>
         </div>
       </div>
 
