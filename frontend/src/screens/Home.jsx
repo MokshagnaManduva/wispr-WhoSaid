@@ -74,7 +74,7 @@ export default function Home({ status, onDemo }) {
         <p>Put the phone in the middle and talk normally, in any language.</p>
         <button className="record-btn" onClick={() => go('record')}>
           <MicIcon size={44} />
-          <span>Start recording</span>
+          <span>{api.static ? 'Record (full app)' : 'Start recording'}</span>
         </button>
       </section>
 

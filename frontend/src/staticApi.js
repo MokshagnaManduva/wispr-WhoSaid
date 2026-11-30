@@ -16,6 +16,12 @@ function blank() { return { next: 1, recs: {}, people: null } }
 function load() {
   if (state) return state
   try { state = JSON.parse(localStorage.getItem(KEY)) || blank() } catch { state = blank() }
+  // One copy per demo: drop older duplicates saved by earlier versions (keep the newest).
+  const seen = new Set()
+  Object.values(state.recs).sort((a, b) => b.created_at - a.created_at).forEach((r) => {
+    if (seen.has(r.demo_id)) delete state.recs[r.id]
+    else seen.add(r.demo_id)
+  })
   return state
 }
 function save() {
@@ -123,6 +129,9 @@ export const staticApi = {
   loadDemo: async (demoId = 'clinic') => {
     const cat = await getCatalogue()
     if (!cat.demos.some((d) => d.id === demoId)) fail("That demo isn't available", 404)
+    // Already open: reopen it (with any names given) instead of adding a duplicate.
+    const open = Object.values(load().recs).find((r) => r.demo_id === demoId)
+    if (open) return { id: open.id }
     const snap = await fetch(`${DATA}/${demoId}.json`).then((r) => r.json())
     await people()
     const s = load()

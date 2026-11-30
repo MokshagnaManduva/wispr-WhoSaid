@@ -95,7 +95,7 @@ export default function App() {
         </div>
 
         <a href="#/record" className={`btn primary rail-record ${route.name === 'record' ? 'live' : ''}`}>
-          <MicIcon size={18} /> {route.name === 'record' ? 'Recording…' : 'Record'}
+          <MicIcon size={18} /> {route.name === 'record' ? 'Recording…' : api.static ? 'Record (full app)' : 'Record'}
         </a>
 
         <nav className="rail-nav">
