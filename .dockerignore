@@ -1,0 +1,9 @@
+.git
+.env
+**/node_modules
+frontend/dist
+backend/data
+backend/static
+**/__pycache__
+*.md
+scripts

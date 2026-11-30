@@ -1,0 +1,134 @@
+{
+  "title": "Clinic visit (demo)",
+  "registered": [
+    {
+      "who": "B",
+      "name": "Dr Rao",
+      "audio": "enrol_dr_rao.wav"
+    }
+  ],
+  "lines": [
+    {
+      "who": "A",
+      "start": 0.6,
+      "end": 6.74,
+      "text": "Doctor sahab, mummy ki sugar kal se zyada aa rahi hai. Morning mein two hundred ten thi.",
+      "language": "hi-IN",
+      "translation": "Doctor, Mom's sugar has been high since yesterday. It was 210 this morning."
+    },
+    {
+      "who": "B",
+      "start": 7.34,
+      "end": 11.62,
+      "text": "मैं रिपोर्ट देख लेती हूँ। दवाई अभी दिन में कितनी बार ले रही हैं?",
+      "language": "hi-IN",
+      "translation": "Let me look at the report. How many times a day is she taking the medicine now?"
+    },
+    {
+      "who": "C",
+      "start": 12.22,
+      "end": 16.12,
+      "text": "Subah ek tablet leti hoon. Raat ko kabhi kabhi bhool jaati hoon.",
+      "language": "hi-IN",
+      "translation": "I take one tablet in the morning. Sometimes I forget at night."
+    },
+    {
+      "who": "B",
+      "start": 16.72,
+      "end": 22.48,
+      "text": "ठीक है। अब से दिन में दो टैबलेट, एक सुबह नाश्ते के बाद और एक रात को खाने के बाद।",
+      "language": "hi-IN",
+      "translation": "Okay. From now on, two tablets a day: one in the morning after breakfast and one at night after dinner."
+    },
+    {
+      "who": "A",
+      "start": 23.08,
+      "end": 27.0,
+      "text": "Okay, two tablets a day. Aur khaane mein kya change karna hai?",
+      "language": "hi-IN",
+      "translation": "Okay, two tablets a day. And what should change in her food?"
+    },
+    {
+      "who": "B",
+      "start": 27.6,
+      "end": 34.57,
+      "text": "मीठा बिल्कुल बंद, चावल कम, और रोज़ बीस मिनट चलना है। दो हफ्ते बाद फिर से शुगर टेस्ट करवाइए।",
+      "language": "hi-IN",
+      "translation": "No sweets at all, less rice, and a 20-minute walk every day. Get the sugar test done again after two weeks."
+    },
+    {
+      "who": "C",
+      "start": 35.17,
+      "end": 39.16,
+      "text": "Theek hai doctor, main roz walk karungi. Rahul, tum test book kar dena.",
+      "language": "hi-IN",
+      "translation": "Okay doctor, I will walk every day. Rahul, you book the test."
+    },
+    {
+      "who": "A",
+      "start": 39.76,
+      "end": 45.33,
+      "text": "Haan, main Saturday ka test book kar dunga, aur report aapko WhatsApp kar dunga.",
+      "language": "hi-IN",
+      "translation": "Yes, I will book the test for Saturday and WhatsApp you the report."
+    },
+    {
+      "who": "B",
+      "start": 45.93,
+      "end": 51.27,
+      "text": "बढ़िया। अगर चक्कर आए या शुगर तीन सौ से ऊपर जाए, तो तुरंत फ़ोन कीजिए।",
+      "language": "hi-IN",
+      "translation": "Great. If she feels dizzy or the sugar goes above 300, call immediately."
+    }
+  ],
+  "insights": {
+    "overview": "A follow-up clinic visit about [C]'s high blood sugar. [B] increased the dose and set a food and walking plan.",
+    "people": [
+      {
+        "speaker": "[A]",
+        "points": [
+          "Reported the sugar reading was 210 this morning",
+          "Asked what food changes are needed",
+          "Will book Saturday's test and WhatsApp the report"
+        ]
+      },
+      {
+        "speaker": "[B]",
+        "points": [
+          "Two tablets a day: after breakfast and after dinner",
+          "No sweets, less rice, a 20-minute walk every day",
+          "Repeat the sugar test in two weeks; call at once if dizzy or above 300"
+        ]
+      },
+      {
+        "speaker": "[C]",
+        "points": [
+          "Takes one tablet in the morning, sometimes forgets at night",
+          "Agreed to walk every day"
+        ]
+      }
+    ],
+    "decisions": [
+      "[B] increased the dose to two tablets a day, after breakfast and after dinner",
+      "No sweets, less rice and a 20-minute walk every day",
+      "Repeat the sugar test after two weeks"
+    ],
+    "tasks": [
+      {
+        "owner": "[A]",
+        "task": "Book the sugar test and WhatsApp the report to [B]",
+        "due": "Saturday"
+      },
+      {
+        "owner": "[C]",
+        "task": "Walk for 20 minutes",
+        "due": "Every day"
+      },
+      {
+        "owner": "[C]",
+        "task": "Take the second tablet after dinner",
+        "due": "Every night"
+      }
+    ]
+  }
+}

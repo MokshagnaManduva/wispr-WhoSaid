@@ -1,0 +1,1028 @@
+<title>WhoSaid UI Directions</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600&family=Literata:opsz,wght@7..72,400;7..72,600&family=Atkinson+Hyperlegible:wght@400;700&family=Space+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Manrope:wght@500;700;800&family=Archivo+Black&family=Archivo:wght@500;700&family=Instrument+Serif:ital@0;1&family=Baloo+2:wght@500;700;800&family=Mukta:wght@400;600&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a working studio sheet — review, then a gallery of eight directions, a live stage with the
+   Wada palette bench beside the phones, then the CRUD plan. Chrome stays neutral so the palettes carry colour. */
+:root {
+  --bg: #f4f5f7;
+  --panel: #ffffff;
+  --panel-2: #eceef2;
+  --fg: #15171c;
+  --muted: #5a616d;
+  --line: #d9dde4;
+  --accent: #3047d1;
+  --accent-ink: #ffffff;
+  --good: #1d7a4a;
+  --warn: #9a5b00;
+  --bad: #b3261e;
+  --good-bg: #e3f3ea;
+  --warn-bg: #fdf0db;
+  --bad-bg: #fbe4e2;
+  --font-display: "Bricolage Grotesque", "Inter", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --radius: 12px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #101217; --panel: #171a21; --panel-2: #1f232c; --fg: #e9ebf0; --muted: #9ca3af; --line: #2b303a;
+    --accent: #93a4ff; --accent-ink: #0d1020; --good: #6fd39c; --warn: #f3b860; --bad: #ff8a80;
+    --good-bg: #14301f; --warn-bg: #33270f; --bad-bg: #3a1714; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #101217; --panel: #171a21; --panel-2: #1f232c; --fg: #e9ebf0; --muted: #9ca3af; --line: #2b303a;
+  --accent: #93a4ff; --accent-ink: #0d1020; --good: #6fd39c; --warn: #f3b860; --bad: #ff8a80;
+  --good-bg: #14301f; --warn-bg: #33270f; --bad-bg: #3a1714; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 48px;
+}
+.wrap { max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 56px; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; letter-spacing: -0.01em; }
+h1 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 800; line-height: 1.05; }
+h2 { font-size: clamp(1.4rem, 3vw, 1.9rem); font-weight: 700; }
+h3 { font-size: 1.1rem; font-weight: 700; }
+p { margin: 0; max-width: 68ch; }
+.eyebrow { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.muted { color: var(--muted); }
+.small { font-size: 0.85rem; }
+code { font-family: var(--font-mono); font-size: 0.85em; background: var(--panel-2); padding: 1px 5px; border-radius: 5px; }
+button { font: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+header.top { padding-top: 40px; display: grid; gap: 14px; }
+header.top p { font-size: 1.05rem; color: var(--muted); }
+.section-head { display: grid; gap: 8px; margin-bottom: 20px; }
+
+/* review */
+.review { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 12px; }
+.finding { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; display: grid; gap: 8px; align-content: start; }
+.finding .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.pill { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; font-weight: 500; }
+.pill.high { background: var(--bad-bg); color: var(--bad); }
+.pill.med { background: var(--warn-bg); color: var(--warn); }
+.pill.low { background: var(--panel-2); color: var(--muted); }
+.pill.yes { background: var(--good-bg); color: var(--good); }
+.pill.part { background: var(--warn-bg); color: var(--warn); }
+.pill.no { background: var(--bad-bg); color: var(--bad); }
+.finding b { font-weight: 600; }
+.finding .fix { color: var(--muted); font-size: 0.9rem; }
+
+/* gallery */
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 16px; }
+.g-card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; display: grid; gap: 10px; text-align: left; color: var(--fg); }
+.g-card[aria-current="true"] { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+.g-card .thumb { height: 300px; overflow: hidden; border-radius: 10px; background: var(--panel-2); display: grid; place-items: start center; padding-top: 10px; }
+.g-card .thumb .phone { transform: scale(0.52); transform-origin: top center; }
+.g-card .meta { display: grid; gap: 2px; }
+.g-card .meta span { color: var(--muted); font-size: 0.85rem; }
+.strip { display: flex; height: 10px; border-radius: 4px; overflow: hidden; }
+.strip i { flex: 1; }
+
+/* stage */
+.stage { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 24px; align-items: start; }
+@media (max-width: 1060px) { .stage { grid-template-columns: minmax(0, 1fr); } }
+.stage-info { display: grid; gap: 14px; margin-bottom: 18px; }
+.tags { display: flex; gap: 6px; flex-wrap: wrap; }
+.tag { font-size: 0.8rem; padding: 3px 10px; border-radius: 999px; background: var(--panel-2); color: var(--fg); }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px; }
+.fact { display: grid; gap: 4px; }
+.fact .eyebrow { font-size: 0.68rem; }
+.screens { display: flex; gap: 18px; overflow-x: auto; padding: 18px; background: var(--panel-2); border-radius: var(--radius); }
+.screen-col { display: grid; gap: 8px; justify-items: center; flex: none; }
+.screen-col .eyebrow { font-size: 0.68rem; }
+
+.bench { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; display: grid; gap: 16px; position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px); }
+@media (max-width: 1060px) { .bench { position: static; } }
+.seg { display: inline-flex; background: var(--panel-2); border-radius: 10px; padding: 3px; gap: 2px; }
+.seg button { border: 0; background: transparent; color: var(--muted); padding: 6px 12px; border-radius: 8px; font-size: 0.85rem; }
+.seg button[aria-pressed="true"] { background: var(--panel); color: var(--fg); font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+.recs { display: grid; gap: 8px; }
+.combo-btn { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; align-items: center; text-align: left; padding: 8px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); }
+.combo-btn[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.combo-btn .strip { height: 22px; grid-column: 1 / -1; }
+.combo-btn .no { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); }
+.combo-btn .names { font-size: 0.78rem; color: var(--muted); grid-column: 1 / -1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.current { display: grid; gap: 8px; }
+.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(70px, 1fr)); gap: 6px; }
+.sw { display: grid; gap: 2px; font-size: 0.7rem; }
+.sw i { height: 30px; border-radius: 6px; border: 1px solid var(--line); display: block; }
+.sw span { font-family: var(--font-mono); color: var(--muted); }
+.checks { display: grid; gap: 4px; font-size: 0.82rem; }
+.checks div { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+.checks .r { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.btn { border: 1px solid var(--line); background: var(--panel); color: var(--fg); padding: 8px 14px; border-radius: 10px; font-weight: 600; font-size: 0.88rem; }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+details.browse summary { cursor: pointer; font-weight: 600; }
+.browse-tools { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; align-items: center; }
+.browse-tools input { flex: 1; min-width: 0; font: inherit; font-size: 0.85rem; padding: 7px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); }
+.all { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 6px; max-height: 360px; overflow-y: auto; padding: 2px; }
+.all button { border: 1px solid var(--line); background: var(--panel); border-radius: 8px; padding: 4px; display: grid; gap: 3px; color: var(--fg); }
+.all button[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.all .strip { height: 18px; }
+.all span { font-family: var(--font-mono); font-size: 0.68rem; color: var(--muted); }
+textarea.tokens { width: 100%; min-height: 120px; font-family: var(--font-mono); font-size: 0.72rem; border-radius: 8px; border: 1px solid var(--line); background: var(--panel-2); color: var(--fg); padding: 8px; }
+
+/* CRUD */
+.crud-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
+table.crud { border-collapse: collapse; width: 100%; min-width: 980px; font-size: 0.86rem; }
+table.crud th, table.crud td { padding: 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+table.crud th { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); font-weight: 500; background: var(--panel-2); }
+table.crud td:first-child { font-weight: 600; width: 150px; }
+table.crud td .cell { display: grid; gap: 4px; }
+table.crud .voice { font-style: italic; color: var(--muted); }
+.patterns { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 12px; margin-top: 16px; }
+.pattern { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; display: grid; gap: 6px; align-content: start; }
+.api { font-family: var(--font-mono); font-size: 0.8rem; display: grid; gap: 4px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; margin-top: 16px; overflow-x: auto; }
+footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--line); padding-top: 16px; display: grid; gap: 4px; }
+
+/* ===================== phone mockups ===================== */
+.phone {
+  --bg: #fff; --surface: #f4f4f4; --surface2: #e8e8e8; --fg: #111; --muted: #555; --line: #ddd;
+  --accent: #333; --on-accent: #fff; --s1: #333; --s2: #666; --s3: #999; --s4: #bbb;
+  --r1: #333; --r2: #666; --r3: #999; --r4: #bbb; --on-r1: #fff; --on-r2: #fff; --on-r3: #000; --on-r4: #000;
+  width: 270px; height: 560px; flex: none; border-radius: 34px; padding: 8px; background: #1a1a1a;
+  box-shadow: 0 10px 30px rgba(0,0,0,.18);
+}
+.phone .scr { width: 100%; height: 100%; border-radius: 27px; overflow: hidden; background: var(--bg); color: var(--fg);
+  font-size: 12.5px; line-height: 1.4; position: relative; display: flex; flex-direction: column; font-family: var(--pf-body); }
+.phone .status { height: 22px; flex: none; display: flex; justify-content: space-between; align-items: center; padding: 0 16px; font-size: 10px; font-weight: 600; opacity: .7; }
+.phone .body { flex: 1; overflow: hidden; display: flex; flex-direction: column; gap: 10px; padding: 6px 14px 14px; min-height: 0; }
+.phone .dev { font-family: "Noto Sans Devanagari", var(--pf-body); }
+.av { width: 26px; height: 26px; border-radius: 50%; display: inline-grid; place-items: center; font-size: 10px; font-weight: 700; flex: none; color: var(--on-accent); }
+.phone .ico { width: 16px; height: 16px; display: inline-block; vertical-align: middle; }
+.wave { display: flex; align-items: center; gap: 2px; height: 22px; }
+.wave i { width: 3px; border-radius: 2px; background: currentColor; display: block; }
+
+/* 1. Thread */
+.tpl-thread { --pf-body: "Noto Sans", system-ui, sans-serif; }
+.tpl-thread .bar { display: flex; align-items: center; gap: 8px; padding: 4px 14px 10px; border-bottom: 1px solid var(--line); flex: none; }
+.tpl-thread .bar b { font-size: 15px; }
+.tpl-thread .search { margin-left: auto; background: var(--surface); border-radius: 999px; padding: 4px 10px; color: var(--muted); font-size: 11px; }
+.tpl-thread .chat { display: flex; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); position: relative; }
+.tpl-thread .stack { display: flex; }
+.tpl-thread .stack .av { margin-left: -8px; border: 2px solid var(--bg); }
+.tpl-thread .stack .av:first-child { margin-left: 0; }
+.tpl-thread .chat .t { flex: 1; min-width: 0; }
+.tpl-thread .chat .t div:last-child { color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 11px; }
+.tpl-thread .swipe { position: absolute; right: -14px; top: 0; bottom: 0; display: flex; }
+.tpl-thread .swipe span { display: grid; place-items: center; padding: 0 10px; font-size: 10px; font-weight: 700; }
+.tpl-thread .fab { position: absolute; right: 16px; bottom: 18px; background: var(--accent); color: var(--on-accent); border-radius: 18px; padding: 12px 16px; font-weight: 700; display: flex; gap: 6px; align-items: center; box-shadow: 0 4px 12px rgba(0,0,0,.2); }
+.tpl-thread .bub { max-width: 82%; padding: 7px 10px; border-radius: 14px; background: var(--surface); }
+.tpl-thread .bub.me { align-self: flex-end; background: var(--accent); color: var(--on-accent); border-bottom-right-radius: 4px; }
+.tpl-thread .bub.sys { border-bottom-left-radius: 4px; }
+.tpl-thread .who { font-size: 10.5px; font-weight: 700; margin-bottom: 1px; }
+.tpl-thread .line { display: flex; gap: 6px; align-items: flex-end; }
+.tpl-thread .quick { display: flex; gap: 6px; flex-wrap: wrap; }
+.tpl-thread .quick span { border: 1.5px solid var(--accent); color: var(--fg); border-radius: 999px; padding: 4px 12px; font-weight: 600; font-size: 11px; }
+.tpl-thread .pinned { background: var(--surface); border-radius: 10px; padding: 7px 10px; font-size: 11px; display: flex; justify-content: space-between; }
+.tpl-thread .menu { position: absolute; right: 14px; top: 150px; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 6px 18px rgba(0,0,0,.18); font-size: 11px; overflow: hidden; }
+.tpl-thread .menu div { padding: 6px 12px; border-bottom: 1px solid var(--line); }
+.tpl-thread .composer { margin-top: auto; display: flex; gap: 6px; align-items: center; }
+.tpl-thread .composer span { flex: 1; background: var(--surface); border-radius: 999px; padding: 8px 12px; color: var(--muted); font-size: 11px; }
+.tpl-thread .mic { width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; flex: none; }
+
+/* 2. Ledger */
+.tpl-ledger { --pf-body: "Literata", Georgia, serif; }
+.tpl-ledger .scr { background-image: repeating-linear-gradient(to bottom, transparent 0 21px, var(--line) 21px 22px); }
+.tpl-ledger .body { gap: 6px; padding-left: 26px; position: relative; }
+.tpl-ledger .body::before { content: ""; position: absolute; left: 18px; top: 0; bottom: 0; width: 1.5px; background: var(--accent); opacity: .7; }
+.tpl-ledger h4 { margin: 0; font-size: 17px; font-weight: 600; }
+.tpl-ledger .mono { font-family: "IBM Plex Mono", monospace; font-size: 10px; color: var(--muted); }
+.tpl-ledger table { width: 100%; border-collapse: collapse; font-size: 11px; }
+.tpl-ledger td { padding: 3px 2px; vertical-align: top; }
+.tpl-ledger th { font-family: "IBM Plex Mono", monospace; font-size: 9px; text-transform: uppercase; color: var(--muted); text-align: left; font-weight: 500; border-bottom: 1.5px solid var(--fg); }
+.tpl-ledger .nm { font-weight: 600; white-space: nowrap; }
+.tpl-ledger .strike { text-decoration: line-through; color: var(--muted); }
+.tpl-ledger .undo { font-family: "IBM Plex Mono", monospace; font-size: 9.5px; color: var(--accent); font-weight: 500; }
+.tpl-ledger .box { border: 1.5px solid var(--fg); padding: 6px 8px; background: var(--bg); display: grid; gap: 3px; }
+.tpl-ledger .chk { display: flex; gap: 6px; align-items: baseline; }
+.tpl-ledger .chk i { width: 10px; height: 10px; border: 1.5px solid var(--fg); display: inline-block; flex: none; }
+.tpl-ledger .chk i.on { background: var(--accent); border-color: var(--accent); }
+.tpl-ledger .newrow { border: 1.5px dashed var(--accent); padding: 6px 8px; color: var(--accent); font-weight: 600; text-align: center; }
+.tpl-ledger .pen { color: var(--accent); }
+.tpl-ledger .write { border-bottom: 1.5px solid var(--accent); font-style: italic; color: var(--accent); }
+
+/* 3. Saathi (big touch, accessible) */
+.tpl-saathi { --pf-body: "Atkinson Hyperlegible", system-ui, sans-serif; }
+.tpl-saathi .scr { font-size: 15px; }
+.tpl-saathi .lang { align-self: flex-end; background: var(--surface); border-radius: 999px; padding: 4px 12px; font-weight: 700; font-size: 13px; }
+.tpl-saathi .big-rec { width: 170px; height: 170px; border-radius: 50%; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; align-content: center; gap: 4px; margin: 6px auto; font-weight: 700; font-size: 18px; box-shadow: 0 0 0 10px var(--surface2); }
+.tpl-saathi .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.tpl-saathi .tile { background: var(--surface); border-radius: 18px; padding: 14px 10px; display: grid; gap: 6px; justify-items: center; font-weight: 700; border: 2px solid var(--line); }
+.tpl-saathi .tile svg { width: 30px; height: 30px; }
+.tpl-saathi .q { font-size: 24px; font-weight: 700; text-align: center; line-height: 1.15; }
+.tpl-saathi .play-big { width: 110px; height: 110px; border-radius: 50%; border: 6px solid var(--accent); display: grid; place-items: center; margin: 0 auto; color: var(--accent); }
+.tpl-saathi .wide { border-radius: 18px; padding: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 16px; }
+.tpl-saathi .wide.pri { background: var(--accent); color: var(--on-accent); }
+.tpl-saathi .wide.sec { background: var(--surface); border: 2px solid var(--line); }
+.tpl-saathi .dots { display: flex; gap: 6px; justify-content: center; }
+.tpl-saathi .dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--surface2); }
+.tpl-saathi .dots i.on { background: var(--accent); }
+.tpl-saathi .card { border-radius: 20px; padding: 16px; display: grid; gap: 10px; border: 3px solid var(--s1); background: var(--surface); }
+.tpl-saathi .card .who { display: flex; gap: 10px; align-items: center; font-size: 20px; font-weight: 700; }
+.tpl-saathi .card .av { width: 44px; height: 44px; font-size: 16px; }
+.tpl-saathi .hold { border: 2px solid var(--line); border-radius: 18px; padding: 10px; display: flex; gap: 10px; align-items: center; font-weight: 700; font-size: 13px; }
+.tpl-saathi .ring { width: 30px; height: 30px; border-radius: 50%; background: conic-gradient(var(--accent) 0 65%, var(--surface2) 65% 100%); flex: none; }
+
+/* 4. Studio */
+.tpl-studio { --pf-body: "Space Grotesk", system-ui, sans-serif; }
+.tpl-studio .mono { font-family: "JetBrains Mono", monospace; font-size: 9.5px; color: var(--muted); }
+.tpl-studio h4 { margin: 0; font-size: 16px; font-weight: 700; }
+.tpl-studio .rec-item { background: var(--surface); border-radius: 10px; padding: 9px; display: grid; gap: 6px; }
+.tpl-studio .segbar { display: flex; height: 8px; border-radius: 3px; overflow: hidden; gap: 1px; }
+.tpl-studio .rec-btn { width: 74px; height: 74px; border-radius: 50%; margin: 8px auto 0; display: grid; place-items: center; background: var(--surface); box-shadow: 0 0 0 3px var(--accent), 0 0 0 9px var(--surface2); }
+.tpl-studio .rec-btn i { width: 26px; height: 26px; border-radius: 50%; background: var(--accent); display: block; }
+.tpl-studio .lanes { display: grid; gap: 5px; position: relative; }
+.tpl-studio .lane { display: grid; grid-template-columns: 52px 1fr; gap: 6px; align-items: center; font-size: 10.5px; font-weight: 600; }
+.tpl-studio .track { position: relative; height: 16px; background: var(--surface); border-radius: 4px; }
+.tpl-studio .track b { position: absolute; top: 2px; bottom: 2px; border-radius: 3px; }
+.tpl-studio .playhead { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--fg); left: 60%; }
+.tpl-studio .t-row { display: grid; grid-template-columns: 40px 1fr; gap: 6px; padding: 5px 0; border-bottom: 1px solid var(--line); }
+.tpl-studio .tip { background: var(--fg); color: var(--bg); border-radius: 6px; padding: 4px 8px; font-size: 10px; font-weight: 600; justify-self: start; }
+.tpl-studio .bigwave { height: 70px; display: flex; align-items: center; gap: 2px; background: var(--surface); border-radius: 8px; padding: 0 6px; position: relative; overflow: hidden; }
+.tpl-studio .bigwave i { flex: 1; border-radius: 1px; display: block; }
+.tpl-studio .sel { position: absolute; top: 0; bottom: 0; left: 38%; width: 30%; border: 1.5px solid var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); border-radius: 4px; }
+.tpl-studio .chips { display: flex; gap: 5px; flex-wrap: wrap; }
+.tpl-studio .chips span { background: var(--surface); border-radius: 6px; padding: 4px 8px; font-size: 10.5px; font-weight: 600; }
+.tpl-studio .chips span.on { background: var(--accent); color: var(--on-accent); }
+
+/* 5. Brief */
+.tpl-brief { --pf-body: "Manrope", system-ui, sans-serif; }
+.tpl-brief h4 { margin: 0; font-size: 17px; font-weight: 800; }
+.tpl-brief .tabs { display: flex; gap: 4px; background: var(--surface); border-radius: 10px; padding: 3px; }
+.tpl-brief .tabs span { flex: 1; text-align: center; padding: 5px; border-radius: 8px; font-weight: 700; font-size: 11px; color: var(--muted); }
+.tpl-brief .tabs span.on { background: var(--bg); color: var(--fg); box-shadow: 0 1px 2px rgba(0,0,0,.1); }
+.tpl-brief .task { display: grid; grid-template-columns: 16px 1fr auto; gap: 8px; align-items: center; padding: 7px 0; border-bottom: 1px solid var(--line); }
+.tpl-brief .cb { width: 15px; height: 15px; border-radius: 4px; border: 2px solid var(--muted); }
+.tpl-brief .cb.on { background: var(--accent); border-color: var(--accent); }
+.tpl-brief .due { font-size: 10px; font-weight: 700; background: var(--surface); padding: 2px 7px; border-radius: 999px; }
+.tpl-brief .owner { font-size: 10px; font-weight: 700; }
+.tpl-brief .add { color: var(--accent); font-weight: 700; padding: 6px 0; }
+.tpl-brief .rec { background: var(--accent); color: var(--on-accent); border-radius: 12px; padding: 10px; font-weight: 800; display: flex; gap: 8px; align-items: center; justify-content: center; }
+.tpl-brief .dec { background: var(--surface); border-radius: 10px; padding: 8px 10px; display: grid; gap: 4px; }
+.tpl-brief .dec div { display: flex; gap: 6px; }
+.tpl-brief .acc { border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; display: flex; justify-content: space-between; font-weight: 700; }
+.tpl-brief .sp { display: grid; grid-template-columns: 26px 1fr auto; gap: 8px; align-items: center; padding: 8px; border: 1px solid var(--line); border-radius: 10px; }
+.tpl-brief .st { font-size: 9.5px; font-weight: 800; padding: 2px 7px; border-radius: 999px; text-transform: uppercase; letter-spacing: .04em; }
+.tpl-brief .ask { margin-top: auto; border: 1.5px solid var(--accent); border-radius: 12px; padding: 8px 10px; color: var(--muted); display: flex; justify-content: space-between; align-items: center; }
+
+/* 6. Poster */
+.tpl-poster { --pf-body: "Archivo", system-ui, sans-serif; }
+.tpl-poster .body { padding: 0; gap: 0; }
+.tpl-poster .blk { padding: 12px 14px; display: grid; gap: 4px; }
+.tpl-poster .huge { font-family: "Archivo Black", "Archivo", sans-serif; font-size: 40px; line-height: .92; text-transform: uppercase; letter-spacing: -0.02em; }
+.tpl-poster .mid { font-family: "Archivo Black", "Archivo", sans-serif; font-size: 20px; line-height: 1; text-transform: uppercase; }
+.tpl-poster .lbl { font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; opacity: .8; }
+.tpl-poster .q { font-size: 12.5px; font-weight: 500; }
+.tpl-poster .pbtn { border: 2.5px solid currentColor; padding: 8px 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; font-size: 11px; display: inline-block; }
+
+/* 7. Paper */
+.tpl-paper { --pf-body: "Inter", system-ui, sans-serif; }
+.tpl-paper .serif { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; }
+.tpl-paper h4 { margin: 10px 0 0; font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-size: 30px; line-height: 1; }
+.tpl-paper .item { padding: 10px 0; border-bottom: 1px solid var(--line); display: grid; gap: 2px; }
+.tpl-paper .item span { color: var(--muted); font-size: 11px; }
+.tpl-paper .link { color: var(--accent); font-weight: 600; }
+.tpl-paper .rec { margin-top: auto; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--fg); padding-top: 10px; }
+.tpl-paper .dot { width: 40px; height: 40px; border-radius: 50%; background: var(--accent); }
+.tpl-paper .tr { display: grid; grid-template-columns: 54px 1fr; gap: 8px; padding: 5px 0; }
+.tpl-paper .tr .n { font-size: 9.5px; text-transform: uppercase; letter-spacing: .08em; font-weight: 600; padding-top: 2px; }
+.tpl-paper .under { border-bottom: 1px solid var(--fg); padding: 6px 0; color: var(--muted); }
+
+/* 8. Adda (warm, table metaphor) */
+.tpl-adda { --pf-body: "Mukta", "Noto Sans Devanagari", system-ui, sans-serif; }
+.tpl-adda .disp { font-family: "Baloo 2", system-ui, sans-serif; font-weight: 800; }
+.tpl-adda h4 { margin: 0; font-family: "Baloo 2", system-ui, sans-serif; font-weight: 800; font-size: 20px; line-height: 1.1; }
+.tpl-adda .table { position: relative; width: 190px; height: 190px; margin: 4px auto; }
+.tpl-adda .table .round { position: absolute; inset: 28px; border-radius: 50%; background: var(--surface); border: 3px solid var(--surface2); display: grid; place-items: center; }
+.tpl-adda .table .ph { width: 30px; height: 48px; border-radius: 7px; background: var(--fg); display: grid; place-items: center; }
+.tpl-adda .table .ph i { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); display: block; }
+.tpl-adda .seat { position: absolute; display: grid; justify-items: center; gap: 1px; font-size: 10px; font-weight: 600; transform: translate(-50%, -50%); }
+.tpl-adda .seat .av { width: 34px; height: 34px; font-size: 12px; border: 3px solid var(--bg); }
+.tpl-adda .seat.q .av { background: var(--surface2) !important; color: var(--fg); border: 2px dashed var(--accent); }
+.tpl-adda .start { background: var(--accent); color: var(--on-accent); border-radius: 999px; padding: 12px; text-align: center; font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 16px; }
+.tpl-adda .rcard { background: var(--surface); border-radius: 18px; padding: 10px 12px; display: grid; gap: 4px; }
+.tpl-adda .pcard { border-radius: 18px; padding: 10px 12px; display: grid; gap: 4px; border: 2px solid; background: var(--bg); }
+.tpl-adda .pcard .hd { display: flex; gap: 8px; align-items: center; font-weight: 700; }
+.tpl-adda .pcard ul { margin: 0; padding-left: 16px; }
+.tpl-adda .bubble { background: var(--surface); border-radius: 18px 18px 18px 4px; padding: 8px 12px; font-weight: 600; }
+.tpl-adda .ans { display: flex; gap: 6px; flex-wrap: wrap; }
+.tpl-adda .ans span { background: var(--surface); border-radius: 999px; padding: 6px 12px; font-weight: 600; }
+.tpl-adda .ans span.on { background: var(--accent); color: var(--on-accent); }
+/* 9. Workspace (web-app / SaaS, Tailwind palette) */
+.tpl-workspace { --pf-body: "Geist", "Inter", system-ui, sans-serif; }
+.tpl-workspace .scr { background: var(--bg); }
+.tpl-workspace .mono { font-family: "Geist Mono", ui-monospace, monospace; font-size: 9.5px; color: var(--muted); letter-spacing: .02em; }
+.tpl-workspace .top { display: flex; align-items: center; gap: 8px; }
+.tpl-workspace .logo { width: 24px; height: 24px; border-radius: 7px; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; font-weight: 700; font-size: 11px; flex: none; }
+.tpl-workspace .cmd { flex: 1; display: flex; justify-content: space-between; align-items: center; border: 1px solid var(--line); border-radius: 8px; padding: 5px 8px; color: var(--muted); font-size: 11px; background: var(--surface); }
+.tpl-workspace kbd { font-family: "Geist Mono", monospace; font-size: 9px; border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; background: var(--surface2); color: var(--muted); }
+.tpl-workspace .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.tpl-workspace .stat { border: 1px solid var(--line); border-radius: 10px; padding: 7px 8px; display: grid; gap: 1px; background: var(--surface); }
+.tpl-workspace .stat b { font-size: 17px; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.tpl-workspace .card { border: 1px solid var(--line); border-radius: 12px; padding: 9px 10px; display: grid; gap: 6px; background: var(--surface); box-shadow: 0 1px 2px rgba(0,0,0,.05); position: relative; }
+.tpl-workspace .card-h { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+.tpl-workspace .badge { font-size: 9.5px; font-weight: 600; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--line); white-space: nowrap; color: var(--muted); }
+.tpl-workspace .badge.acc { background: color-mix(in srgb, var(--accent) 14%, var(--surface)); color: var(--fg); border-color: color-mix(in srgb, var(--accent) 40%, var(--surface)); }
+.tpl-workspace .badge.warn { background: color-mix(in srgb, var(--s3) 16%, var(--surface)); color: var(--fg); border-color: color-mix(in srgb, var(--s3) 45%, var(--surface)); }
+.tpl-workspace .avs { display: flex; }
+.tpl-workspace .avs .av { width: 20px; height: 20px; font-size: 8px; margin-left: -6px; border: 2px solid var(--surface); }
+.tpl-workspace .avs .av:first-child { margin-left: 0; }
+.tpl-workspace .menu2 { position: absolute; right: 8px; top: 26px; z-index: 2; background: var(--surface); border: 1px solid var(--line); border-radius: 9px; box-shadow: 0 8px 20px rgba(0,0,0,.18); font-size: 11px; min-width: 128px; padding: 3px; }
+.tpl-workspace .menu2 div { padding: 5px 8px; border-radius: 6px; display: flex; justify-content: space-between; }
+.tpl-workspace .menu2 div:first-child { background: var(--surface2); }
+.tpl-workspace .menu2 .del { color: var(--s4); }
+.tpl-workspace .tabbar { margin: auto -14px -14px; display: grid; grid-template-columns: repeat(5, 1fr); align-items: end; border-top: 1px solid var(--line); padding: 6px 4px 10px; background: var(--surface); }
+.tpl-workspace .tabbar span { display: grid; justify-items: center; gap: 1px; font-size: 9px; color: var(--muted); }
+.tpl-workspace .tabbar span.on { color: var(--accent); font-weight: 600; }
+.tpl-workspace .tabbar svg { width: 16px; height: 16px; }
+.tpl-workspace .tabbar .recb { width: 40px; height: 40px; border-radius: 12px; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; justify-self: center; margin-top: -18px; box-shadow: 0 4px 12px rgba(0,0,0,.2); }
+.tpl-workspace .steps { display: flex; gap: 4px; }
+.tpl-workspace .steps i { flex: 1; height: 4px; border-radius: 2px; background: var(--surface2); display: block; }
+.tpl-workspace .steps i.on { background: var(--accent); }
+.tpl-workspace .player { display: flex; gap: 8px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 7px 9px; color: var(--s3); }
+.tpl-workspace .player .pb { width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; flex: none; }
+.tpl-workspace .lbl2 { font-size: 10.5px; font-weight: 600; }
+.tpl-workspace .field { border: 1.5px solid var(--accent); border-radius: 9px; padding: 7px 9px; display: flex; justify-content: space-between; align-items: center; background: var(--surface); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent); }
+.tpl-workspace .sugg { display: flex; gap: 5px; flex-wrap: wrap; }
+.tpl-workspace .sugg span { border: 1px solid var(--line); border-radius: 7px; padding: 3px 8px; font-size: 10.5px; background: var(--surface); }
+.tpl-workspace .toggle { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 11px; }
+.tpl-workspace .sw2 { width: 28px; height: 16px; border-radius: 999px; background: var(--accent); position: relative; flex: none; }
+.tpl-workspace .sw2::after { content: ""; position: absolute; right: 2px; top: 2px; width: 12px; height: 12px; border-radius: 50%; background: var(--on-accent); }
+.tpl-workspace .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: auto; }
+.tpl-workspace .b { border-radius: 9px; padding: 8px; text-align: center; font-weight: 600; font-size: 11.5px; }
+.tpl-workspace .b.p { background: var(--accent); color: var(--on-accent); }
+.tpl-workspace .b.g { border: 1px solid var(--line); background: var(--surface); }
+.tpl-workspace .tabs2 { display: flex; gap: 14px; border-bottom: 1px solid var(--line); font-size: 11.5px; }
+.tpl-workspace .tabs2 span { padding: 4px 0 6px; color: var(--muted); }
+.tpl-workspace .tabs2 span.on { color: var(--fg); font-weight: 600; box-shadow: inset 0 -2px 0 var(--accent); }
+.tpl-workspace .talk { display: grid; gap: 5px; }
+.tpl-workspace .talk div { display: grid; grid-template-columns: 48px 1fr 26px; gap: 6px; align-items: center; font-size: 10px; font-weight: 600; }
+.tpl-workspace .talk .bar2 { height: 6px; border-radius: 3px; background: var(--surface2); overflow: hidden; display: block; }
+.tpl-workspace .talk .bar2 i { display: block; height: 100%; border-radius: 3px; }
+.tpl-workspace .row2 { display: grid; grid-template-columns: 20px 1fr; gap: 7px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.tpl-workspace .row2 .av { width: 20px; height: 20px; font-size: 8px; }
+.tpl-workspace .row2 .meta2 { display: flex; gap: 5px; align-items: center; font-size: 10.5px; }
+.tpl-workspace .toast { position: absolute; left: 12px; right: 12px; bottom: 14px; background: var(--fg); color: var(--bg); border-radius: 10px; padding: 8px 11px; display: flex; justify-content: space-between; font-size: 11px; box-shadow: 0 8px 20px rgba(0,0,0,.25); }
+.tpl-workspace .toast b { text-decoration: underline; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="eyebrow">WhoSaid · UI/UX review · 28 Nov 2026</div>
+    <h1>Nine ways WhoSaid could look</h1>
+    <p>A review of the current app, nine distinct interface directions built on the same clinic-visit demo, colour
+      schemes drawn from Sanzo Wada’s <i>A Dictionary of Color Combinations</i> (plus one direction on the Tailwind CSS
+      palette that most websites use), and a plan for creating, viewing,
+      editing and deleting everything the app stores.</p>
+  </header>
+
+  <section id="review-sec">
+    <div class="section-head">
+      <div class="eyebrow">01 · What the current app does</div>
+      <h2>UX review of the working build</h2>
+      <p class="muted">Read from the code of the Docker build (Home, Recording, Processing, Name Speakers, Results,
+        People, Settings). Ordered by how much each one hurts the main flow.</p>
+    </div>
+    <div class="review" id="review"></div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <div class="eyebrow">02 · Directions</div>
+      <h2>Nine directions at a glance</h2>
+      <p class="muted">Each card shows the Results screen with that direction’s top-ranked colour scheme. Pick one to
+        open it below with all three screens and the palette bench.</p>
+    </div>
+    <div class="gallery" id="gallery"></div>
+  </section>
+
+  <section id="stage-sec">
+    <div class="stage">
+      <div>
+        <div class="stage-info" id="info"></div>
+        <div class="screens" id="screens"></div>
+      </div>
+      <aside class="bench" aria-label="Colour scheme">
+        <div class="row" style="justify-content: space-between">
+          <h3>Colour scheme</h3>
+          <div class="seg" role="group" aria-label="App theme">
+            <button id="mode-light" aria-pressed="true">Light</button>
+            <button id="mode-dark" aria-pressed="false">Dark</button>
+          </div>
+        </div>
+        <div class="current" id="current"></div>
+        <div>
+          <div class="eyebrow" style="margin-bottom: 8px">Recommended for this direction</div>
+          <div class="recs" id="recs"></div>
+        </div>
+        <details class="browse" id="browse">
+          <summary>Browse all 348 combinations</summary>
+          <div class="browse-tools">
+            <div class="seg" role="group" aria-label="Number of colours">
+              <button data-n="0" aria-pressed="true">All</button>
+              <button data-n="2" aria-pressed="false">2</button>
+              <button data-n="3" aria-pressed="false">3</button>
+              <button data-n="4" aria-pressed="false">4</button>
+            </div>
+            <input id="q" type="search" placeholder="Colour name, e.g. Cobalt">
+          </div>
+          <div class="all" id="all"></div>
+        </details>
+        <div class="row">
+          <button class="btn primary" id="copy">Copy CSS tokens</button>
+          <span class="small muted" id="copied" role="status"></span>
+        </div>
+        <textarea class="tokens" id="tokens" readonly aria-label="CSS tokens for the app" hidden></textarea>
+      </aside>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <div class="eyebrow">03 · Create, read, update, delete</div>
+      <h2>CRUD plan for every kind of data</h2>
+      <p class="muted">What the build supports today and what each entity should support, with the voice command for
+        each action. Every action stays possible by voice and by touch.</p>
+    </div>
+    <div class="crud-wrap"><table class="crud" id="crud"></table></div>
+    <div class="patterns" id="patterns"></div>
+    <div class="api" id="api"></div>
+  </section>
+
+  <footer>
+    <div>Colour combinations: Sanzo Wada, <i>A Dictionary of Color Combinations</i> (Seigensha, 2010), numbered as in the
+      book. Colour data from <a href="https://github.com/mattdesl/dictionary-of-colour-combinations">mattdesl/dictionary-of-colour-combinations</a> (MIT).</div>
+    <div>Workspace palettes: Tailwind CSS default colour scales (<a href="https://tailwindcss.com/docs/colors">tailwindcss.com</a>, MIT), shades used as published.</div>
+    <div>Book colours are adjusted only where needed to meet WCAG contrast; each adjustment is listed in the bench.</div>
+  </footer>
+</div>
+
+<script>
+const WADA = {"colors":[["Hermosa Pink","#f9c1ce",83.4,22.1,1.6],["Corinthian Pink","#f8b6ba",80.3,25.4,7.9],["Cameo Pink","#e0b3b6",77.2,17.2,4.9],["Fawn","#d1b0a7",74.5,11.2,9.4],["Light Brown Drab","#b59392",64.1,13.0,5.3],["Coral Red","#f58e84",70.3,39.3,23.2],["Fresh Color","#f6917e",71.0,37.5,27.3],["Grenadine Pink","#f48067",66.9,43.8,34.7],["Eosine Pink","#f37f94",67.3,46.7,10.3],["Spinel Red","#f27291",64.5,52.2,8.3],["Old Rose","#d46d7a",58.8,42.1,12.3],["Eugenia Red | A","#e2625e",58.4,50.8,28.5],["Eugenia Red | B","#da525d",54.3,54.7,23.7],["Raw Sienna","#bb7125",55.1,25.5,52.2],["Vinaceous Tawny","#c56127",53.2,38.2,50.2],["Jasper Red","#eb5324",56.8,58.4,57.6],["Spectrum Red","#e31f26",49.6,70.9,50.1],["Red Orange","#dd4027",51.8,60.6,50.9],["Etruscan Red","#c55347",50.7,45.9,31.1],["Burnt Sienna","#ae5224",46.4,36.2,43.8],["Ochre Red","#ab544d",46.8,35.7,21.8],["Scarlet","#cb2f43",46.5,61.5,28.9],["Carmine","#cc1236",44.3,67.2,33.7],["Indian Lake","#c53c69",47.5,57.2,6.7],["Rosolanc Purple","#b73f74",45.9,52.4,-3.2],["Pomegranite Purple","#b71f57",41.4,61.0,8.4],["Hydrangea Red","#a94151",43.1,44.4,14.2],["Brick Red","#a84222",42.5,41.5,40.7],["Carmine Red","#a62c37",38.7,50.2,24.7],["Pompeian Red","#ab2439",38.9,54.8,23.8],["Red","#a72144",37.9,54.6,15.4],["Brown","#7c4226",35.1,23.5,28.6],["Hay's Russet","#793327",31.2,30.7,23.5],["Vandyke Red","#82241f",30.2,40.6,27.6],["Pansy Purple","#7d133a",27.6,45.9,6.1],["Pale Burnt Lake","#802626",30.2,39.0,22.7],["Violet Red","#642d5e",27.8,30.4,-17.7],["Vistoris Lake","#6d4145",33.1,20.3,6.1],["Sulpher Yellow","#f5ecc2",93.2,-1.7,21.6],["Pale Lemon Yellow","#ffefae",94.9,-0.1,34.1],["Naples Yellow","#fbe6a0",91.7,0.3,36.6],["Ivory Buff","#ebd3a2",85.6,3.4,27.3],["Seashell Pink","#fdd4bd",88.1,12.1,17.3],["Light Pinkish Cinnamon","#fcc79b",84.2,15.6,29.8],["Pinkish Cinnamon","#eeb480",77.8,17.2,34.7],["Cinnamon Buff","#fdc57e",83.5,14.7,43.7],["Cream Yellow","#fdbf68",81.8,16.5,52.0],["Golden Yellow","#f3a257",73.9,25.9,51.2],["Vinaceous Cinnamon","#eea78c",75.0,24.7,24.8],["Ochraceous Salmon","#d8a37b",71.4,16.5,29.1],["Isabella Color","#c5a56e",69.7,7.1,33.0],["Maple","#c59f6b",68.2,9.6,32.9],["Olive Buff","#c1c494",78.0,-7.1,23.7],["Ecru","#c2ae93",72.2,4.2,16.7],["Yellow","#fff200",95.0,-6.5,95.6],["Lemon Yellow","#f8ed43",92.7,-9.4,77.8],["Apricot Yellow","#ffdd00",89.4,1.9,89.5],["Pyrite Yellow","#cab356",73.6,0.4,49.8],["Olive Ocher","#d6b43e",74.9,3.6,61.8],["Yellow Ocher","#e2b540",76.2,8.4,62.8],["Orange Yellow","#fcb315",78.5,19.6,78.2],["Yellow Orange","#f99d1b",73.0,29.4,72.9],["Apricot Orange","#f68c50",69.4,37.7,49.6],["Orange","#f37420",63.8,47.2,64.7],["Peach Red","#f15a30",59.1,57.5,54.4],["English Red","#d96629",57.2,43.3,54.4],["Cinnamon Rufous","#c27544",57.2,27.8,40.2],["Orange Rufous","#c16b27",54.6,31.6,51.2],["Sulphine Yellow","#c19f2c",67.2,4.3,60.6],["Khaki","#bc892b",61.0,13.9,55.1],["Citron Yellow","#b2b73e",72.5,-13.1,58.2],["Citrine","#b09f36",65.6,-2.6,54.5],["Buffy Citrine","#96874d",56.6,0.0,33.3],["Dark Citrine","#8b835b",54.7,-1.4,23.1],["Light Grayish Olive","#848061",53.2,-2.3,17.0],["Krongbergs Green","#84875e",55.1,-6.2,21.5],["Olive","#837e31",52.2,-5.7,41.5],["Orange Citrine","#986f2d",50.2,11.5,42.0],["Sudan Brown","#a36752",49.9,23.0,22.5],["Olive Green","#6b7140",46.4,-8.5,26.5],["Light Brownish Olive","#806e4b",47.5,3.7,22.2],["Deep Grayish Olive","#635a3a",38.6,-0.3,19.9],["Pale Raw Umber","#71502f",37.1,11.2,25.0],["Sepia","#644b1e",33.8,6.9,30.2],["Madder Brown","#762c19",29.1,32.0,29.3],["Mars Brown Tobacco","#653514",28.0,20.5,29.8],["Vandyke Brown","#4b3317",23.8,8.5,22.1],["Turquoise Green","#b5decc",85.3,-16.9,4.6],["Glaucous Green","#b4cdc2",80.3,-10.2,2.3],["Dark Greenish Glaucous","#b7c2a9",77.1,-7.6,11.4],["Yellow Green","#afd472",80.6,-24.6,43.9],["Light Green Yellow","#c7d14f",81.1,-15.9,60.6],["Night Green","#87c540",73.3,-36.0,57.0],["Olive Yellow","#a6a159",65.5,-6.1,37.8],["Artemesia Green","#709390",58.1,-12.8,-2.9],["Andover Green","#6d7e77",51.2,-7.8,1.5],["Rainette Green","#8fa071",63.7,-12.5,22.4],["Chromium Green","#719470",57.9,-18.1,15.0],["Pistachio Green","#648f7b",55.8,-18.6,5.7],["Sea Green","#00b49b",65.1,-48.9,0.5],["Benzol Green","#00978d",53.6,-54.6,-8.3],["Light Porcelain Green","#00908a",53.3,-37.5,-6.8],["Green","#489b6e",57.8,-34.5,15.6],["Dull Viridian Green","#009465",53.5,-49.0,14.4],["Oil Green","#819238",57.6,-16.0,43.8],["Diamine Green","#1a7444",42.7,-35.7,18.6],["Cossack Green","#437742",45.5,-27.2,23.4],["Lincoln Green","#555832",36.3,-5.9,21.2],["Blackish Olive","#42533e",33.3,-10.1,9.7],["Deep Slate Olive","#253122",18.8,-7.7,7.5],["Nile Blue","#bce4e5",87.7,-13.3,-5.0],["Pale King's Blue","#a7d4e4",82.2,-12.7,-12.9],["Light Glaucous Blue","#a5c8d1",78.2,-10.6,-8.7],["Salvia Blue","#97acc8",69.5,-2.8,-16.8],["Cobalt Green","#96d1aa",79.0,-25.6,13.0],["Calamine BLue","#78cdd0",77.1,-26.2,-10.4],["Venice Green","#62c6bf",73.7,-31.7,-6.1],["Cerulian Blue","#0093a5",55.0,-30.2,-20.1],["Peacock Blue","#00939b",52.8,-48.9,-17.5],["Green Blue","#099197",54.1,-31.3,-12.9],["Olympic Blue","#5a82b3",53.1,-3.6,-30.7],["Blue","#006eb8",43.5,-8.8,-48.8],["Antwarp Blue","#007190",42.0,-29.1,-27.7],["Helvetia Blue","#005b8d",35.3,-12.1,-36.4],["Dark Medici Blue","#547076",45.1,-9.2,-6.9],["Dusky Green","#004f46",28.0,-36.3,-3.3],["Deep Lyons Blue","#1c4286",28.5,6.6,-42.7],["Violet Blue","#40456a",30.1,5.4,-22.4],["Vandar Poel's Blue","#064f6e",30.8,-11.3,-24.5],["Dark Tyrian Blue","#12354e",20.6,-5.8,-19.1],["Dull Violet Black","#1e0e3f",8.1,19.4,-28.8],["Deep Indigo","#051230",5.8,4.1,-21.8],["Deep Slate Green","#112f2c",16.9,-12.1,-2.2],["Grayish Lavender - A","#b5b1d8",73.4,7.5,-19.4],["Grayish Lavender - B","#c0a9b3",71.3,10.0,-2.2],["Laelia Pink","#ca92a8",66.5,24.3,-2.7],["Lilac","#b984af",61.5,25.9,-14.3],["Eupatorium Purple","#bf5892",52.2,46.7,-11.7],["Light Mauve","#9a72aa",53.6,23.9,-24.0],["Aconite Violet","#a36aa5",52.7,30.7,-22.4],["Dull Blue Violet","#80719e",50.2,13.4,-22.5],["Dark Soft Violet","#66629c",44.0,12.3,-31.2],["Blue Violet","#6450a1",39.1,23.6,-41.9],["Purple Drab","#84565b",41.9,19.9,5.6],["Deep Violet / Plumbeous","#70727c",48.0,0.8,-5.9],["Veronia Purple","#8c4c62",41.0,29.6,0.1],["Dark Slate Purple","#704357",34.3,22.2,-3.6],["Taupe Brown","#7a4456",36.2,25.6,0.1],["Violet Carmine","#713b4c",32.3,25.9,0.8],["Violet","#4f4086",31.5,20.7,-37.9],["Red Violet","#59256a",25.1,33.1,-30.1],["Cotinga Purple","#501345",18.4,32.9,-15.8],["Dusky Madder Violet","#4e1d4c",20.1,28.6,-18.3],["White","#ffffff",100.0,0.0,0.0],["Neutral Gray","#b6bfc1",76.7,-3.0,-2.0],["Mineral Gray","#a2b0ad",70.8,-5.6,-0.1],["Warm Gray","#a1a39a",66.7,-2.2,4.7],["Slate Color","#34454c",27.8,-5.4,-7.0],["Black","#111314",5.6,-0.4,-1.1]],"combos":{"1":[65,117],"2":[61,129],"3":[13,39],"4":[50,150],"5":[106,128],"6":[7,131],"7":[63,88],"8":[66,133],"9":[36,140],"10":[66,73],"11":[41,155],"12":[50,119],"13":[13,145],"14":[9,40],"15":[100,133],"16":[33,111],"17":[12,99],"18":[3,152],"19":[85,92],"20":[115,135],"21":[7,99],"22":[54,126],"23":[45,138],"24":[83,145],"25":[18,110],"26":[47,82],"27":[1,157],"28":[84,131],"29":[75,113],"30":[29,155],"31":[17,39],"32":[49,92],"33":[13,157],"34":[8,154],"35":[4,28],"36":[68,87],"37":[27,150],"38":[105,126],"39":[22,123],"40":[14,70],"41":[73,115],"42":[59,149],"43":[1,139],"44":[101,120],"45":[42,55],"46":[63,158],"47":[18,134],"48":[24,123],"49":[111,121],"50":[41,152],"51":[28,121],"52":[38,158],"53":[61,152],"54":[100,112],"55":[10,153],"56":[134,149],"57":[147,157],"58":[32,99],"59":[8,71],"60":[39,129],"61":[91,151],"62":[54,158],"63":[37,117],"64":[139,141],"65":[68,115],"66":[58,79],"67":[120,129],"68":[4,54],"69":[156,158],"70":[13,107],"71":[29,49],"72":[38,111],"73":[82,96],"74":[87,119],"75":[111,127],"76":[39,156],"77":[12,128],"78":[44,116],"79":[84,119],"80":[38,138],"81":[47,156],"82":[32,152],"83":[52,127],"84":[42,132],"85":[14,122],"86":[13,99],"87":[1,70],"88":[42,121],"89":[61,127],"90":[8,139],"91":[37,67],"92":[5,100],"93":[71,112],"94":[41,125],"95":[32,130],"96":[59,76],"97":[1,18],"98":[84,127],"99":[39,117],"100":[72,140],"101":[2,126],"102":[41,67],"103":[66,152],"104":[28,38],"105":[2,97],"106":[122,130],"107":[56,74],"108":[8,27],"109":[39,108],"110":[31,86],"111":[39,90],"112":[7,158],"113":[42,86],"114":[60,122],"115":[40,64],"116":[2,142],"117":[22,158],"118":[59,86],"119":[112,129],"120":[2,29],"121":[31,49,107],"122":[22,46,100],"123":[5,55,147],"124":[35,59,93],"125":[3,117,127],"126":[41,59,126],"127":[45,98,141],"128":[1,116,138],"129":[56,69,113],"130":[13,28,149],"131":[13,65,118],"132":[38,47,71],"133":[33,71,99],"134":[8,138,150],"135":[38,106,113],"136":[21,103,150],"137":[18,45,98],"138":[47,55,116],"139":[113,131,154],"140":[47,122,157],"141":[63,90,129],"142":[26,68,113],"143":[121,136,156],"144":[24,63,158],"145":[31,70,130],"146":[69,81,105],"147":[9,33,87],"148":[58,60,117],"149":[58,63,132],"150":[42,70,88],"151":[38,61,128],"152":[18,32,112],"153":[8,60,70],"154":[22,54,121],"155":[15,100,131],"156":[58,114,149],"157":[34,58,120],"158":[55,66,92],"159":[69,115,133],"160":[68,82,124],"161":[31,44,123],"162":[10,96,136],"163":[56,87,122],"164":[17,60,149],"165":[2,9,37],"166":[7,40,132],"167":[53,111,128],"168":[55,128,145],"169":[1,39,156],"170":[24,60,150],"171":[35,61,88],"172":[66,122,150],"173":[55,84,87],"174":[1,134,147],"175":[44,52,142],"176":[0,42,115],"177":[35,72,133],"178":[41,112,119],"179":[17,47,126],"180":[45,138,154],"181":[28,149,151],"182":[13,86,131],"183":[144,145,150],"184":[9,41,74],"185":[4,18,39],"186":[32,49,121],"187":[123,134,139],"188":[96,113,114],"189":[55,109,116],"190":[41,65,158],"191":[4,59,121],"192":[46,86,144],"193":[7,40,101],"194":[15,42,120],"195":[9,39,154],"196":[70,111,142],"197":[8,141,154],"198":[19,56,102],"199":[20,80,126],"200":[28,52,97],"201":[7,76,114],"202":[87,114,157],"203":[39,48,107],"204":[24,66,112],"205":[35,48,149],"206":[1,47,66],"207":[78,88,158],"208":[38,119,122],"209":[41,61,113],"210":[45,55,107],"211":[62,93,131],"212":[29,77,113],"213":[48,56,111],"214":[41,78,149],"215":[46,121,137],"216":[15,102,158],"217":[35,49,105],"218":[123,133,144],"219":[15,97,125],"220":[25,49,139],"221":[28,154,158],"222":[59,61,67],"223":[4,49,87],"224":[9,124,147],"225":[22,125,146],"226":[37,46,149],"227":[0,112,117],"228":[28,39,154],"229":[47,109,154],"230":[7,87,114],"231":[2,32,120],"232":[22,44,131],"233":[28,72,127],"234":[45,82,111],"235":[41,61,134],"236":[69,126,143],"237":[28,84,113],"238":[49,151,156],"239":[4,57,88],"240":[6,54,117],"241":[17,39,50,124],"242":[8,19,105,158],"243":[13,41,79,157],"244":[4,14,95,122],"245":[28,104,129,157],"246":[1,27,38,45],"247":[13,56,100,126],"248":[8,69,133,146],"249":[32,53,58,124],"250":[57,64,99,110],"251":[30,54,105,157],"252":[12,13,68,119],"253":[55,62,151,157],"254":[1,38,76,135],"255":[13,57,115,158],"256":[48,63,103,158],"257":[16,60,121,139],"258":[35,44,76,122],"259":[55,119,123,156],"260":[10,48,88,99],"261":[30,39,115,156],"262":[12,41,71,106],"263":[19,44,87,157],"264":[1,17,89,117],"265":[10,56,93,130],"266":[16,41,96,100],"267":[46,61,100,121],"268":[4,13,109,110],"269":[13,35,139,158],"270":[12,38,79,106],"271":[25,114,119,132],"272":[39,63,87,113],"273":[0,34,78,154],"274":[64,73,120,138],"275":[18,53,84,147],"276":[8,42,90,158],"277":[9,24,76,130],"278":[46,58,106,125],"279":[13,48,53,129],"280":[12,107,135,147],"281":[39,100,114,122],"282":[12,51,114,136],"283":[20,35,97,116],"284":[11,56,99,125],"285":[4,19,64,87],"286":[19,60,118,127],"287":[8,57,111,115],"288":[61,83,147,158],"289":[55,91,127,130],"290":[37,39,107,114],"291":[91,99,114,115],"292":[39,44,50,53],"293":[13,87,94,102],"294":[38,46,106,113],"295":[46,54,121,130],"296":[38,49,82,157],"297":[19,61,79,127],"298":[13,55,64,158],"299":[23,48,104,122],"300":[7,46,87,115],"301":[16,41,96,139],"302":[46,53,110,122],"303":[40,64,109,154],"304":[32,46,73,100],"305":[44,56,70,87],"306":[55,100,103,110],"307":[22,133,139,151],"308":[3,21,65,114],"309":[47,62,127,128],"310":[38,44,76,109],"311":[29,46,89,91],"312":[19,61,94,123],"313":[22,54,105,158],"314":[8,32,126,152],"315":[7,38,47,137],"316":[33,103,149,150],"317":[43,53,55,87],"318":[80,108,125,132],"319":[13,56,61,106],"320":[5,38,104,112],"321":[4,38,109,113],"322":[16,27,137,142],"323":[45,70,84,158],"324":[29,120,139,154],"325":[12,40,59,132],"326":[38,64,90,92],"327":[8,13,53,134],"328":[27,62,86,101],"329":[46,134,151,157],"330":[52,110,113,119],"331":[23,130,138,149],"332":[5,21,109,125],"333":[19,55,114,121],"334":[42,76,90,122],"335":[33,61,149,157],"336":[8,32,39,108],"337":[37,135,148,158],"338":[28,60,125,134],"339":[49,65,112,127],"340":[64,99,154,158],"341":[7,106,109,112],"342":[1,46,77,109],"343":[19,41,81,128],"344":[45,126,139,158],"345":[32,110,116,142],"346":[24,87,91,95],"347":[93,99,123,136],"348":[52,106,109,151]}};
+
+/* ---------------- colour maths ---------------- */
+const hex2rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const rgb2hex = c => '#' + c.map(v => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, '0')).join('');
+const mix = (a, b, t) => { const x = hex2rgb(a), y = hex2rgb(b); return rgb2hex(x.map((v, i) => v + (y[i] - v) * t)); };
+const lin = v => { v /= 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+const lum = h => { const [r, g, b] = hex2rgb(h).map(lin); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+const contrast = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+function lab(h) {
+  const [r, g, b] = hex2rgb(h).map(lin);
+  const f = t => t > 0.008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116;
+  const X = f((0.4124 * r + 0.3576 * g + 0.1805 * b) / 0.95047), Y = f(0.2126 * r + 0.7152 * g + 0.0722 * b), Z = f((0.0193 * r + 0.1192 * g + 0.9505 * b) / 1.08883);
+  return [116 * Y - 16, 500 * (X - Y), 200 * (Y - Z)];
+}
+const L = h => lab(h)[0];
+const chroma = h => { const [, a, b] = lab(h); return Math.hypot(a, b); };
+const hue = h => { const [, a, b] = lab(h); return (Math.atan2(b, a) * 180 / Math.PI + 360) % 360; };
+const dE = (p, q) => { const a = lab(p), b = lab(q); return Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]); };
+function ensure(c, against, ratio, toward) {
+  for (let t = 0; t <= 1.0001; t += 0.04) { const m = mix(c, toward, t); if (contrast(m, against) >= ratio) return m; }
+  return toward;
+}
+const onColor = c => contrast(c, '#ffffff') >= contrast(c, '#141414') ? '#ffffff' : '#141414';
+
+/* ---------------- dictionary ---------------- */
+const COLORS = WADA.colors.map(([name, hex]) => ({ name, hex }));
+const COMBOS = Object.entries(WADA.combos).map(([n, idx]) => ({ n: +n, idx, cols: idx.map(i => COLORS[i]) }));
+const BY_N = Object.fromEntries(COMBOS.map(c => [c.n, c]));
+/* Tailwind CSS default colour scales (v3), only the shades used here */
+const TW = {
+  slate: { 50: '#f8fafc', 100: '#f1f5f9', 200: '#e2e8f0', 400: '#94a3b8', 600: '#475569', 800: '#1e293b', 900: '#0f172a', 950: '#020617' },
+  zinc: { 50: '#fafafa', 100: '#f4f4f5', 200: '#e4e4e7', 400: '#a1a1aa', 600: '#52525b', 800: '#27272a', 900: '#18181b', 950: '#09090b' },
+  stone: { 50: '#fafaf9', 100: '#f5f5f4', 200: '#e7e5e4', 400: '#a8a29e', 600: '#57534e', 800: '#292524', 900: '#1c1917', 950: '#0c0a09' },
+  red: { 400: '#f87171', 600: '#dc2626', 700: '#b91c1c' }, orange: { 400: '#fb923c', 600: '#ea580c', 700: '#c2410c' },
+  amber: { 400: '#fbbf24', 600: '#d97706', 700: '#b45309' }, lime: { 400: '#a3e635', 600: '#65a30d', 700: '#4d7c0f' },
+  emerald: { 400: '#34d399', 600: '#059669', 700: '#047857' }, teal: { 400: '#2dd4bf', 600: '#0d9488', 700: '#0f766e' },
+  sky: { 400: '#38bdf8', 600: '#0284c7', 700: '#0369a1' }, blue: { 400: '#60a5fa', 600: '#2563eb', 700: '#1d4ed8' },
+  indigo: { 400: '#818cf8', 600: '#4f46e5', 700: '#4338ca' }, violet: { 400: '#a78bfa', 600: '#7c3aed', 700: '#6d28d9' },
+  fuchsia: { 400: '#e879f9', 600: '#c026d3', 700: '#a21caf' }, pink: { 400: '#f472b6', 600: '#db2777', 700: '#be185d' },
+  rose: { 400: '#fb7185', 600: '#e11d48', 700: '#be123c' },
+};
+const cap = w => w[0].toUpperCase() + w.slice(1);
+const lightShade = h => (['amber', 'lime', 'orange'].includes(h) ? 700 : 600);
+const TW_SCHEMES = [
+  ['indigo', 'slate', 600, ['indigo', 'emerald', 'amber', 'rose']],
+  ['emerald', 'zinc', 700, ['emerald', 'sky', 'violet', 'orange']],
+  ['rose', 'stone', 600, ['rose', 'teal', 'amber', 'indigo']],
+  ['sky', 'slate', 700, ['sky', 'fuchsia', 'lime', 'orange']],
+  ['violet', 'zinc', 600, ['violet', 'teal', 'pink', 'amber']],
+  ['amber', 'stone', 700, ['amber', 'blue', 'emerald', 'rose']],
+  ['teal', 'slate', 700, ['teal', 'orange', 'indigo', 'pink']],
+  ['blue', 'zinc', 600, ['blue', 'red', 'emerald', 'violet']],
+].map(([acc, neu, shade, spk]) => {
+  const N = TW[neu];
+  return {
+    n: `tw-${acc}-${neu}`, tw: true, name: `${cap(acc)} on ${cap(neu)}`,
+    cols: [{ name: `${neu}-100`, hex: N[100] }, { name: `${acc}-${shade}`, hex: TW[acc][shade] },
+      ...spk.slice(1).map(h => ({ name: `${h}-${lightShade(h)}`, hex: TW[h][lightShade(h)] })), { name: `${neu}-900`, hex: N[900] }],
+    light: { bg: N[50], surface: '#ffffff', surface2: N[100], line: N[200], fg: N[900], muted: N[600], accent: TW[acc][shade], speakers: spk.map(h => TW[h][lightShade(h)]) },
+    dark: { bg: N[950], surface: N[900], surface2: N[800], line: N[800], fg: N[50], muted: N[400], accent: TW[acc][400], speakers: spk.map(h => TW[h][400]) },
+  };
+});
+TW_SCHEMES.forEach(s => { BY_N[s.n] = s; });
+function twTheme(c, mode) {
+  const t = c[mode];
+  const th = { ...t, onAccent: onColor(t.accent), raws: c.cols.slice(0, 4).map(x => x.hex), notes: [] };
+  th.checks = [
+    ['Text on background', contrast(th.fg, th.bg), 4.5],
+    ['Secondary text', contrast(th.muted, th.bg), 4.5],
+    ['Accent on background', contrast(th.accent, th.bg), 3],
+    ['Label on accent', contrast(th.onAccent, th.accent), 4.5],
+    ['Weakest speaker colour', Math.min(...th.speakers.map(s => contrast(s, th.bg))), 3],
+  ];
+  return th;
+}
+const label = c => (c.tw ? `Tailwind · ${c.name}` : `Wada No. ${c.n}`);
+const related = {}; // colour index -> combos containing it
+COMBOS.forEach(c => c.idx.forEach(i => (related[i] = related[i] || []).push(c.n)));
+
+function derive(combo, mode) {
+  if (combo.tw) return twTheme(combo, mode);
+  const hexes = combo.cols.map(c => c.hex);
+  const byL = [...hexes].sort((a, b) => L(b) - L(a));
+  const notes = [];
+  let bg, fg;
+  if (mode === 'light') {
+    bg = byL[0];
+    if (L(bg) < 93) { let t = 0; while (L(mix(byL[0], '#ffffff', t)) < 94 && t < 1) t += 0.05; bg = mix(byL[0], '#ffffff', t); notes.push(`Background lightened from ${nameOf(byL[0])}`); }
+    fg = ensure(byL[byL.length - 1], bg, 10, '#101012');
+    if (fg !== byL[byL.length - 1]) notes.push(`Text darkened from ${nameOf(byL[byL.length - 1])}`);
+  } else {
+    bg = byL[byL.length - 1];
+    if (L(bg) > 16) { let t = 0; while (L(mix(bg, '#0b0b0c', t)) > 14 && t < 1) t += 0.05; bg = mix(byL[byL.length - 1], '#0b0b0c', t); notes.push(`Background deepened from ${nameOf(byL[byL.length - 1])}`); }
+    fg = ensure(byL[0], bg, 10, '#f8f8f6');
+    if (fg !== byL[0]) notes.push(`Text lightened from ${nameOf(byL[0])}`);
+  }
+  const surface = mix(bg, fg, mode === 'light' ? 0.05 : 0.08);
+  const surface2 = mix(bg, fg, mode === 'light' ? 0.11 : 0.15);
+  const line = mix(bg, fg, mode === 'light' ? 0.15 : 0.2);
+  const muted = ensure(mix(fg, bg, 0.45), bg, 4.6, fg);
+  const pool = hexes.filter(h => dE(h, bg) > 12);
+  const fgSrc = mode === 'light' ? byL[byL.length - 1] : byL[0];
+  const notText = pool.filter(h => h !== fgSrc && dE(h, fg) > 18);
+  const accentSrc = (notText.length ? notText : pool.length ? pool : hexes).slice().sort((a, b) => chroma(b) - chroma(a))[0];
+  let accent = ensure(accentSrc, bg, 3.2, fg);
+  // the label on a filled button must reach 4.5:1 too
+  for (let t = 0; t <= 1.0001 && contrast(onColor(accent), accent) < 4.5; t += 0.04) accent = mix(ensure(accentSrc, bg, 3.2, fg), mode === 'light' ? '#101012' : '#ffffff', t);
+  if (accent !== accentSrc) notes.push(`Accent ${nameOf(accentSrc)} adjusted for contrast`);
+  // speakers: the combination's own colours first, then colours from combinations that share one of them
+  const speakers = [];
+  const addSpk = h => { const s = ensure(h, bg, 3, fg); if (speakers.every(x => dE(x, s) > 16)) speakers.push(s); };
+  [accentSrc, ...pool.sort((a, b) => chroma(b) - chroma(a))].forEach(addSpk);
+  if (speakers.length < 4) {
+    const cands = [...new Set(combo.idx.flatMap(i => related[i]).flatMap(n => BY_N[n].idx))].map(i => COLORS[i].hex)
+      .filter(h => dE(h, bg) > 15);
+    while (speakers.length < 4 && cands.length) {
+      cands.sort((a, b) => Math.min(...speakers.map(s => dE(s, b))) - Math.min(...speakers.map(s => dE(s, a))));
+      const pick = cands.shift();
+      if (Math.min(...speakers.map(s => dE(s, pick))) < 10) break;
+      addSpk(pick);
+    }
+    if (speakers.length < 4) notes.push('Extra speaker colours borrowed from linked combinations');
+  }
+  while (speakers.length < 4) speakers.push(mix(speakers[speakers.length % speakers.length] || accent, fg, 0.35 * speakers.length / 4));
+  const raws = [...hexes]; while (raws.length < 4) raws.push(raws[raws.length % hexes.length]);
+  const checks = [
+    ['Text on background', contrast(fg, bg), 4.5],
+    ['Secondary text', contrast(muted, bg), 4.5],
+    ['Accent on background', contrast(accent, bg), 3],
+    ['Label on accent', contrast(onColor(accent), accent), 4.5],
+    ['Weakest speaker colour', Math.min(...speakers.map(s => contrast(s, bg))), 3],
+  ];
+  return { bg, fg, surface, surface2, line, muted, accent, onAccent: onColor(accent), speakers, raws, notes, checks };
+}
+function nameOf(h) { const c = COLORS.find(x => x.hex.toLowerCase() === h.toLowerCase()); return c ? c.name : h; }
+function applyVars(el, th) {
+  const s = el.style;
+  s.setProperty('--bg', th.bg); s.setProperty('--fg', th.fg); s.setProperty('--surface', th.surface); s.setProperty('--surface2', th.surface2);
+  s.setProperty('--line', th.line); s.setProperty('--muted', th.muted); s.setProperty('--accent', th.accent); s.setProperty('--on-accent', th.onAccent);
+  th.speakers.forEach((c, i) => s.setProperty(`--s${i + 1}`, c));
+  th.raws.forEach((c, i) => { s.setProperty(`--r${i + 1}`, c); s.setProperty(`--on-r${i + 1}`, onColor(c)); });
+}
+
+/* ---------------- templates ---------------- */
+const TEMPLATES = [
+  { id: 'thread', name: 'Thread', line: 'Feels like WhatsApp: every voice is a chat bubble.',
+    who: 'Anyone who already lives in WhatsApp; families and small teams.', why: 'Zero learning curve: voice notes, bubbles, long-press menus and a composer are patterns 500M+ Indians use daily.',
+    risk: 'Long meetings become a very long scroll; summary must stay pinned.', type: 'Noto Sans + Noto Sans Devanagari',
+    crud: ['Long-press a bubble: move to another person, edit words, hide', 'Swipe a conversation: rename or delete with undo'], mode: 'light', want: 3, chroma: 'mid', spread: 55 },
+  { id: 'ledger', name: 'Bahi Khata', line: 'A ruled register book: who, when and what, in columns.',
+    who: 'Shopkeepers, contractors, committees who keep written registers.', why: 'Mirrors the bahi-khata ledger: columns for time and name make "who said what" scannable, and tasks read like entries to tick off.',
+    risk: 'Serif text on ruled lines is less legible on small, cheap screens.', type: 'Literata + IBM Plex Mono',
+    crud: ['Pencil on any row edits it inline', 'Deleted rows are struck through with Undo, never vanish'], mode: 'light', want: 2, chroma: 'low', spread: 60 },
+  { id: 'saathi', name: 'Saathi', line: 'Huge targets and pictures for people who don’t read.',
+    who: 'Elders and anyone not comfortable reading; the core "everyday access for all" user.', why: 'Atkinson Hyperlegible type, 3 controls per screen, icons with labels, one transcript line at a time with a big play button.',
+    risk: 'Fewer things fit on screen; power users will want a denser view.', type: 'Atkinson Hyperlegible',
+    crud: ['Delete is hold-to-confirm (2 s) so it can’t happen by accident', 'Every edit is a spoken question with Yes / No'], mode: 'light', want: 2, chroma: 'high', spread: 75 },
+  { id: 'studio', name: 'Studio', line: 'Waveform lanes: see exactly who spoke when.',
+    who: 'Journalists, researchers, people who check transcripts carefully.', why: 'Speaker lanes on a timeline make overlaps and mistakes visible; drag over a region to reassign it.',
+    risk: 'Most technical look; can intimidate first-time users.', type: 'Space Grotesk + JetBrains Mono',
+    crud: ['Drag across the waveform, then "Assign to…"', 'Drag one lane onto another to merge two speakers'], mode: 'dark', want: 3, chroma: 'high', spread: 55 },
+  { id: 'brief', name: 'Brief', line: 'Decisions and tasks first; the transcript is one tap away.',
+    who: 'Office teams, society committees, anyone who needs outcomes.', why: 'Answers "what did we decide and who does what" first, with a Tasks tab that collects tasks across all conversations.',
+    risk: 'Leans on summaries, which need the Sarvam key.', type: 'Manrope',
+    crud: ['Tasks: add by voice, tick done, change owner or date, swipe to delete', 'Conversations: rename inline'], mode: 'light', want: 2, chroma: 'mid', spread: 60 },
+  { id: 'poster', name: 'Poster', line: 'Bold colour blocks straight from the book, one per person.',
+    who: 'A memorable demo and pitch; younger users.', why: 'Uses Wada’s colours unaltered as big blocks, so each person becomes a colour you recognise at a glance.',
+    risk: 'Loud; text on mid-tone blocks needs care; weak for long transcripts.', type: 'Archivo Black + Archivo',
+    crud: ['Tap a block to open an edit sheet', 'Shake or say "undo" to restore the last change'], mode: 'light', want: 4, chroma: 'high', spread: 45 },
+  { id: 'paper', name: 'Paper', line: 'Quiet, calm and typographic, with one accent.',
+    who: 'Doctors, lawyers, professionals who want a record, not an app.', why: 'Names in the margin, generous whitespace and a single accent keep attention on the words.',
+    risk: 'Speaker colour is subtle; relies on names in the margin.', type: 'Instrument Serif + Inter',
+    crud: ['Text links for every action: Rename · Delete · Edit', 'Edits shown as a quiet change log'], mode: 'light', want: 2, chroma: 'low', spread: 65 },
+  { id: 'adda', name: 'Adda', line: 'Everyone around the table: the phone in the middle, faces around it.',
+    who: 'Families and friend groups; the warmest, most social option.', why: 'Shows the real setting (one phone, people around a table) and puts each person’s points on their own card.',
+    risk: 'The table metaphor gets crowded past 8 people.', type: 'Baloo 2 + Mukta',
+    crud: ['Tap a face to rename, re-record or forget a voice', 'Drag a face onto another to merge'], mode: 'light', want: 3, chroma: 'mid', spread: 50 },
+  { id: 'workspace', name: 'Workspace', source: 'tailwind', line: 'A modern web app: search bar, cards, tabs and undo toasts.',
+    who: 'Users of Notion, Gmail or Swiggy-style web apps; also the easiest to turn into a website and live link.', why: 'Uses the Tailwind CSS colour scales most websites are built with, so palettes come with tested light and dark shades and drop straight into the code.',
+    risk: 'The most generic look of the nine; it needs the voice bar and speaker colours to feel like WhoSaid.', type: 'Geist + Geist Mono',
+    crud: ['⋯ menu on every card: Rename, Re-check voices, Move to trash', 'Every change shows an Undo toast; a Trash tab keeps items 30 days'], mode: 'light' },
+];
+
+const P = [{ n: 'Rahul', i: 'R' }, { n: 'Dr Rao', i: 'DR' }, { n: 'Lakshmi', i: 'L' }];
+const LINES = [
+  [0, '00:01', 'Doctor sahab, mummy ki sugar kal se zyada aa rahi hai. Morning mein 210 thi.'],
+  [1, '00:07', 'मैं रिपोर्ट देख लेती हूँ। दवाई अभी दिन में कितनी बार ले रही हैं?'],
+  [2, '00:12', 'Subah ek tablet leti hoon. Raat ko kabhi kabhi bhool jaati hoon.'],
+  [1, '00:16', 'ठीक है। अब से दिन में दो टैबलेट।'],
+  [0, '00:40', 'Haan, main Saturday ka test book kar dunga.'],
+];
+const isDev = t => /[ऀ-ॿ]/.test(t);
+const txt = t => `<span class="${isDev(t) ? 'dev' : ''}">${t}</span>`;
+const av = (k, size) => `<span class="av" style="background:var(--s${k + 1});color:var(--on-s${k + 1}, #fff)${size ? `;width:${size}px;height:${size}px` : ''}">${P[k].i}</span>`;
+const icon = {
+  mic: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4"/></svg>',
+  play: '<svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>',
+  people: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 5.5 5"/></svg>',
+  list: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/></svg>',
+  pen: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>',
+};
+const wave = (n, seed = 1) => `<span class="wave">${Array.from({ length: n }, (_, i) => `<i style="height:${6 + Math.round(16 * Math.abs(Math.sin(i * 1.7 + seed)))}px"></i>`).join('')}</span>`;
+const status = '<div class="status"><span>9:41</span><span>●●● 5G</span></div>';
+
+const R = {
+  thread: {
+    home: () => `<div class="bar"><b>WhoSaid</b><span class="search">Search people or words</span></div><div class="body" style="gap:0">
+      <div class="chat"><div class="stack">${av(0)}${av(1)}${av(2)}</div><div class="t"><b>Clinic visit</b><div>Rahul: Main Saturday ka test book kar dunga</div></div><span class="small muted" style="font-size:10px">10:42</span></div>
+      <div class="chat" style="transform:translateX(-96px)"><div class="stack">${av(0)}${av(2)}</div><div class="t"><b>Site wages</b><div>Ramesh: 650 rupaye din ka, final</div></div><div class="swipe" style="right:-110px"><span style="background:var(--surface2)">Rename</span><span style="background:var(--accent);color:var(--on-accent)">Delete</span></div></div>
+      <div class="chat"><div class="stack">${av(1)}${av(2)}${av(0)}</div><div class="t"><b>Society meeting</b><div>Priya: Lift repair Arjun dekhega</div></div><span class="small muted" style="font-size:10px">Sun</span></div>
+      <div class="chat"><div class="stack">${av(0)}</div><div class="t"><b>People · 3 saved voices</b><div>Rahul, Dr Rao, Lakshmi</div></div></div>
+      </div><div class="fab">${icon.mic} Record</div>`,
+    name: () => `<div class="bar"><b>Name the voices</b><span class="search">2 of 3</span></div><div class="body">
+      <div class="bub sys"><div class="who" style="color:var(--s3)">Speaker 2</div><div style="display:flex;gap:6px;align-items:center;color:var(--s3)">${icon.play}${wave(18, 2)}<span class="small" style="font-size:10px;color:var(--muted)">0:05</span></div></div>
+      <div class="bub sys">Who is this?</div>
+      <div class="bub me">${icon.mic} Ye Lakshmi hai</div>
+      <div class="bub sys">Lakshmi, L-A-K-S-H-M-I. Correct?</div>
+      <div class="quick"><span>Yes</span><span>No</span><span>Skip</span><span>Type it</span></div>
+      <div class="bub sys" style="border:1.5px dashed var(--accent)">Save Lakshmi’s voice for next time? Lakshmi needs to say <b>“I agree”</b>.</div>
+      </div>`,
+    results: () => `<div class="bar"><div class="stack">${av(0)}${av(1)}${av(2)}</div><b>Clinic visit</b><span class="search">⋯</span></div><div class="body" style="position:relative">
+      <div class="pinned"><span><b>Summary</b> · 3 decisions · 3 tasks</span><span style="color:var(--accent);font-weight:700">Open</span></div>
+      ${LINES.slice(0, 4).map(([k, t, s]) => `<div class="line">${av(k)}<div class="bub sys"><div class="who" style="color:var(--s${k + 1})">${P[k].n} · ${t}</div>${txt(s)}</div></div>`).join('')}
+      <div class="menu"><div>▶ Play this line</div><div>Move to… Rahul</div><div>Edit words</div><div>Hide line</div></div>
+      <div class="composer"><span>Ask: who will book the test?</span><span class="mic">${icon.mic}</span></div></div>`,
+  },
+  ledger: {
+    home: () => `<div class="body"><div class="mono">Register · November</div><h4>Conversations</h4>
+      <table><tr><th>Date</th><th>Entry</th><th>Who</th><th>Min</th></tr>
+      <tr><td class="mono">27/11</td><td>Clinic visit <span class="pen">${icon.pen}</span></td><td>3</td><td class="mono">0:52</td></tr>
+      <tr><td class="mono">25/11</td><td>Site wages</td><td>5</td><td class="mono">6:10</td></tr>
+      <tr><td class="mono">23/11</td><td>Society meeting</td><td>8</td><td class="mono">24:05</td></tr>
+      <tr><td class="mono">20/11</td><td class="strike">Test recording</td><td></td><td class="undo">UNDO</td></tr></table>
+      <div class="newrow">+ New entry · say “start”</div>
+      <div class="mono" style="margin-top:auto">Total: 3 conversations · 31 min · 3 voices saved</div></div>`,
+    name: () => `<div class="body"><div class="mono">Voices · page 2</div><h4>Who is speaking?</h4>
+      <table><tr><th></th><th>Voice</th><th>Name</th></tr>
+      <tr><td>${icon.play}</td><td class="mono">Voice A</td><td class="nm" style="color:var(--s2)">Dr Rao <span class="mono">· known 0.91</span></td></tr>
+      <tr><td>${icon.play}</td><td class="mono">Voice B</td><td class="nm" style="color:var(--s1)">Rahul <span class="mono">· saved</span></td></tr>
+      <tr><td>${icon.play}</td><td class="mono">Voice C</td><td><span class="write">Lakshmi…</span> ${icon.mic}</td></tr></table>
+      <div class="box"><div class="mono">Consent</div><div class="chk"><i class="on"></i>Lakshmi said “I agree” · 27/11 10:44</div></div>
+      <div class="mono">Say the name, or write it on the line.</div></div>`,
+    results: () => `<div class="body"><div class="mono">27/11 · Clinic visit · 0:52</div><h4>Who said what</h4>
+      <table><tr><th>Time</th><th>Name</th><th>Words</th></tr>
+      ${LINES.slice(0, 4).map(([k, t, s]) => `<tr><td class="mono">${t}</td><td class="nm" style="color:var(--s${k + 1})">${P[k].n}</td><td>${txt(s)}</td></tr>`).join('')}</table>
+      <div class="box"><div class="mono">Hisaab · tasks</div>
+      <div class="chk"><i></i><span><b>Rahul</b> books sugar test · Sat</span></div><div class="chk"><i class="on"></i><span class="strike"><b>Lakshmi</b> second tablet</span></div></div></div>`,
+  },
+  saathi: {
+    home: () => `<div class="body"><span class="lang">हिन्दी ▾</span><div class="big-rec"><svg viewBox="0 0 24 24" width="54" height="54" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4"/></svg>Record</div>
+      <div class="tiles"><div class="tile">${icon.people}People</div><div class="tile">${icon.list}Past talks</div></div>
+      <div class="wide sec">${icon.play} Clinic visit · today</div></div>`,
+    name: () => `<div class="body"><div class="dots"><i class="on"></i><i class="on"></i><i></i></div><div class="play-big"><svg viewBox="0 0 24 24" width="44" height="44" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg></div>
+      <div class="q">Who is this?</div><div class="wide pri">${icon.mic} Say the name</div><div class="tiles"><div class="tile" style="padding:10px">Skip</div><div class="tile" style="padding:10px">Type</div></div></div>`,
+    results: () => `<div class="body"><div class="card"><div class="who">${av(0, 44)}Rahul</div><div>${LINES[4][2]}</div><div class="wide pri" style="padding:10px">${icon.play} Play</div></div>
+      <div class="dots"><i></i><i></i><i></i><i></i><i class="on"></i></div><div class="wide sec">${icon.mic} Ask a question</div>
+      <div class="hold"><span class="ring"></span>Hold to delete this talk</div></div>`,
+  },
+  studio: {
+    home: () => `<div class="body"><div class="mono">WHOSAID / RECORDINGS</div><h4>Library</h4>
+      ${[['Clinic visit', '00:52', [30, 25, 20, 25]], ['Site wages', '06:10', [15, 40, 10, 35]], ['Society meeting', '24:05', [20, 20, 30, 30]]].map(([n, d, w]) => `<div class="rec-item"><div style="display:flex;justify-content:space-between"><b>${n}</b><span class="mono">${d}</span></div><div class="segbar">${w.map((x, i) => `<i style="flex:${x};background:var(--s${(i % 3) + 1})"></i>`).join('')}</div></div>`).join('')}
+      <div class="rec-btn"><i></i></div><div class="mono" style="text-align:center">REC · say “start”</div></div>`,
+    name: () => `<div class="body"><div class="mono">ASSIGN VOICES · 2/3 LEFT</div><div class="bigwave">${Array.from({ length: 46 }, (_, i) => `<i style="height:${10 + Math.round(50 * Math.abs(Math.sin(i * 0.9)))}px;background:var(--s${i > 17 && i < 32 ? 3 : (i % 2) + 1})"></i>`).join('')}<span class="sel"></span></div>
+      <div class="tip">Speaker 3 · 00:12–00:16 · conf 0.84</div><b>Who is this?</b><div class="chips"><span>Rahul</span><span>Dr Rao</span><span class="on">+ Lakshmi</span><span>Same as…</span><span>Skip</span></div>
+      <div class="mono">Hold mic and say a name · ⌫ to undo</div></div>`,
+    results: () => `<div class="body"><div class="mono">CLINIC VISIT · 3 SPEAKERS · 00:52</div><div class="lanes">
+      ${[[0, [[2, 12], [44, 9], [77, 10]]], [1, [[14, 9], [31, 12], [56, 13], [88, 10]]], [2, [[24, 7], [67, 8]]]].map(([k, segs]) => `<div class="lane"><span style="color:var(--s${k + 1})">${P[k].n}</span><div class="track">${segs.map(([l, w]) => `<b style="left:${l}%;width:${w}%;background:var(--s${k + 1})"></b>`).join('')}</div></div>`).join('')}
+      <span class="playhead"></span></div><div class="tip">Drag to select → Assign to…</div>
+      ${LINES.slice(0, 4).map(([k, t, s]) => `<div class="t-row"><span class="mono">${t}</span><div><b style="color:var(--s${k + 1})">${P[k].n}</b> ${txt(s)}</div></div>`).join('')}</div>`,
+  },
+  brief: {
+    home: () => `<div class="body"><h4>WhoSaid</h4><div class="rec">${icon.mic} Record a conversation</div><div class="tabs"><span>Conversations</span><span class="on">Tasks · 3</span></div>
+      <div class="task"><span class="cb"></span><span>Book sugar test<br><span class="owner" style="color:var(--s1)">Rahul · Clinic visit</span></span><span class="due">Sat</span></div>
+      <div class="task"><span class="cb"></span><span>Get lift quote<br><span class="owner" style="color:var(--s2)">Arjun · Society</span></span><span class="due">Mon</span></div>
+      <div class="task"><span class="cb on"></span><span style="text-decoration:line-through;color:var(--muted)">Pay advance<br><span class="owner">Suresh · Site wages</span></span><span class="due">Done</span></div>
+      <div class="add">+ Add task · “Rahul books test Saturday”</div></div>`,
+    name: () => `<div class="body"><h4>3 voices found</h4><div class="muted">1 known · 2 new</div>
+      <div class="sp">${av(1)}<span><b>Dr Rao</b><br><span class="muted" style="font-size:10px">Recognised · 91%</span></span><span class="st" style="background:var(--surface2)">Known</span></div>
+      <div class="sp">${av(0)}<span><b>Rahul</b><br><span class="muted" style="font-size:10px">Named by voice · saved</span></span><span class="st" style="background:var(--surface2)">Named</span></div>
+      <div class="sp" style="border-color:var(--accent)"><span class="av" style="background:var(--surface2);color:var(--fg)">?</span><span><b>Speaker 2</b><br><span class="muted" style="font-size:10px">▶ Play · say who it is</span></span><span class="st" style="background:var(--accent);color:var(--on-accent)">New</span></div>
+      <div class="rec" style="margin-top:auto">${icon.mic} Name by voice</div></div>`,
+    results: () => `<div class="body"><div class="muted" style="font-size:10px">Clinic visit · Today · 0:52 · <span style="color:var(--accent);font-weight:700">Rename</span></div><h4>Two tablets a day; re-test in 2 weeks</h4>
+      <div class="dec"><b>Decisions</b><div>• Dose: two tablets a day <span class="muted">— Dr Rao</span></div><div>• No sweets, less rice</div></div>
+      <div class="task"><span class="cb"></span><span>Book sugar test<br><span class="owner" style="color:var(--s1)">Rahul</span></span><span class="due">Sat ${icon.pen}</span></div>
+      <div class="task"><span class="cb"></span><span>Walk 20 minutes<br><span class="owner" style="color:var(--s3)">Lakshmi</span></span><span class="due">Daily</span></div>
+      <div class="acc"><span>Transcript · 9 lines</span><span>▾</span></div><div class="ask"><span>Ask about this…</span>${icon.mic}</div></div>`,
+  },
+  poster: {
+    home: () => `<div class="body"><div class="blk" style="background:var(--r1);color:var(--on-r1);flex:1.4;align-content:end"><div class="lbl">WhoSaid</div><div class="huge">Who<br>said<br>what?</div></div>
+      <div class="blk" style="background:var(--r2);color:var(--on-r2)"><span class="pbtn">● Record</span></div>
+      <div class="blk" style="background:var(--r3);color:var(--on-r3)"><div class="lbl">Last talk</div><div class="mid">Clinic visit</div></div>
+      <div class="blk" style="background:var(--r4);color:var(--on-r4)"><div class="lbl">People · 3</div></div></div>`,
+    name: () => `<div class="body"><div class="blk" style="background:var(--r3);color:var(--on-r3);flex:1;align-content:center"><div class="lbl">Speaker 2 · ▶ 0:05</div><div class="huge">Who is<br>this?</div></div>
+      <div class="blk" style="background:var(--bg)"><div class="lbl">You said</div><div class="mid">“Lakshmi”</div><div style="display:flex;gap:6px;margin-top:6px"><span class="pbtn">Yes</span><span class="pbtn">No</span><span class="pbtn">Skip</span></div></div></div>`,
+    results: () => `<div class="body">${LINES.slice(0, 4).map(([k, t, s]) => `<div class="blk" style="background:var(--r${k + 1});color:var(--on-r${k + 1})"><div class="lbl">${t}</div><div class="mid">${P[k].n}</div><div class="q">${txt(s)}</div></div>`).join('')}</div>`,
+  },
+  paper: {
+    home: () => `<div class="body"><h4>Conversations</h4><div class="muted">Three recorded this month.</div>
+      <div class="item"><b>Clinic visit</b><span>Rahul, Dr Rao, Lakshmi · today</span><span class="link">Open · Rename · Delete</span></div>
+      <div class="item"><b>Site wages</b><span>Ramesh and 4 others · Tuesday</span></div>
+      <div class="item"><b>Society meeting</b><span>Priya and 7 others · Sunday</span></div>
+      <div class="rec"><span class="serif" style="font-size:20px">Begin recording</span><span class="dot"></span></div></div>`,
+    name: () => `<div class="body" style="justify-content:center;text-align:center;gap:16px"><span class="muted">Voice 2 of 3 · <span class="link">▶ listen</span></span>
+      <div class="serif" style="font-size:34px;line-height:1">Who is this?</div><div class="under">Lakshmi</div><span class="link">Correct · Try again · Skip</span>
+      <span class="muted" style="font-size:11px">Her voice is saved only if she says “I agree”.</span></div>`,
+    results: () => `<div class="body"><h4>Clinic visit</h4><div class="serif" style="font-size:16px;font-style:italic;color:var(--muted)">Dose raised to two tablets; Rahul books Saturday’s test.</div>
+      ${LINES.map(([k, t, s]) => `<div class="tr"><span class="n" style="color:var(--s${k + 1})">${P[k].n}</span><span>${txt(s)}</span></div>`).join('')}
+      <div class="under">Ask a question…</div></div>`,
+  },
+  workspace: {
+    home: () => `<div class="body"><div class="top"><span class="logo">W</span><span class="cmd"><span>Search talks, people, words…</span><kbd>⌘K</kbd></span></div>
+      <div class="stats"><div class="stat"><span class="mono">TALKS</span><b>3</b></div><div class="stat"><span class="mono">MINUTES</span><b>31</b></div><div class="stat"><span class="mono">VOICES</span><b>3</b></div></div>
+      <div class="card-h"><b>Recent</b><span class="mono">Newest first ▾</span></div>
+      <div class="card"><div class="card-h"><b>Clinic visit</b><span class="badge acc">Ready</span></div><div class="card-h"><span class="avs">${av(0)}${av(1)}${av(2)}</span><span class="mono">Today · 0:52</span></div></div>
+      <div class="card"><div class="card-h"><b>Site wages</b><span class="mono" style="font-size:13px;color:var(--fg)">⋯</span></div><div class="card-h"><span class="badge warn">2 voices to name</span><span class="mono">Tue · 6:10</span></div>
+        <div class="menu2"><div>Rename <kbd>R</kbd></div><div>Re-check voices</div><div>Share summary</div><div class="del">Move to trash</div></div></div>
+      <div class="card"><div class="card-h"><b>Society meeting</b><span class="badge acc">Ready</span></div><div class="card-h"><span class="avs">${av(1)}${av(2)}${av(0)}</span><span class="mono">Sun · 24:05</span></div></div>
+      <div class="tabbar"><span class="on">${icon.list}Talks</span><span>${icon.people}People</span><span class="recb">${icon.mic}</span><span>${icon.list}Tasks</span><span>${icon.pen}Trash</span></div></div>`,
+    name: () => `<div class="body"><div class="card-h"><span class="mono">NAME VOICES</span><span class="mono">2 / 3</span></div><div class="steps"><i class="on"></i><i class="on"></i><i></i></div>
+      <b style="font-size:15px">Who is Speaker 2?</b><span class="muted" style="font-size:11px">Spoke for 9 s · first at 00:12</span>
+      <div class="player"><span class="pb">${icon.play}</span>${wave(20, 2)}<span class="mono">0:05</span></div>
+      <span class="lbl2">Name</span><div class="field"><span>Lakshmi</span><span style="color:var(--accent)">${icon.mic}</span></div>
+      <div class="sugg"><span>Same as Rahul</span><span>Same as Dr Rao</span><span>Not a person</span></div>
+      <div class="card toggle"><span><b>Save voice for next time</b><br><span class="muted" style="font-size:10px">Lakshmi says “I agree” to confirm</span></span><span class="sw2"></span></div>
+      <div class="btns"><span class="b g">Skip</span><span class="b p">Confirm</span></div></div>`,
+    results: () => `<div class="body"><div class="card-h"><b style="font-size:15px">Clinic visit</b><span class="mono" style="font-size:13px;color:var(--fg)">⋯</span></div><span class="mono">TODAY · 0:52 · 3 SPEAKERS</span>
+      <div class="tabs2"><span>Summary</span><span class="on">Transcript</span><span>Tasks 3</span><span>Ask</span></div>
+      <div class="talk">${[[1, 48], [0, 34], [2, 18]].map(([k, p]) => `<div><span style="color:var(--s${k + 1})">${P[k].n}</span><span class="bar2"><i style="width:${p}%;background:var(--s${k + 1})"></i></span><span class="mono">${p}%</span></div>`).join('')}</div>
+      ${LINES.slice(0, 3).map(([k, t, s], i) => `<div class="row2">${av(k)}<div><div class="meta2"><b>${P[k].n}</b><span class="mono">${t}</span>${i === 2 ? '<span class="badge">edited</span>' : ''}</div>${txt(s)}</div></div>`).join('')}
+      <div class="toast"><span>Line moved to Lakshmi</span><b>Undo</b></div></div>`,
+  },
+  adda: {
+    home: () => `<div class="body"><h4>Who’s at the table?</h4><div class="table"><div class="round"><div class="ph"><i></i></div></div>
+      ${[[50, 6, 0], [92, 50, 1], [50, 94, 2], [8, 50, -1]].map(([x, y, k]) => `<div class="seat ${k < 0 ? 'q' : ''}" style="left:${x}%;top:${y}%">${k < 0 ? '<span class="av">+</span>Add' : av(k) + P[k].n}</div>`).join('')}</div>
+      <div class="start">Start · “WhoSaid, shuru”</div><div class="rcard"><b>Clinic visit</b><span class="muted" style="font-size:11px">Today · 3 people · 2 tasks</span></div></div>`,
+    name: () => `<div class="body"><div class="table"><div class="round"><div class="ph"><i></i></div></div>
+      ${[[50, 6, 0], [92, 50, 1], [50, 94, -1]].map(([x, y, k]) => `<div class="seat ${k < 0 ? 'q' : ''}" style="left:${x}%;top:${y}%">${k < 0 ? '<span class="av">?</span>New voice' : av(k) + P[k].n}</div>`).join('')}</div>
+      <div class="bubble">▶ Ye kaun hai? Who is this?</div><div class="ans"><span class="on">Lakshmi</span><span>Skip</span><span>Same as Rahul</span></div></div>`,
+    results: () => `<div class="body"><h4>Clinic visit</h4>
+      ${[[1, ['Two tablets a day', 'Re-test in 2 weeks']], [0, ['Books Saturday’s test', 'Sends report on WhatsApp']], [2, ['Will walk every day']]].map(([k, pts]) => `<div class="pcard" style="border-color:var(--s${k + 1})"><div class="hd">${av(k)}${P[k].n}</div><ul>${pts.map(p => `<li>${p}</li>`).join('')}</ul></div>`).join('')}
+      <div class="start" style="font-size:13px;padding:9px">${icon.mic} Kuch poochiye · Ask</div></div>`,
+  },
+};
+
+function phone(tplId, screen, theme) {
+  const el = document.createElement('div');
+  el.className = `phone tpl-${tplId}`;
+  el.setAttribute('role', 'img');
+  el.setAttribute('aria-label', `${TEMPLATES.find(t => t.id === tplId).name}: ${screen} screen mockup`);
+  el.innerHTML = `<div class="scr">${status}${R[tplId][screen]()}</div>`;
+  applyVars(el, theme);
+  theme.speakers.forEach((c, i) => el.style.setProperty(`--on-s${i + 1}`, onColor(c)));
+  return el;
+}
+
+/* ---------------- recommendations ---------------- */
+function score(combo, t) {
+  const hexes = combo.cols.map(c => c.hex);
+  const Ls = hexes.map(L), Cs = hexes.map(chroma);
+  let s = 0;
+  const spread = Math.max(...Ls) - Math.min(...Ls);
+  s += Math.min(spread, t.spread) * 0.6 - Math.max(0, t.spread - spread) * 1.2;
+  if (t.mode === 'light') s += Math.min(Math.max(...Ls), 92) * 0.25; else s += (100 - Math.min(...Ls)) * 0.25;
+  const maxC = Math.max(...Cs);
+  if (t.chroma === 'high') s += maxC * 0.5;
+  else if (t.chroma === 'low') s -= Math.abs(maxC - 25) * 0.6;
+  else s -= Math.abs(maxC - 45) * 0.4;
+  s += hexes.length >= t.want ? 12 : -15 * (t.want - hexes.length);
+  if (t.want >= 3) { let m = 99; for (let i = 0; i < hexes.length; i++) for (let j = i + 1; j < hexes.length; j++) m = Math.min(m, dE(hexes[i], hexes[j])); s += Math.min(m, 40) * 0.4; }
+  const th = derive(combo, t.mode);
+  s -= th.notes.length * 4;
+  if (dE(th.accent, th.fg) < 20) s -= 40; // accent would just be the text colour
+  return s;
+}
+const RECS = {};
+const LEADS = new Set(); // keep each direction's first pick different, so the gallery shows eight palettes
+function recsFor(t) {
+  if (RECS[t.id]) return RECS[t.id];
+  if (t.source === 'tailwind') return (RECS[t.id] = TW_SCHEMES);
+  const ranked = COMBOS.map(c => [score(c, t), c]).sort((a, b) => b[0] - a[0]);
+  const out = [], bins = new Set();
+  for (const [, c] of ranked) {
+    if (!out.length && LEADS.has(c.n)) continue;
+    const th = derive(c, t.mode);
+    const bin = Math.floor(hue(th.accent) / 40);
+    if (bins.has(bin)) continue;
+    bins.add(bin); out.push(c);
+    if (out.length === 6) break;
+  }
+  LEADS.add(out[0].n);
+  return (RECS[t.id] = out);
+}
+
+/* ---------------- state ---------------- */
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('whosaid-ui.' + k); return v ? JSON.parse(v) : d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem('whosaid-ui.' + k, JSON.stringify(v)); } catch { /* ignore */ } },
+};
+const state = { tpl: 'thread', picks: store.get('picks', {}), modes: store.get('modes', {}), filterN: 0, q: '' };
+const tplOf = id => TEMPLATES.find(t => t.id === id);
+const comboFor = t => BY_N[state.picks[t.id]] || recsFor(t)[0];
+const modeFor = t => state.modes[t.id] || t.mode;
+const strip = c => `<span class="strip">${c.cols.map(x => `<i style="background:${x.hex}"></i>`).join('')}</span>`;
+
+/* ---------------- render ---------------- */
+function renderReview() {
+  const F = [
+    ['high', 'Delete happens instantly, with no confirmation or undo', 'Conversations and voice profiles are deleted the moment the button is pressed; there is no trash.', 'Move to a 30-day trash, show a 10-second Undo, and ask for a spoken “yes” before deleting by voice.'],
+    ['high', 'Only the spoken prompts are translated', 'Buttons, headings and transcript labels are English-only, so a Hindi or Telugu speaker who doesn’t read English can hear WhoSaid but can’t read it.', 'Translate every UI string for the chosen language and pair key actions with icons.'],
+    ['high', 'Results is one long scroll', 'Ask, summary, transcript and Delete are stacked; on a phone the transcript starts several screens down.', 'Lead with the outcome (Brief), or use pinned summary + chat (Thread). Keep the transcript one tap away.'],
+    ['med', 'Speakers are told apart by colour and a text name only', 'No avatar or initials, and the fixed speaker palette is never checked against the background, so some names fall below readable contrast in dark mode.', 'Add initials avatars and derive speaker colours from the theme with a 3:1 minimum (the bench below does this).'],
+    ['med', 'Consent can be skipped with a button', '“Save + remember voice” saves a voiceprint without the person saying “I agree”.', 'Make the spoken consent step mandatory; the button should start it, not replace it.'],
+    ['med', 'Processing shows a spinner only', 'A 10-minute recording takes 20–60 seconds with no sense of progress.', 'Show the three stages with a progress bar and an estimate, and speak when it’s done.'],
+    ['med', 'No way to fix or find things', 'Conversations can’t be renamed or searched, wrong words can’t be corrected, tasks can’t be ticked off.', 'See the CRUD plan below.'],
+    ['low', 'Naming cards carry three controls each', 'Input, Save and Save + remember on every card crowd the screen during the voice flow.', 'One primary action per card; the keyboard appears only after two missed tries or on request.'],
+    ['low', 'Hands-free toggle silently disabled', 'In browsers without speech recognition the switch is greyed out with no reason.', 'Explain why and offer the tap-to-talk fallback.'],
+  ];
+  document.getElementById('review').innerHTML = F.map(([sev, title, what, fix]) => `<article class="finding"><div class="row"><span class="pill ${sev}">${{ high: 'High', med: 'Medium', low: 'Low' }[sev]}</span><b>${title}</b></div><p class="small">${what}</p><p class="fix">${fix}</p></article>`).join('');
+}
+
+function renderGallery() {
+  const g = document.getElementById('gallery');
+  g.innerHTML = '';
+  TEMPLATES.forEach(t => {
+    const c = comboFor(t);
+    const b = document.createElement('button');
+    b.className = 'g-card';
+    b.setAttribute('aria-current', String(t.id === state.tpl));
+    b.innerHTML = `<div class="thumb"></div><div class="meta"><b>${t.name}</b><span>${t.line}</span></div>${strip(c)}<span class="small muted">${label(c)} · ${c.cols.map(x => x.name).join(', ')}</span>`;
+    b.querySelector('.thumb').appendChild(phone(t.id, 'results', derive(c, modeFor(t))));
+    b.addEventListener('click', () => { location.hash = t.id; });
+    g.appendChild(b);
+  });
+}
+
+function renderStage() {
+  const t = tplOf(state.tpl);
+  const c = comboFor(t);
+  const mode = modeFor(t);
+  const th = derive(c, mode);
+  document.getElementById('info').innerHTML = `<div class="eyebrow">Direction ${TEMPLATES.indexOf(t) + 1} of ${TEMPLATES.length}</div><h2>${t.name}</h2><p>${t.line}</p>
+    <div class="facts"><div class="fact"><span class="eyebrow">Best for</span><span>${t.who}</span></div><div class="fact"><span class="eyebrow">Why it works</span><span>${t.why}</span></div>
+    <div class="fact"><span class="eyebrow">Watch out for</span><span>${t.risk}</span></div><div class="fact"><span class="eyebrow">Type</span><span>${t.type}</span></div></div>
+    <div class="fact"><span class="eyebrow">Editing and deleting in this direction</span><div class="tags">${t.crud.map(x => `<span class="tag">${x}</span>`).join('')}</div></div>`;
+  const sc = document.getElementById('screens');
+  sc.innerHTML = '';
+  [['home', 'Home'], ['name', 'Name the voices'], ['results', 'Results']].forEach(([k, label]) => {
+    const col = document.createElement('div');
+    col.className = 'screen-col';
+    col.innerHTML = `<span class="eyebrow">${label}</span>`;
+    col.appendChild(phone(t.id, k, th));
+    sc.appendChild(col);
+  });
+  document.getElementById('mode-light').setAttribute('aria-pressed', String(mode === 'light'));
+  document.getElementById('mode-dark').setAttribute('aria-pressed', String(mode === 'dark'));
+  const roles = [['Background', th.bg], ['Text', th.fg], ['Accent', th.accent], ['Surface', th.surface], ...th.speakers.map((s, i) => [`Speaker ${i + 1}`, s])];
+  document.getElementById('current').innerHTML = `<div class="row" style="justify-content:space-between"><b>${label(c)}</b><span class="small muted">${c.cols.length} colours</span></div>
+    ${strip(c)}<div class="small muted">${c.cols.map(x => `${x.name} <code>${x.hex}</code>`).join(' · ')}</div>
+    <div class="swatches">${roles.map(([n, h]) => `<div class="sw"><i style="background:${h}"></i>${n}<span>${h}</span></div>`).join('')}</div>
+    <div class="checks">${th.checks.map(([n, r, min]) => `<div><span>${n}</span><span class="row"><span class="r">${r.toFixed(1)}:1</span><span class="pill ${r >= min ? 'yes' : 'no'}">${r >= min ? 'AA' : 'Fail'}</span></span></div>`).join('')}</div>
+    ${th.notes.length ? `<div class="small muted">Adjusted: ${th.notes.join('; ')}.</div>` : `<div class="small muted">${c.tw ? 'Tailwind shades used as published.' : 'Book colours used as printed.'}</div>`}`;
+  document.getElementById('browse').hidden = t.source === 'tailwind';
+  document.getElementById('recs').innerHTML = recsFor(t).map(r => `<button class="combo-btn" data-n="${r.n}" aria-pressed="${r.n === c.n}"><span class="no">${r.tw ? r.name : "No. " + r.n}</span><span class="no">${r.cols.length} colours</span>${strip(r)}<span class="names">${r.cols.map(x => x.name).join(' · ')}</span></button>`).join('');
+  renderAll();
+  const tok = tokens(t, c);
+  const ta = document.getElementById('tokens');
+  ta.value = tok;
+  document.querySelectorAll('.g-card').forEach((b, i) => b.setAttribute('aria-current', String(TEMPLATES[i].id === state.tpl)));
+}
+
+function renderAll() {
+  const t = tplOf(state.tpl);
+  const cur = comboFor(t).n;
+  const q = state.q.trim().toLowerCase();
+  const list = COMBOS.filter(c => (!state.filterN || c.cols.length === state.filterN) && (!q || c.cols.some(x => x.name.toLowerCase().includes(q))));
+  document.getElementById('all').innerHTML = list.map(c => `<button data-n="${c.n}" aria-pressed="${c.n === cur}" title="${c.cols.map(x => x.name).join(', ')}">${strip(c)}<span>No. ${c.n}</span></button>`).join('') || '<span class="small muted">No combination uses that colour name.</span>';
+}
+
+function tokens(t, c) {
+  const a = derive(c, 'light'), d = derive(c, 'dark');
+  const block = th => `  --bg: ${th.bg};\n  --surface: ${th.surface};\n  --surface-2: ${th.surface2};\n  --text: ${th.fg};\n  --muted: ${th.muted};\n  --border: ${th.line};\n  --primary: ${th.accent};\n  --primary-ink: ${th.onAccent};\n${th.speakers.map((s, i) => `  --speaker-${i + 1}: ${s};`).join('\n')}`;
+  return `/* WhoSaid · ${t.name} · ${label(c)}: ${c.cols.map(x => x.name).join(', ')} */\n:root {\n${block(a)}\n}\n@media (prefers-color-scheme: dark) {\n  :root {\n${block(d).replace(/^/gm, '  ')}\n  }\n}`;
+}
+
+function renderCrud() {
+  const rows = [
+    ['Conversations', [['yes', 'Record, upload a file, or load the demo.', '“Start” · “WhoSaid, shuru”'], ['part', 'Add search (people, words), filter by person, and sort by date.', '“Show talks with Rahul”'], ['no', 'Rename; re-check voices after registering someone new or adding the key.', '“Rename this to clinic visit”'], ['part', 'Trash for 30 days, 10-second Undo, spoken double-confirm. Today it deletes instantly.', '“Delete this” → “Say delete again to confirm”']]],
+    ['People (saved voices)', [['yes', 'Register by voice with spoken consent, or save while naming.', '“Add a person”'], ['part', 'A person page: conversations they’re in, tasks they own, voice-sample quality.', '“What did Priya say this week?”'], ['part', 'Rename, re-record the voice, merge duplicates (Ram / Ramu), set their language.', '“Re-record my voice”'], ['part', '“Forget my voice”: the person withdraws consent; voiceprint deleted, name kept on old transcripts (or anonymised).', '“Forget my voice”']]],
+    ['Speakers in a conversation', [['yes', 'Created automatically. Add Split for when two people were merged into one.', '“These lines are someone else”'], ['yes', 'Chips, cards or lanes with speaking time.', '—'], ['part', 'Name, confirm “Priya?”, skip. Add an explicit Merge (drag chip onto chip).', '“Speaker 2 and 5 are the same person”'], ['no', 'Mark “Not a person” (TV, noise) to hide its lines.', '“That’s the TV”']]],
+    ['Transcript lines', [['no', 'Add a spoken note at a moment.', '“Add a note: call back Monday”'], ['yes', 'Play any line. Add search within, and highlight-while-playing.', '“Play what Dr Rao said about rice”'], ['part', 'Move to another person (exists). Add fixing words, marking unclear, translating one line.', '“This isn’t Ramesh, it’s Suresh”'], ['no', 'Hide a line (private remark): kept out of summaries and shares, with Undo.', '“Hide that line”']]],
+    ['Tasks and decisions', [['part', 'Generated by the summary. Add tasks by voice or by hand.', '“Add task: Rahul books test Saturday”'], ['part', 'A Tasks tab across all conversations, filtered by person.', '“What does Rahul have to do?”'], ['no', 'Tick done, change owner or due date.', '“Done with the test”'], ['no', 'Swipe to delete with Undo.', '“Remove that task”']]],
+    ['Questions asked', [['yes', 'Ask by voice or text.', '“Who will book the test?”'], ['no', 'Keep the last 10 questions with answers and clips.', '“What did I ask yesterday?”'], ['—', 'Not editable.', '—'], ['no', 'Clear history.', '“Clear my questions”']]],
+  ];
+  const label = { yes: 'Has it', part: 'Partly', no: 'Missing', '—': 'n/a' };
+  document.getElementById('crud').innerHTML = `<thead><tr><th>Data</th><th>Create</th><th>Read</th><th>Update</th><th>Delete</th></tr></thead><tbody>${rows.map(([n, cells]) => `<tr><td>${n}</td>${cells.map(([s, rec, v]) => `<td><div class="cell"><span><span class="pill ${s === '—' ? 'low' : s}">${label[s]}</span></span><span>${rec}</span><span class="voice">${v}</span></div></td>`).join('')}</tr>`).join('')}</tbody>`;
+  const pats = [
+    ['Undo beats “Are you sure?”', 'Every delete or merge shows a 10-second Undo bar. Only permanent actions (empty trash, forget a voice) ask first.'],
+    ['Double-confirm by voice', 'Destructive voice commands repeat the target and wait for a second “delete” or “haan”, so a misheard word never deletes anything.'],
+    ['Edit in place', 'Titles, names and words change where they’re shown (tap or pencil), never on a separate edit page.'],
+    ['Same action, three ways', 'Every action works by voice, by a visible button, and (where natural) by a gesture: swipe, long-press or drag.'],
+    ['Consent is its own step', 'Saving a voice always ends with the person saying “I agree”; deleting it is always possible by them, by voice.'],
+    ['Show what changed', 'Edits made after recording are marked (a dot or “edited”), so a shared transcript stays trustworthy.'],
+  ];
+  document.getElementById('patterns').innerHTML = pats.map(([h, p]) => `<div class="pattern"><b>${h}</b><span class="small muted">${p}</span></div>`).join('');
+  const api = [
+    'PATCH  /api/recordings/{id}            { title }                 rename',
+    'POST   /api/recordings/{id}/reprocess                             re-check voices',
+    'DELETE /api/recordings/{id}            → sets deleted_at (trash) · POST /api/recordings/{id}/restore',
+    'GET    /api/search?q=&person=                                     search words and people',
+    'PATCH  /api/people/{id}                { name, language }        · POST /api/people/{id}/merge { into }',
+    'DELETE /api/people/{id}/voice                                     forget voiceprint, keep name',
+    'POST   /api/speakers/{id}/split        { segment_ids }           · POST /api/speakers/{id}/not-a-person',
+    'PATCH  /api/segments/{id}              { text, hidden }          edit words, hide line',
+    'CRUD   /api/tasks                      { recording_id, owner_speaker_id, text, due, done }',
+    'GET    /api/recordings/{id}/questions  · DELETE …/questions        question history',
+  ];
+  document.getElementById('api').innerHTML = `<b style="font-family:var(--font-body)">API additions this plan needs</b>${api.map(a => `<span>${a.replace(/</g, '&lt;')}</span>`).join('')}`;
+}
+
+/* ---------------- events ---------------- */
+function pick(n) {
+  state.picks[state.tpl] = n; store.set('picks', state.picks);
+  renderStage(); renderGallery();
+}
+document.getElementById('recs').addEventListener('click', e => { const b = e.target.closest('[data-n]'); if (b) pick(b.dataset.n); });
+document.getElementById('all').addEventListener('click', e => { const b = e.target.closest('[data-n]'); if (b) pick(b.dataset.n); });
+document.querySelectorAll('.browse-tools [data-n]').forEach(b => b.addEventListener('click', () => {
+  state.filterN = +b.dataset.n;
+  document.querySelectorAll('.browse-tools [data-n]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  renderAll();
+}));
+document.getElementById('q').addEventListener('input', e => { state.q = e.target.value; renderAll(); });
+['light', 'dark'].forEach(m => document.getElementById('mode-' + m).addEventListener('click', () => {
+  state.modes[state.tpl] = m; store.set('modes', state.modes); renderStage(); renderGallery();
+}));
+document.getElementById('copy').addEventListener('click', () => {
+  const ta = document.getElementById('tokens');
+  const done = msg => { document.getElementById('copied').textContent = msg; };
+  navigator.clipboard?.writeText(ta.value).then(() => done('Copied. Paste into frontend/src/styles.css.'))
+    .catch(() => { ta.hidden = false; ta.select(); done('Select-all is on: press Ctrl/Cmd + C.'); })
+    ?? (ta.hidden = false, ta.select(), done('Select-all is on: press Ctrl/Cmd + C.'));
+});
+function route() {
+  const id = location.hash.replace('#', '');
+  state.tpl = tplOf(id) ? id : state.tpl;
+  renderStage();
+  if (tplOf(id)) document.getElementById('stage-sec').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+window.addEventListener('hashchange', route);
+
+renderReview();
+renderCrud();
+state.tpl = tplOf(location.hash.replace('#', '')) ? location.hash.replace('#', '') : 'thread';
+renderGallery();
+renderStage();
+</script>

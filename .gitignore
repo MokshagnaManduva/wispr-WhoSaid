@@ -1,0 +1,42 @@
+# ---- secrets: never commit keys ----
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+secrets/
+credentials*.json
+.anthropic/
+
+# ---- private data: recordings, voiceprints, the database ----
+backend/data/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+
+# ---- screenshots and screen recordings ----
+Screenshot*.png
+Screen Shot*.png
+Screen Recording*.mov
+screenshots/
+
+# ---- build output ----
+node_modules/
+frontend/dist/
+backend/static/
+
+# ---- Python ----
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# ---- editors and OS ----
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*.log

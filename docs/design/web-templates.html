@@ -1,0 +1,826 @@
+<title>WhoSaid Web Templates</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Atkinson+Hyperlegible:wght@400;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Manrope:wght@500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600&display=swap">
+<style>
+/* Layout: sticky palette bar on top; palette library; then seven website templates, each a scaled 1200×720
+   browser frame with screen tabs and notes. Page chrome stays neutral so the chosen palette is the only colour. */
+:root {
+  --page: #f3f4f6;
+  --panel: #ffffff;
+  --panel-2: #e9ebef;
+  --ink: #111318;
+  --ink-2: #565d6b;
+  --rule: #d7dbe2;
+  --hi: #2f54eb;
+  --hi-ink: #ffffff;
+  --ok: #157347;
+  --ok-bg: #e2f4ea;
+  --no: #b42318;
+  --no-bg: #fde7e5;
+  --font-display: "Bricolage Grotesque", "Inter", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --page: #0f1115; --panel: #171a20; --panel-2: #222630; --ink: #eceef2; --ink-2: #9ba3b1; --rule: #2c313b;
+    --hi: #8ea6ff; --hi-ink: #0b1020; --ok: #6fd39c; --ok-bg: #14301f; --no: #ff8a80; --no-bg: #3a1714; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --page: #0f1115; --panel: #171a20; --panel-2: #222630; --ink: #eceef2; --ink-2: #9ba3b1; --rule: #2c313b;
+  --hi: #8ea6ff; --hi-ink: #0b1020; --ok: #6fd39c; --ok-bg: #14301f; --no: #ff8a80; --no-bg: #3a1714; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--page); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.55; padding-block: 0 56px; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--panel); }
+.gutter { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 1280px; margin: 0 auto; display: flex; flex-direction: column; gap: 64px; }
+h1, h2, h3 { font-family: var(--font-display); margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+h1 { font-size: clamp(2rem, 5vw, 3.1rem); font-weight: 800; line-height: 1.05; }
+h2 { font-size: clamp(1.4rem, 3vw, 1.9rem); font-weight: 800; }
+h3 { font-size: 1.05rem; font-weight: 600; }
+p { margin: 0; max-width: 70ch; }
+.eyebrow { font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); }
+.muted { color: var(--ink-2); }
+.small { font-size: 0.86rem; }
+button { font: inherit; cursor: pointer; color: inherit; }
+:focus-visible { outline: 3px solid var(--hi); outline-offset: 2px; }
+code { font-family: var(--font-mono); font-size: 0.85em; background: var(--panel-2); padding: 1px 5px; border-radius: 5px; }
+a { color: var(--hi); }
+
+/* sticky palette bar */
+.pbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9; background: var(--panel); border-bottom: 1px solid var(--rule); }
+.pbar-in { max-width: 1280px; margin: 0 auto; display: flex; gap: 14px; align-items: center; padding-block: 10px; }
+.pbar-in b { white-space: nowrap; font-size: 0.9rem; }
+.dots { display: flex; gap: 6px; overflow-x: auto; flex: 1; min-width: 0; padding: 3px; }
+.dot { width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--panel); box-shadow: 0 0 0 1px var(--rule); flex: none; padding: 0; overflow: hidden; display: grid; grid-template-columns: 1fr 1fr; }
+.dot i { display: block; }
+.dot[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--hi); }
+.seg { display: inline-flex; background: var(--panel-2); border-radius: 10px; padding: 3px; gap: 2px; flex: none; }
+.seg button { border: 0; background: transparent; color: var(--ink-2); padding: 5px 12px; border-radius: 8px; font-size: 0.85rem; }
+.seg button[aria-pressed="true"] { background: var(--panel); color: var(--ink); font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+@media (max-width: 560px) { .pbar-in b { display: none; } }
+
+header.top { padding-top: 40px; display: grid; gap: 14px; }
+header.top p { font-size: 1.05rem; color: var(--ink-2); }
+.toc { display: flex; flex-wrap: wrap; gap: 8px; }
+.toc a { text-decoration: none; color: var(--ink); background: var(--panel); border: 1px solid var(--rule); border-radius: 999px; padding: 5px 12px; font-size: 0.86rem; }
+
+/* palette library */
+.section-head { display: grid; gap: 8px; margin-bottom: 20px; }
+.lib { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 20px; align-items: start; }
+@media (max-width: 980px) { .lib { grid-template-columns: minmax(0, 1fr); } }
+.pals { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 10px; }
+.pal { text-align: left; border: 1px solid var(--rule); background: var(--panel); border-radius: 12px; padding: 10px; display: grid; gap: 8px; }
+.pal[aria-pressed="true"] { border-color: var(--hi); box-shadow: 0 0 0 1px var(--hi); }
+.pal .mini { height: 64px; border-radius: 8px; display: grid; grid-template-columns: 1fr 2fr; overflow: hidden; border: 1px solid var(--rule); }
+.pal .mini .l { display: grid; grid-template-rows: repeat(4, 1fr); }
+.pal .mini .r { padding: 8px; display: grid; gap: 5px; align-content: start; }
+.pal .mini .r i { display: block; height: 6px; border-radius: 3px; }
+.pal .mini .r .btnx { width: 46px; height: 12px; border-radius: 4px; }
+.pal .nm { display: flex; justify-content: space-between; gap: 6px; align-items: baseline; }
+.pal .nm span { font-size: 0.75rem; color: var(--ink-2); white-space: nowrap; }
+.pal .vibe { font-size: 0.8rem; color: var(--ink-2); }
+.detail { background: var(--panel); border: 1px solid var(--rule); border-radius: 12px; padding: 16px; display: grid; gap: 14px; }
+.sws { display: grid; grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); gap: 6px; }
+.sw { display: grid; gap: 2px; font-size: 0.72rem; }
+.sw i { height: 30px; border-radius: 6px; border: 1px solid var(--rule); display: block; }
+.sw span { font-family: var(--font-mono); color: var(--ink-2); }
+.checks { display: grid; gap: 5px; font-size: 0.84rem; }
+.checks div { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+.checks .r { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.pill { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.05em; padding: 2px 8px; border-radius: 999px; font-weight: 500; }
+.pill.yes { background: var(--ok-bg); color: var(--ok); }
+.pill.no { background: var(--no-bg); color: var(--no); }
+.btn { border: 1px solid var(--rule); background: var(--panel); padding: 8px 14px; border-radius: 10px; font-weight: 600; font-size: 0.88rem; }
+.btn.primary { background: var(--hi); color: var(--hi-ink); border-color: var(--hi); }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+textarea.tokens { width: 100%; min-height: 140px; font-family: var(--font-mono); font-size: 0.72rem; border-radius: 8px; border: 1px solid var(--rule); background: var(--panel-2); color: var(--ink); padding: 8px; }
+
+/* template sections */
+.tpl { display: grid; gap: 16px; scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 70px); }
+.tpl-head { display: flex; justify-content: space-between; gap: 16px; align-items: end; flex-wrap: wrap; }
+.tpl-head > div { display: grid; gap: 6px; min-width: 0; }
+.frame { border-radius: 12px; overflow: hidden; border: 1px solid var(--rule); background: var(--panel); box-shadow: 0 12px 32px rgba(0,0,0,.10); }
+.chrome { display: flex; align-items: center; gap: 10px; padding: 8px 12px; background: var(--panel-2); border-bottom: 1px solid var(--rule); }
+.chrome .lights { display: flex; gap: 6px; }
+.chrome .lights i { width: 10px; height: 10px; border-radius: 50%; background: var(--rule); display: block; }
+.chrome .url { flex: 1; min-width: 0; background: var(--panel); border-radius: 7px; padding: 3px 10px; font-family: var(--font-mono); font-size: 0.75rem; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.stage { position: relative; width: 100%; aspect-ratio: 1200 / 720; overflow: hidden; max-width: 100%; }
+.stage > .app { position: absolute; top: 0; left: 0; transform-origin: 0 0; transform: scale(var(--k, 1)); }
+.notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 14px; }
+.note { display: grid; gap: 4px; align-content: start; }
+.note ul { margin: 0; padding-left: 18px; display: grid; gap: 3px; }
+.suits { display: flex; flex-wrap: wrap; gap: 6px; }
+.suits button { border: 1px solid var(--rule); background: var(--panel); border-radius: 999px; padding: 3px 10px 3px 4px; font-size: 0.8rem; display: inline-flex; gap: 6px; align-items: center; }
+.suits button i { width: 16px; height: 16px; border-radius: 50%; display: block; }
+footer { color: var(--ink-2); font-size: 0.85rem; border-top: 1px solid var(--rule); padding-top: 16px; display: grid; gap: 4px; }
+
+/* =================== mock app (1200 × 720) =================== */
+.app { --bg: #fff; --surface: #f6f6f6; --surface2: #ececec; --line: #ddd; --fg: #111; --muted: #555; --accent: #333; --on-accent: #fff;
+  --s1: #333; --s2: #555; --s3: #777; --s4: #999; --on-s1: #fff; --on-s2: #fff; --on-s3: #fff; --on-s4: #fff;
+  width: 1200px; height: 720px; background: var(--bg); color: var(--fg); font-family: var(--mf, "Inter"), system-ui, sans-serif;
+  font-size: 13px; line-height: 1.45; display: flex; overflow: hidden; }
+.app * { box-sizing: border-box; }
+.app .dev { font-family: "Noto Sans Devanagari", var(--mf, "Inter"), sans-serif; }
+.app b { font-weight: 600; }
+.app .av { border-radius: 50%; display: inline-grid; place-items: center; font-weight: 700; flex: none; width: 28px; height: 28px; font-size: 10.5px; }
+.app .ico { width: 16px; height: 16px; flex: none; display: inline-block; vertical-align: middle; }
+.app .bp { background: var(--accent); color: var(--on-accent); border-radius: 8px; padding: 8px 14px; font-weight: 600; display: inline-flex; gap: 7px; align-items: center; justify-content: center; white-space: nowrap; }
+.app .bg { border: 1px solid var(--line); background: var(--surface); border-radius: 8px; padding: 7px 12px; font-weight: 500; display: inline-flex; gap: 7px; align-items: center; justify-content: center; white-space: nowrap; }
+.app .chip { border: 1px solid var(--line); border-radius: 999px; padding: 3px 11px; font-size: 12px; background: var(--surface); white-space: nowrap; display: inline-flex; gap: 6px; align-items: center; }
+.app .chip.on { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.app .badge { font-size: 11px; font-weight: 600; padding: 2px 9px; border-radius: 999px; background: var(--surface2); white-space: nowrap; }
+.app .badge.ok { background: color-mix(in srgb, var(--s3) 18%, var(--bg)); }
+.app .badge.warn { background: color-mix(in srgb, var(--s4) 22%, var(--bg)); }
+.app .badge.acc { background: color-mix(in srgb, var(--accent) 18%, var(--bg)); }
+.app .muted { color: var(--muted); }
+.app .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 11.5px; }
+.app .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.app .wave { display: inline-flex; gap: 2px; align-items: center; height: 26px; }
+.app .wave i { width: 3px; border-radius: 2px; background: currentColor; display: block; }
+.app .input { border: 1px solid var(--line); border-radius: 8px; padding: 8px 11px; background: var(--bg); display: flex; justify-content: space-between; align-items: center; color: var(--muted); gap: 8px; }
+.app .input.focus { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent); color: var(--fg); }
+.app .toast { position: absolute; bottom: 22px; left: 50%; transform: translateX(-50%); background: var(--fg); color: var(--bg); padding: 10px 16px; border-radius: 10px; display: flex; gap: 22px; box-shadow: 0 10px 26px rgba(0,0,0,.25); font-weight: 500; white-space: nowrap; z-index: 3; }
+.app .toast u { font-weight: 700; }
+.app .bar2 { height: 8px; background: var(--surface2); border-radius: 4px; overflow: hidden; display: block; }
+.app .bar2 i { display: block; height: 100%; border-radius: 4px; }
+.app .cb { width: 16px; height: 16px; border-radius: 4px; border: 2px solid var(--muted); flex: none; display: inline-block; }
+.app .cb.on { background: var(--accent); border-color: var(--accent); }
+.app kbd { font-family: "IBM Plex Mono", monospace; font-size: 10.5px; border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; background: var(--surface2); color: var(--muted); }
+.app .tog { width: 32px; height: 18px; border-radius: 999px; background: var(--accent); position: relative; flex: none; display: inline-block; }
+.app .tog::after { content: ""; position: absolute; right: 2px; top: 2px; width: 14px; height: 14px; border-radius: 50%; background: var(--on-accent); }
+.app .tog.off { background: var(--surface2); }
+.app .tog.off::after { right: auto; left: 2px; background: var(--muted); }
+.app .logo { width: 28px; height: 28px; border-radius: 8px; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; font-weight: 800; font-size: 13px; flex: none; }
+.app .brand { display: flex; gap: 9px; align-items: center; font-weight: 700; font-size: 15px; }
+.app .grow { flex: 1; min-width: 0; }
+.app .stack { display: flex; }
+.app .stack .av { border: 2px solid var(--surface); margin-left: -7px; }
+.app .stack .av:first-child { margin-left: 0; }
+.app .hl { background: color-mix(in srgb, var(--accent) 10%, var(--bg)); }
+
+/* T1 three-pane */
+.t-pane { --mf: "Inter"; }
+.t-pane .side { width: 232px; background: var(--surface); border-right: 1px solid var(--line); padding: 16px 12px; display: flex; flex-direction: column; gap: 14px; flex: none; }
+.t-pane .nav { display: grid; gap: 2px; }
+.t-pane .nav div { display: flex; gap: 10px; align-items: center; padding: 7px 10px; border-radius: 8px; color: var(--muted); font-weight: 500; }
+.t-pane .nav div span:last-child { margin-left: auto; font-size: 11.5px; }
+.t-pane .nav div.on { background: var(--surface2); color: var(--fg); }
+.t-pane .sec { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); padding: 0 10px; }
+.t-pane .rec { display: grid; gap: 1px; }
+.t-pane .rec div { display: flex; gap: 9px; align-items: center; padding: 5px 10px; border-radius: 7px; }
+.t-pane .rec i { width: 8px; height: 8px; border-radius: 50%; display: block; }
+.t-pane .foot { margin-top: auto; display: flex; justify-content: space-between; color: var(--muted); padding: 0 10px; }
+.t-pane main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.t-pane .mh { padding: 18px 26px 14px; display: flex; gap: 12px; align-items: center; border-bottom: 1px solid var(--line); }
+.t-pane .mh h3 { font-size: 19px; margin: 0; font-weight: 700; }
+.t-pane .tbl { width: 100%; border-collapse: collapse; }
+.t-pane .tbl th { text-align: left; font-size: 11.5px; font-weight: 600; color: var(--muted); padding: 9px 12px; border-bottom: 1px solid var(--line); }
+.t-pane .tbl td { padding: 11px 12px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.t-pane .bulk { margin: 12px 26px 0; padding: 8px 12px; border-radius: 10px; background: var(--surface2); display: flex; gap: 14px; align-items: center; font-weight: 500; }
+.t-pane .vcards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding: 22px 26px; }
+.t-pane .vcard { padding: 16px; display: grid; gap: 12px; align-content: start; }
+.t-pane .vcard.focus { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.t-pane .lines { flex: 1; overflow: hidden; padding: 8px 26px; display: grid; align-content: start; }
+.t-pane .ln { display: grid; grid-template-columns: 30px 1fr auto; gap: 12px; padding: 10px 8px; border-radius: 10px; position: relative; }
+.t-pane .ln .who { display: flex; gap: 8px; align-items: baseline; margin-bottom: 2px; }
+.t-pane .lnbar { position: absolute; right: 10px; top: -14px; display: flex; gap: 2px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 3px; box-shadow: 0 4px 12px rgba(0,0,0,.1); font-size: 12px; }
+.t-pane .lnbar span { padding: 3px 8px; border-radius: 5px; }
+.t-pane .lnbar span:first-child { background: var(--surface2); }
+.t-pane .right { width: 340px; flex: none; border-left: 1px solid var(--line); background: var(--surface); padding: 18px; display: flex; flex-direction: column; gap: 18px; }
+.t-pane .right h4 { margin: 0 0 8px; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.t-pane .talk { display: grid; gap: 8px; }
+.t-pane .talk div { display: grid; grid-template-columns: 70px 1fr 34px; gap: 8px; align-items: center; font-weight: 500; }
+.t-pane .task { display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; }
+.t-pane .ans { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px; display: grid; gap: 8px; }
+.t-pane .src { display: flex; gap: 8px; align-items: center; font-size: 12px; background: var(--surface2); border-radius: 8px; padding: 6px 8px; }
+
+/* T2 dashboard */
+.t-dash { --mf: "IBM Plex Sans"; flex-direction: column; }
+.t-dash .topnav { height: 58px; flex: none; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 24px; padding: 0 28px; background: var(--surface); }
+.t-dash .tabs { display: flex; gap: 4px; height: 100%; }
+.t-dash .tabs span { display: flex; align-items: center; padding: 0 12px; color: var(--muted); font-weight: 500; }
+.t-dash .tabs span.on { color: var(--fg); box-shadow: inset 0 -2px 0 var(--accent); }
+.t-dash .content { flex: 1; padding: 24px 28px; display: flex; flex-direction: column; gap: 18px; position: relative; overflow: hidden; }
+.t-dash .content h3 { font-size: 22px; margin: 0; font-weight: 600; }
+.t-dash .g1 { display: grid; grid-template-columns: 360px 1fr 1fr 1fr 1fr; gap: 14px; }
+.t-dash .reccard { grid-row: span 1; padding: 18px; display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; align-items: center; }
+.t-dash .bigmic { width: 76px; height: 76px; border-radius: 50%; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; grid-row: span 3; box-shadow: 0 0 0 8px color-mix(in srgb, var(--accent) 16%, transparent); }
+.t-dash .stat { padding: 16px; display: grid; gap: 4px; align-content: start; }
+.t-dash .stat b { font-size: 26px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.t-dash .g2 { display: grid; grid-template-columns: 1fr 380px; gap: 14px; flex: 1; min-height: 0; }
+.t-dash .tbl { width: 100%; border-collapse: collapse; }
+.t-dash .tbl th { text-align: left; font-size: 11.5px; font-weight: 600; color: var(--muted); padding: 10px 14px; border-bottom: 1px solid var(--line); background: var(--surface2); }
+.t-dash .tbl td { padding: 11px 14px; border-bottom: 1px solid var(--line); background: var(--surface); }
+.t-dash .ch { padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--line); font-weight: 600; }
+.t-dash .trow { display: flex; gap: 10px; padding: 10px 16px; border-bottom: 1px solid var(--line); align-items: flex-start; }
+.t-dash .scrim { position: absolute; inset: 0; background: color-mix(in srgb, var(--fg) 40%, transparent); display: grid; place-items: center; z-index: 2; }
+.t-dash .modal { width: 540px; background: var(--bg); border-radius: 14px; box-shadow: 0 20px 50px rgba(0,0,0,.35); padding: 22px; display: grid; gap: 14px; }
+.t-dash .stepper { display: flex; gap: 8px; }
+.t-dash .stepper span { flex: 1; display: grid; gap: 6px; font-size: 12px; font-weight: 500; color: var(--muted); }
+.t-dash .stepper span::before { content: ""; height: 4px; border-radius: 2px; background: var(--surface2); }
+.t-dash .stepper span.done::before, .t-dash .stepper span.on::before { background: var(--accent); }
+.t-dash .stepper span.on { color: var(--fg); }
+.t-dash .player { display: flex; gap: 12px; align-items: center; padding: 10px 12px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); }
+.t-dash .pb { width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; flex: none; }
+.t-dash .crumb { color: var(--muted); font-size: 12.5px; }
+.t-dash .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+
+/* T3 studio */
+.t-studio { --mf: "Space Grotesk"; flex-direction: column; }
+.t-studio .bar { height: 54px; flex: none; display: flex; align-items: center; gap: 16px; padding: 0 22px; border-bottom: 1px solid var(--line); }
+.t-studio .lib { padding: 22px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.t-studio .rcard { padding: 14px; display: grid; gap: 10px; }
+.t-studio .newrec { border: 2px dashed var(--accent); border-radius: 12px; display: grid; place-items: center; align-content: center; gap: 10px; color: var(--accent); font-weight: 600; }
+.t-studio .newrec .r { width: 58px; height: 58px; border-radius: 50%; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; }
+.t-studio .mlanes { display: grid; gap: 4px; }
+.t-studio .mlane { position: relative; height: 8px; background: var(--surface2); border-radius: 3px; }
+.t-studio .mlane b, .t-studio .track b { position: absolute; top: 0; bottom: 0; border-radius: 3px; }
+.t-studio .transport { display: flex; align-items: center; gap: 14px; padding: 10px 22px; border-bottom: 1px solid var(--line); background: var(--surface); }
+.t-studio .play { width: 36px; height: 36px; border-radius: 50%; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; }
+.t-studio .tl { padding: 14px 22px 10px; display: grid; gap: 8px; position: relative; border-bottom: 1px solid var(--line); }
+.t-studio .ruler { display: grid; grid-template-columns: 110px 1fr; }
+.t-studio .ruler div { display: flex; justify-content: space-between; font-family: "IBM Plex Mono", monospace; font-size: 10.5px; color: var(--muted); }
+.t-studio .lane { display: grid; grid-template-columns: 110px 1fr; align-items: center; gap: 0; }
+.t-studio .lane span { display: flex; gap: 8px; align-items: center; font-weight: 600; }
+.t-studio .track { position: relative; height: 26px; background: var(--surface); border-radius: 6px; border: 1px solid var(--line); }
+.t-studio .track b { top: 3px; bottom: 3px; }
+.t-studio .ph { position: absolute; top: 10px; bottom: 6px; width: 2px; background: var(--fg); }
+.t-studio .ph::before { content: ""; position: absolute; top: -2px; left: -5px; border: 6px solid transparent; border-top-color: var(--fg); }
+.t-studio .split { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 360px; }
+.t-studio .tx { padding: 10px 22px; display: grid; align-content: start; gap: 2px; overflow: hidden; }
+.t-studio .tr { display: grid; grid-template-columns: 54px 100px 1fr; gap: 10px; padding: 8px 10px; border-radius: 8px; }
+.t-studio .insp { border-left: 1px solid var(--line); background: var(--surface); padding: 18px; display: grid; gap: 14px; align-content: start; }
+.t-studio .field { display: grid; gap: 5px; }
+.t-studio .field > span:first-child { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; }
+.t-studio .bigwave { margin: 22px; height: 160px; display: flex; align-items: center; gap: 3px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 0 12px; position: relative; overflow: hidden; }
+.t-studio .bigwave i { flex: 1; border-radius: 2px; display: block; }
+.t-studio .sel { position: absolute; top: 0; bottom: 0; border: 2px solid var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); border-radius: 6px; }
+.t-studio .namebox { margin: 0 22px; display: grid; grid-template-columns: 1fr 360px; gap: 22px; }
+
+/* T4 assistant */
+.t-chat { --mf: "DM Sans"; }
+.t-chat .hist { width: 260px; flex: none; background: var(--surface); border-right: 1px solid var(--line); padding: 14px 12px; display: flex; flex-direction: column; gap: 10px; }
+.t-chat .hist .g { font-size: 11.5px; color: var(--muted); font-weight: 500; padding: 6px 10px 2px; }
+.t-chat .hist .it { padding: 7px 10px; border-radius: 8px; display: flex; justify-content: space-between; gap: 6px; }
+.t-chat .hist .it.on { background: var(--surface2); font-weight: 500; }
+.t-chat main { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; }
+.t-chat .col { width: 760px; flex: 1; display: flex; flex-direction: column; gap: 16px; padding: 26px 0 0; min-height: 0; overflow: hidden; }
+.t-chat .orb { width: 128px; height: 128px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--accent) 55%, var(--bg)), var(--accent)); color: var(--on-accent); display: grid; place-items: center; box-shadow: 0 0 0 14px color-mix(in srgb, var(--accent) 12%, transparent), 0 0 0 30px color-mix(in srgb, var(--accent) 6%, transparent); margin: 40px auto 18px; }
+.t-chat .sugg { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.t-chat .sugg div { padding: 12px 14px; display: grid; gap: 2px; }
+.t-chat .composer { width: 760px; margin: 10px 0 18px; border: 1px solid var(--line); border-radius: 16px; padding: 10px 10px 10px 16px; display: flex; align-items: center; gap: 10px; background: var(--surface); box-shadow: 0 4px 14px rgba(0,0,0,.06); }
+.t-chat .composer .m { width: 38px; height: 38px; border-radius: 50%; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; }
+.t-chat .msg { display: flex; gap: 12px; align-items: flex-start; }
+.t-chat .msg .bot { width: 30px; height: 30px; border-radius: 9px; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; font-weight: 800; flex: none; }
+.t-chat .me { align-self: flex-end; background: var(--accent); color: var(--on-accent); padding: 9px 14px; border-radius: 16px 16px 4px 16px; display: flex; gap: 8px; align-items: center; font-weight: 500; }
+.t-chat .clip { padding: 10px 12px; display: flex; gap: 12px; align-items: center; }
+.t-chat .qr { display: flex; gap: 8px; }
+.t-chat .sum { padding: 14px 16px; display: grid; gap: 10px; }
+.t-chat .sum h5 { margin: 0; font-size: 11.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.t-chat .quote { border-left: 3px solid var(--s1); padding: 6px 12px; background: var(--surface); border-radius: 0 8px 8px 0; display: grid; gap: 4px; }
+.t-chat .tools { display: flex; gap: 14px; color: var(--muted); font-size: 12px; }
+
+/* T5 big voice */
+.t-big { --mf: "Atkinson Hyperlegible"; flex-direction: column; font-size: 16px; }
+.t-big .hd { height: 76px; flex: none; display: flex; align-items: center; gap: 18px; padding: 0 36px; border-bottom: 2px solid var(--line); }
+.t-big .hd .brand { font-size: 22px; }
+.t-big .hd .logo { width: 40px; height: 40px; font-size: 18px; border-radius: 12px; }
+.t-big .langs { display: flex; gap: 6px; margin-left: auto; }
+.t-big .langs span { border: 2px solid var(--line); border-radius: 12px; padding: 8px 16px; font-weight: 700; }
+.t-big .langs span.on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--bg)); }
+.t-big .body { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 22px; padding: 26px; position: relative; min-height: 0; }
+.t-big .mic { width: 210px; height: 210px; border-radius: 50%; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; align-content: center; gap: 6px; font-size: 24px; font-weight: 700; box-shadow: 0 0 0 16px color-mix(in srgb, var(--accent) 15%, transparent); margin-top: 10px; }
+.t-big .tiles { display: grid; grid-template-columns: repeat(3, 230px); gap: 16px; }
+.t-big .tile { border: 2px solid var(--line); border-radius: 20px; padding: 18px; display: grid; justify-items: center; gap: 8px; font-weight: 700; font-size: 18px; background: var(--surface); }
+.t-big .tile svg { width: 36px; height: 36px; }
+.t-big .last { width: 722px; border-radius: 20px; padding: 16px 20px; display: flex; align-items: center; gap: 16px; background: var(--surface); border: 2px solid var(--line); font-size: 18px; }
+.t-big .bigbtn { border-radius: 20px; padding: 18px 28px; font-size: 20px; font-weight: 700; display: inline-flex; gap: 12px; align-items: center; justify-content: center; }
+.t-big .bigbtn.p { background: var(--accent); color: var(--on-accent); }
+.t-big .bigbtn.g { border: 2px solid var(--line); background: var(--surface); }
+.t-big .dots { display: flex; gap: 10px; }
+.t-big .dots i { width: 14px; height: 14px; border-radius: 50%; background: var(--surface2); display: block; }
+.t-big .dots i.on { background: var(--accent); }
+.t-big .playbig { width: 150px; height: 150px; border-radius: 50%; border: 8px solid var(--accent); color: var(--accent); display: grid; place-items: center; }
+.t-big .q { font-size: 46px; font-weight: 700; line-height: 1.1; }
+.t-big .lcard { width: 780px; border-radius: 20px; padding: 16px 18px; display: grid; grid-template-columns: 56px 1fr 60px; gap: 16px; align-items: center; background: var(--surface); border: 2px solid var(--line); }
+.t-big .lcard .av { width: 56px; height: 56px; font-size: 18px; }
+.t-big .lcard .nm { font-size: 20px; font-weight: 700; }
+.t-big .lcard .pl { width: 60px; height: 60px; border-radius: 50%; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; }
+.t-big .dock { position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 36px; border-top: 2px solid var(--line); background: var(--bg); display: flex; gap: 16px; justify-content: center; }
+.t-big .ring { width: 34px; height: 34px; border-radius: 50%; background: conic-gradient(var(--s4) 0 62%, var(--surface2) 62% 100%); flex: none; }
+
+/* T6 document */
+.t-doc { --mf: "Inter"; flex-direction: column; background: var(--surface2); }
+.t-doc .tb { height: 62px; flex: none; display: flex; align-items: center; gap: 14px; padding: 0 20px; background: var(--bg); border-bottom: 1px solid var(--line); }
+.t-doc .tb .title { display: grid; }
+.t-doc .tb .title b { font-size: 16px; }
+.t-doc .menus { display: flex; gap: 12px; color: var(--muted); font-size: 12px; }
+.t-doc .seg2 { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.t-doc .seg2 span { padding: 6px 12px; font-weight: 500; }
+.t-doc .seg2 span.on { background: var(--surface2); }
+.t-doc .work { flex: 1; min-height: 0; display: grid; grid-template-columns: 200px 1fr 300px; gap: 0; }
+.t-doc .outline { padding: 22px 16px; display: grid; gap: 6px; align-content: start; color: var(--muted); }
+.t-doc .outline span.on { color: var(--fg); font-weight: 600; border-left: 2px solid var(--accent); padding-left: 8px; margin-left: -10px; }
+.t-doc .sheet { background: var(--bg); margin: 22px auto 0; width: 640px; padding: 40px 54px; box-shadow: 0 2px 10px rgba(0,0,0,.12); font-family: "Source Serif 4", Georgia, serif; font-size: 14px; display: grid; gap: 12px; align-content: start; overflow: hidden; }
+.t-doc .sheet h4 { margin: 0; font-size: 26px; font-weight: 600; line-height: 1.1; }
+.t-doc .sheet .ui { font-family: "Inter", sans-serif; }
+.t-doc .dl { display: grid; grid-template-columns: 84px 1fr; gap: 10px; }
+.t-doc .dl .n { font-family: "Inter", sans-serif; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; padding-top: 2px; }
+.t-doc .dl .n span { display: block; color: var(--muted); font-weight: 500; letter-spacing: 0; }
+.t-doc .ins { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.t-doc .del { text-decoration: line-through; color: var(--muted); }
+.t-doc .mark { background: color-mix(in srgb, var(--s4) 25%, transparent); border-radius: 2px; }
+.t-doc .margin { padding: 22px 16px; display: grid; gap: 12px; align-content: start; }
+.t-doc .cmt { padding: 12px; display: grid; gap: 6px; border-radius: 10px; background: var(--bg); border: 1px solid var(--line); box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+.t-doc .cmt.on { border-color: var(--accent); }
+.t-doc .unk { border: 1.5px dashed var(--accent); border-radius: 6px; padding: 0 6px; font-family: "Inter", sans-serif; font-size: 11px; font-weight: 700; color: var(--fg); white-space: nowrap; }
+.t-doc .dd { position: absolute; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 10px 26px rgba(0,0,0,.18); padding: 4px; font-family: "Inter", sans-serif; font-size: 12.5px; width: 220px; z-index: 2; }
+.t-doc .dd div { padding: 7px 10px; border-radius: 6px; display: flex; gap: 8px; align-items: center; }
+.t-doc .docs { padding: 28px 40px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 22px; align-content: start; }
+.t-doc .page { aspect-ratio: 0.77; background: var(--bg); box-shadow: 0 2px 8px rgba(0,0,0,.12); border-radius: 4px; padding: 16px 14px; display: grid; gap: 6px; align-content: start; }
+.t-doc .page i { display: block; height: 4px; border-radius: 2px; background: var(--surface2); }
+.t-doc .page i.n { height: 5px; width: 30%; }
+.t-doc .page.new { display: grid; place-items: center; align-content: center; gap: 8px; color: var(--accent); font-weight: 600; border: 2px dashed var(--accent); box-shadow: none; }
+
+/* T7 bento */
+.t-bento { --mf: "Manrope"; flex-direction: column; background: var(--surface2); }
+.t-bento .hd { height: 60px; flex: none; display: flex; align-items: center; gap: 18px; padding: 0 26px; }
+.t-bento .pills { display: flex; gap: 4px; background: var(--surface); border-radius: 999px; padding: 4px; }
+.t-bento .pills span { padding: 5px 14px; border-radius: 999px; font-weight: 600; color: var(--muted); }
+.t-bento .pills span.on { background: var(--bg); color: var(--fg); box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+.t-bento .grid { flex: 1; min-height: 0; padding: 4px 26px 24px; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(3, 1fr); gap: 14px; }
+.t-bento .tile { background: var(--bg); border-radius: 22px; padding: 18px; display: flex; flex-direction: column; gap: 10px; overflow: hidden; min-height: 0; position: relative; }
+.t-bento .tile h5 { margin: 0; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 700; }
+.t-bento .tile.acc { background: var(--accent); color: var(--on-accent); }
+.t-bento .tile.acc h5, .t-bento .tile.acc .muted { color: inherit; opacity: .8; }
+.t-bento .big { font-size: 30px; font-weight: 800; line-height: 1.05; letter-spacing: -0.02em; }
+.t-bento .num { font-size: 40px; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1; }
+.t-bento .donut { width: 120px; height: 120px; border-radius: 50%; display: grid; place-items: center; flex: none; }
+.t-bento .donut::after { content: ""; width: 76px; height: 76px; border-radius: 50%; background: var(--bg); grid-area: 1 / 1; }
+.t-bento .bars { display: flex; align-items: flex-end; gap: 6px; height: 60px; }
+.t-bento .bars i { flex: 1; border-radius: 4px 4px 0 0; background: color-mix(in srgb, var(--accent) 35%, var(--bg)); display: block; }
+.t-bento .bars i.on { background: var(--accent); }
+.t-bento .more { position: absolute; top: 14px; right: 16px; color: var(--muted); font-size: 16px; }
+.t-bento .ln { display: grid; grid-template-columns: 26px 1fr; gap: 10px; }
+.t-bento .ln .av { width: 26px; height: 26px; font-size: 9.5px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
+</style>
+
+<div class="pbar gutter">
+  <div class="pbar-in">
+    <b id="pname">Palette</b>
+    <div class="dots" id="dots" role="group" aria-label="Colour scheme"></div>
+    <div class="seg" role="group" aria-label="Template theme">
+      <button id="m-light" aria-pressed="true">Light</button>
+      <button id="m-dark" aria-pressed="false">Dark</button>
+    </div>
+  </div>
+</div>
+
+<div class="wrap gutter">
+  <header class="top">
+    <div class="eyebrow">WhoSaid · website templates · Round 2</div>
+    <h1>Seven website layouts for WhoSaid</h1>
+    <p>Each template is a full web app layout at desktop size, built on the same clinic-visit demo: home, naming the
+      voices, and results. Colours come from twelve design systems that real websites use. Pick one in the bar above
+      and every template repaints; switch Light and Dark to check both.</p>
+    <nav class="toc" id="toc" aria-label="Templates"></nav>
+  </header>
+
+  <section id="palettes">
+    <div class="section-head">
+      <div class="eyebrow">Colour schemes</div>
+      <h2>Twelve web colour systems</h2>
+      <p class="muted">Each scheme has a light and a dark set. The checks use WCAG contrast; every scheme here passes AA in
+        both modes. “Copy CSS” gives tokens named like the ones in <code>frontend/src/styles.css</code>.</p>
+    </div>
+    <div class="lib">
+      <div class="pals" id="pals"></div>
+      <aside class="detail" id="detail" aria-live="polite"></aside>
+    </div>
+  </section>
+
+  <div id="templates" style="display:flex;flex-direction:column;gap:72px"></div>
+
+  <footer>
+    <div>Palette values follow the published colours of GitHub Primer, IBM Carbon, Material Design 3, Apple’s system colours,
+      shadcn/ui and the Tailwind CSS scales; the other schemes are built from Tailwind shades. Speaker colours were chosen to
+      sit beside each system’s accent and were checked for contrast here.</div>
+    <div>The full CRUD plan and UX review are in the earlier “WhoSaid UI Directions” page.</div>
+  </footer>
+</div>
+
+<script>
+/* ---------------- colour maths ---------------- */
+const hex2rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const lin = v => { v /= 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+const lum = h => { const [r, g, b] = hex2rgb(h).map(lin); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+const contrast = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+const onColor = c => contrast(c, '#ffffff') >= contrast(c, '#111111') ? '#ffffff' : '#111111';
+
+/* ---------------- palettes ---------------- */
+const PAL = [
+  { id: 'primer', name: 'GitHub Blue', src: 'GitHub Primer', vibe: 'Familiar, trustworthy, developer-clean.',
+    light: { bg: '#ffffff', surface: '#f6f8fa', surface2: '#eaeef2', line: '#d0d7de', fg: '#1f2328', muted: '#59636e', accent: '#0969da', spk: ['#0969da', '#8250df', '#1a7f37', '#bc4c00'] },
+    dark: { bg: '#0d1117', surface: '#161b22', surface2: '#21262d', line: '#30363d', fg: '#e6edf3', muted: '#9198a1', accent: '#4493f8', spk: ['#4493f8', '#a371f7', '#3fb950', '#db6d28'] } },
+  { id: 'carbon', name: 'Carbon', src: 'IBM Carbon', vibe: 'Square, serious, enterprise.',
+    light: { bg: '#ffffff', surface: '#f4f4f4', surface2: '#e8e8e8', line: '#c6c6c6', fg: '#161616', muted: '#525252', accent: '#0f62fe', spk: ['#0f62fe', '#8a3ffc', '#007d79', '#9f1853'] },
+    dark: { bg: '#161616', surface: '#262626', surface2: '#393939', line: '#393939', fg: '#f4f4f4', muted: '#c6c6c6', accent: '#78a9ff', spk: ['#78a9ff', '#be95ff', '#3ddbd9', '#ff7eb6'] } },
+  { id: 'material', name: 'Material You', src: 'Material Design 3', vibe: 'Soft, friendly, Android-native.',
+    light: { bg: '#fef7ff', surface: '#f3edf7', surface2: '#ece6f0', line: '#cac4d0', fg: '#1d1b20', muted: '#49454f', accent: '#6750a4', spk: ['#6750a4', '#7d5260', '#00696e', '#8b5000'] },
+    dark: { bg: '#141218', surface: '#1d1b20', surface2: '#2b2930', line: '#49454f', fg: '#e6e0e9', muted: '#cac4d0', accent: '#d0bcff', spk: ['#d0bcff', '#efb8c8', '#4fd8de', '#ffb870'] } },
+  { id: 'apple', name: 'System Blue', src: 'Apple system colours', vibe: 'Bright, polished, consumer.',
+    light: { bg: '#ffffff', surface: '#f5f5f7', surface2: '#e8e8ed', line: '#d2d2d7', fg: '#1d1d1f', muted: '#6e6e73', accent: '#0071e3', spk: ['#0071e3', '#248a3d', '#c93400', '#8944ab'] },
+    dark: { bg: '#000000', surface: '#1c1c1e', surface2: '#2c2c2e', line: '#38383a', fg: '#f5f5f7', muted: '#98989d', accent: '#0a84ff', spk: ['#0a84ff', '#30d158', '#ff9f0a', '#bf5af2'] } },
+  { id: 'mono', name: 'Mono', src: 'shadcn/ui (zinc)', vibe: 'Black-and-white; colour only for speakers.',
+    light: { bg: '#ffffff', surface: '#fafafa', surface2: '#f4f4f5', line: '#e4e4e7', fg: '#09090b', muted: '#71717a', accent: '#18181b', spk: ['#2563eb', '#059669', '#ea580c', '#7c3aed'] },
+    dark: { bg: '#09090b', surface: '#18181b', surface2: '#27272a', line: '#27272a', fg: '#fafafa', muted: '#a1a1aa', accent: '#fafafa', spk: ['#60a5fa', '#34d399', '#fb923c', '#a78bfa'] } },
+  { id: 'indigo', name: 'Indigo', src: 'Tailwind indigo + slate', vibe: 'The modern SaaS default.',
+    light: { bg: '#f8fafc', surface: '#ffffff', surface2: '#f1f5f9', line: '#e2e8f0', fg: '#0f172a', muted: '#475569', accent: '#4f46e5', spk: ['#4f46e5', '#059669', '#b45309', '#e11d48'] },
+    dark: { bg: '#020617', surface: '#0f172a', surface2: '#1e293b', line: '#1e293b', fg: '#f8fafc', muted: '#94a3b8', accent: '#818cf8', spk: ['#818cf8', '#34d399', '#fbbf24', '#fb7185'] } },
+  { id: 'electric', name: 'Electric', src: 'Tailwind violet + fuchsia', vibe: 'Young, loud, great on a demo screen.',
+    light: { bg: '#ffffff', surface: '#faf7ff', surface2: '#f1eafe', line: '#e4d8fb', fg: '#17132b', muted: '#5f5a78', accent: '#7c3aed', spk: ['#7c3aed', '#c026d3', '#0e7490', '#4d7c0f'] },
+    dark: { bg: '#0a0914', surface: '#131124', surface2: '#1d1a33', line: '#2b2747', fg: '#f5f3ff', muted: '#a8a4c4', accent: '#a78bfa', spk: ['#a78bfa', '#e879f9', '#22d3ee', '#a3e635'] } },
+  { id: 'ocean', name: 'Ocean', src: 'Tailwind sky + indigo', vibe: 'Calm, clinical, healthcare-ready.',
+    light: { bg: '#f7fbff', surface: '#ffffff', surface2: '#e8f2fc', line: '#d3e3f3', fg: '#0b2239', muted: '#4a6178', accent: '#0369a1', spk: ['#0369a1', '#4338ca', '#0f766e', '#be123c'] },
+    dark: { bg: '#04121f', surface: '#0a1d30', surface2: '#12293f', line: '#1c3550', fg: '#eaf4ff', muted: '#93abc4', accent: '#38bdf8', spk: ['#38bdf8', '#818cf8', '#2dd4bf', '#fb7185'] } },
+  { id: 'forest', name: 'Forest', src: 'Tailwind emerald + teal', vibe: 'Fresh, positive, money-and-work apps.',
+    light: { bg: '#f7fbf9', surface: '#ffffff', surface2: '#e6f4ec', line: '#cfe6d9', fg: '#0c2117', muted: '#4a6356', accent: '#047857', spk: ['#047857', '#0369a1', '#b45309', '#a21caf'] },
+    dark: { bg: '#04140d', surface: '#0a2017', surface2: '#112c20', line: '#1a3b2c', fg: '#eafaf1', muted: '#93b8a4', accent: '#34d399', spk: ['#34d399', '#38bdf8', '#fbbf24', '#e879f9'] } },
+  { id: 'sunrise', name: 'Sunrise', src: 'Tailwind orange + rose', vibe: 'Energetic and warm, on clean neutrals.',
+    light: { bg: '#ffffff', surface: '#fafafa', surface2: '#f4f4f5', line: '#e4e4e7', fg: '#18181b', muted: '#5c5c66', accent: '#c2410c', spk: ['#c2410c', '#be123c', '#6d28d9', '#0f766e'] },
+    dark: { bg: '#0c0c0e', surface: '#18181b', surface2: '#27272a', line: '#2e2e33', fg: '#fafafa', muted: '#a1a1aa', accent: '#fb923c', spk: ['#fb923c', '#fb7185', '#a78bfa', '#2dd4bf'] } },
+  { id: 'contrast', name: 'High Contrast', src: 'WCAG AAA', vibe: 'Maximum legibility for low vision and sunlight.',
+    light: { bg: '#ffffff', surface: '#ffffff', surface2: '#ededed', line: '#6b6b6b', fg: '#000000', muted: '#2e2e2e', accent: '#0033cc', spk: ['#0033cc', '#b00020', '#006b3f', '#6a00cc'] },
+    dark: { bg: '#000000', surface: '#0b0b0b', surface2: '#1f1f1f', line: '#8a8a8a', fg: '#ffffff', muted: '#e0e0e0', accent: '#ffd400', spk: ['#ffd400', '#00e5ff', '#ff79c6', '#7cff6b'] } },
+  { id: 'tiranga', name: 'Tiranga', src: 'Indian flag colours', vibe: 'Saffron, green and chakra navy, used sparingly.',
+    light: { bg: '#ffffff', surface: '#f7f8fb', surface2: '#eceff5', line: '#d9dde7', fg: '#0b1533', muted: '#4d5675', accent: '#0b3d91', spk: ['#c25400', '#138808', '#0b3d91', '#b5179e'] },
+    dark: { bg: '#070d1f', surface: '#0e1630', surface2: '#18213f', line: '#243055', fg: '#f4f6ff', muted: '#a3acc8', accent: '#ff9933', spk: ['#ff9933', '#4ade80', '#8ab4f8', '#f472b6'] } },
+];
+const palOf = id => PAL.find(p => p.id === id) || PAL[0];
+function themeOf(p, mode) {
+  const t = p[mode];
+  return { ...t, onAccent: onColor(t.accent), onSpk: t.spk.map(onColor) };
+}
+function checksOf(th) {
+  return [
+    ['Text on background', contrast(th.fg, th.bg), 4.5],
+    ['Secondary text on background', contrast(th.muted, th.bg), 4.5],
+    ['Secondary text on panels', contrast(th.muted, th.surface), 4.5],
+    ['Accent on background', contrast(th.accent, th.bg), 3],
+    ['Button label on accent', contrast(th.onAccent, th.accent), 4.5],
+    ['Weakest speaker colour', Math.min(...th.spk.map(s => Math.min(contrast(s, th.bg), contrast(s, th.surface)))), 3],
+  ];
+}
+function setVars(el, th) {
+  const s = el.style;
+  [['--bg', th.bg], ['--surface', th.surface], ['--surface2', th.surface2], ['--line', th.line], ['--fg', th.fg], ['--muted', th.muted],
+   ['--accent', th.accent], ['--on-accent', th.onAccent]].forEach(([k, v]) => s.setProperty(k, v));
+  th.spk.forEach((c, i) => { s.setProperty(`--s${i + 1}`, c); s.setProperty(`--on-s${i + 1}`, th.onSpk[i]); });
+}
+
+/* ---------------- demo content ---------------- */
+const P = [{ n: 'Rahul', i: 'R' }, { n: 'Dr Rao', i: 'DR' }, { n: 'Lakshmi', i: 'L' }];
+const LINES = [
+  [0, '00:00', 'Doctor sahab, mummy ki sugar kal se zyada aa rahi hai. Morning mein 210 thi.'],
+  [1, '00:07', 'मैं रिपोर्ट देख लेती हूँ। दवाई अभी दिन में कितनी बार ले रही हैं?'],
+  [2, '00:12', 'Subah ek tablet leti hoon. Raat ko kabhi kabhi bhool jaati hoon.'],
+  [1, '00:16', 'ठीक है। अब से दिन में दो टैबलेट, एक सुबह नाश्ते के बाद और एक रात को खाने के बाद।'],
+  [0, '00:23', 'Okay, two tablets a day. Aur khaane mein kya change karna hai?'],
+  [1, '00:27', 'मीठा बिल्कुल बंद, चावल कम, और रोज़ बीस मिनट चलना है।'],
+  [2, '00:35', 'Theek hai doctor, main roz walk karungi. Rahul, tum test book kar dena.'],
+  [0, '00:39', 'Haan, main Saturday ka test book kar dunga, aur report aapko WhatsApp kar dunga.'],
+];
+const CONVS = [
+  ['Clinic visit', [0, 1, 2], 3, '0:52', 'Today, 10:42', 'Ready', 'ok'],
+  ['Site wages', [0, 2, 1], 5, '6:10', 'Tue 25 Nov', '2 voices to name', 'warn'],
+  ['Society meeting', [1, 2, 0], 8, '24:05', 'Sun 23 Nov', 'Ready', 'ok'],
+  ['Physics class', [2, 0], 12, '41:30', 'Fri 21 Nov', 'Processing 64%', 'acc'],
+];
+const TASKS = [[0, 'Book the sugar test and WhatsApp the report', 'Saturday'], [2, 'Walk for 20 minutes', 'Every day'], [2, 'Take the second tablet after dinner', 'Every night']];
+const DECISIONS = ['Two tablets a day, after breakfast and after dinner', 'No sweets, less rice, a 20-minute walk daily', 'Repeat the sugar test after two weeks'];
+const TALK = [[1, 48], [0, 34], [2, 18]];
+
+const isDev = t => /[ऀ-ॿ]/.test(t);
+const tx = t => `<span class="${isDev(t) ? 'dev' : ''}">${t}</span>`;
+const av = (k, sz) => `<span class="av" style="background:var(--s${k + 1});color:var(--on-s${k + 1})${sz ? `;width:${sz}px;height:${sz}px;font-size:${Math.round(sz * 0.36)}px` : ''}">${P[k].i}</span>`;
+const avQ = (sz = 28) => `<span class="av" style="background:var(--surface2);color:var(--fg);border:1.5px dashed var(--accent);width:${sz}px;height:${sz}px">?</span>`;
+const nm = k => `<b style="color:var(--s${k + 1})">${P[k].n}</b>`;
+const stackOf = ks => `<span class="stack">${ks.map(k => av(k, 24)).join('')}</span>`;
+const svg = (d, fill) => `<svg class="ico" viewBox="0 0 24 24" ${fill ? 'fill="currentColor"' : 'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"'}>${d}</svg>`;
+const I = {
+  mic: svg('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4"/>'),
+  play: svg('<path d="M7 4l13 8-13 8z"/>', true),
+  pause: svg('<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>', true),
+  home: svg('<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>'),
+  people: svg('<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 5.5 5"/>'),
+  check: svg('<path d="M4 12l5 5L20 6"/>'),
+  tasks: svg('<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12l3 3 5-6"/>'),
+  trash: svg('<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>'),
+  search: svg('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>'),
+  cog: svg('<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>'),
+  upload: svg('<path d="M12 16V4M7 9l5-5 5 5M4 20h16"/>'),
+  pen: svg('<path d="M4 20h4L19 9l-4-4L4 16z"/>'),
+  share: svg('<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 11l7.6-3.8M8.2 13l7.6 3.8"/>'),
+  more: svg('<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>', true),
+  plus: svg('<path d="M12 5v14M5 12h14"/>'),
+  send: svg('<path d="M4 12l16-8-6 16-3-7z"/>'),
+  doc: svg('<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>'),
+  spark: svg('<path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>'),
+  chev: svg('<path d="M6 9l6 6 6-6"/>'),
+};
+const big = (ic, px) => ic.replace('class="ico"', `class="ico" style="width:${px}px;height:${px}px"`);
+const wave = (n, seed = 1, h = 20) => `<span class="wave">${Array.from({ length: n }, (_, i) => `<i style="height:${5 + Math.round(h * Math.abs(Math.sin(i * 1.7 + seed)))}px"></i>`).join('')}</span>`;
+
+/* ---------------- templates ---------------- */
+const TPL = [];
+
+/* 1. Three-pane workspace */
+const paneSide = active => `<aside class="side"><div class="brand"><span class="logo">W</span>WhoSaid</div>
+  <div class="bp">${I.mic} Record <kbd style="margin-left:auto;background:transparent;color:inherit;border-color:currentColor;opacity:.7">R</kbd></div>
+  <div class="nav">${[['home', 'Conversations', 4], ['people', 'People', 3], ['tasks', 'Tasks', 3], ['trash', 'Trash', 1]].map(([ic, n, c]) => `<div class="${n === active ? 'on' : ''}">${I[ic]}<span>${n}</span><span>${c}</span></div>`).join('')}</div>
+  <div class="sec">Recent</div><div class="rec">${CONVS.slice(0, 3).map((c, i) => `<div><i style="background:var(--s${i + 1})"></i>${c[0]}</div>`).join('')}</div>
+  <div class="foot"><span style="display:flex;gap:6px;align-items:center">${I.cog} Settings</span><span class="dev">हिन्दी</span></div></aside>`;
+TPL.push({ id: 't-pane', name: 'Three-pane workspace', like: 'Linear, Notion, Gmail',
+  line: 'Sidebar for navigation, a list in the middle, details on the right. The standard layout for a productivity web app.',
+  best: 'Daily use on a laptop: teams, clinics and committees with many conversations.',
+  phone: 'Sidebar becomes a bottom tab bar; the right panel becomes a “Details” tab under the transcript.',
+  crud: ['Tick rows to rename or move several to Trash at once', 'Hover a transcript line: move to another person, edit words, hide', 'Every change shows an Undo toast; Trash keeps items 30 days'],
+  suits: ['indigo', 'primer', 'mono'], url: 'localhost:3000/#conversations',
+  screens: {
+    home: () => `${paneSide('Conversations')}<main><div class="mh"><h3>Conversations</h3><span class="grow"></span><span class="input" style="width:320px">${I.search}<span class="grow">Search words or people</span><kbd>⌘K</kbd></span><span class="bg">${I.upload} Upload audio</span></div>
+      <div style="display:flex;gap:8px;padding:12px 26px 0">${['All 4', 'Ready 2', 'Needs naming 1', 'Processing 1'].map((c, i) => `<span class="chip ${i === 0 ? 'on' : ''}">${c}</span>`).join('')}</div>
+      <div class="bulk"><span class="cb on"></span>1 selected<span class="grow"></span><span>${I.pen} Rename</span><span>${I.share} Share</span><span style="color:var(--s4)">${I.trash} Move to Trash</span></div>
+      <div style="padding:6px 26px"><table class="tbl"><thead><tr><th style="width:30px"></th><th>Title</th><th>People</th><th>Length</th><th>Recorded</th><th>Status</th><th></th></tr></thead><tbody>
+      ${CONVS.map((c, i) => `<tr class="${i === 1 ? 'hl' : ''}"><td><span class="cb ${i === 1 ? 'on' : ''}"></span></td><td><b>${c[0]}</b></td><td><span style="display:flex;gap:8px;align-items:center">${stackOf(c[1])}<span class="muted">${c[2]}</span></span></td><td class="mono">${c[3]}</td><td class="muted">${c[4]}</td><td><span class="badge ${c[6]}">${c[5]}</span></td><td class="muted">${I.more}</td></tr>`).join('')}
+      </tbody></table></div></main>`,
+    name: () => `${paneSide('Conversations')}<main><div class="mh"><div><div class="muted" style="font-size:12px">Clinic visit</div><h3>Name the voices</h3></div><span class="grow"></span><span class="muted">Say “This is Rahul” or type</span><span class="bg">Skip all</span><span class="bp">Done</span></div>
+      <div style="padding:16px 26px 0" class="muted">WhoSaid found 3 voices. It recognised 1. Name the other 2.</div>
+      <div class="vcards">
+        <div class="card vcard"><div style="display:flex;gap:10px;align-items:center">${av(1, 40)}<div><b style="font-size:15px">Dr Rao</b><div class="muted">Recognised · 91% match</div></div><span class="grow"></span><span class="badge ok">${I.check} Known</span></div><div style="color:var(--s2);display:flex;gap:10px;align-items:center">${I.play}${wave(26, 3)}<span class="mono muted">0:05</span></div><span class="muted" style="font-size:12px">Not Dr Rao? <u>Change</u></span></div>
+        <div class="card vcard focus"><div style="display:flex;gap:10px;align-items:center">${avQ(40)}<div><b style="font-size:15px">Speaker 1</b><div class="muted">Spoke for 19 s</div></div></div><div style="color:var(--s1);display:flex;gap:10px;align-items:center">${I.pause}${wave(26, 1)}<span class="mono muted">0:03</span></div>
+          <div class="input focus"><span>Rahul</span>${I.mic}</div><div style="display:flex;gap:10px;align-items:center"><span class="tog"></span><span>Save voice for next time</span></div><span class="muted" style="font-size:12px">Waiting for Rahul to say “I agree”…</span></div>
+        <div class="card vcard"><div style="display:flex;gap:10px;align-items:center">${avQ(40)}<div><b style="font-size:15px">Speaker 2</b><div class="muted">Spoke for 9 s</div></div></div><div style="color:var(--s3);display:flex;gap:10px;align-items:center">${I.play}${wave(26, 2)}<span class="mono muted">0:05</span></div>
+          <div class="input"><span>Say or type a name</span>${I.mic}</div><div style="display:flex;gap:6px;flex-wrap:wrap"><span class="chip">Same as… ${I.chev}</span><span class="chip">Not a person</span></div></div>
+      </div></main>`,
+    results: () => `${paneSide('Conversations')}<main><div class="mh"><div><div class="muted" style="font-size:12px">Today, 10:42 · 0:52 · 3 people</div><h3 style="display:flex;gap:8px;align-items:center">Clinic visit <span class="muted">${I.pen}</span></h3></div><span class="grow"></span>
+      <span class="chip on">Original</span><span class="chip">English</span><span class="bg">${I.share} Share</span><span class="muted">${I.more}</span></div>
+      <div class="lines">${LINES.slice(0, 7).map(([k, t, s], i) => `<div class="ln ${i === 2 ? 'hl' : ''}">${av(k)}<div><div class="who">${nm(k)}<span class="mono muted">${t}</span>${i === 4 ? '<span class="badge">edited</span>' : ''}</div>${tx(s)}</div><span class="muted">${i === 2 ? '' : I.play}</span>${i === 2 ? `<div class="lnbar"><span>${I.play} Play</span><span>Move to… ${I.chev}</span><span>${I.pen} Edit</span><span>Hide</span></div>` : ''}</div>`).join('')}</div></main>
+      <aside class="right"><div><h4>Who spoke</h4><div class="talk">${TALK.map(([k, p]) => `<div><span style="color:var(--s${k + 1})">${P[k].n}</span><span class="bar2"><i style="width:${p}%;background:var(--s${k + 1})"></i></span><span class="mono muted">${p}%</span></div>`).join('')}</div></div>
+      <div><h4>Tasks</h4>${TASKS.map(([k, t, d], i) => `<div class="task"><span class="cb ${i === 1 ? 'on' : ''}"></span><div class="grow"><div style="${i === 1 ? 'text-decoration:line-through;color:var(--muted)' : ''}">${t}</div><div class="muted" style="font-size:12px">${P[k].n} · ${d}</div></div></div>`).join('')}<div style="color:var(--accent);font-weight:600;margin-top:4px">${I.plus} Add task</div></div>
+      <div style="margin-top:auto"><h4>Ask</h4><div class="ans"><div class="muted" style="font-size:12px">When is the test?</div><div><b>Rahul will book it for Saturday.</b></div><div class="src">${I.play}${av(0, 20)}<span>Rahul · 00:39</span></div></div><div class="input" style="margin-top:8px"><span>Ask about this conversation</span>${I.mic}</div></div></aside>`,
+  } });
+
+/* 2. Dashboard */
+const dashNav = active => `<div class="topnav"><div class="brand"><span class="logo">W</span>WhoSaid</div><div class="tabs">${['Overview', 'Conversations', 'People', 'Tasks'].map(t => `<span class="${t === active ? 'on' : ''}">${t}</span>`).join('')}</div><span class="grow"></span>
+  <span class="input" style="width:260px">${I.search}<span class="grow">Search</span></span><span class="bp">${I.mic} Record</span><span class="av" style="background:var(--surface2);color:var(--fg)">MM</span></div>`;
+const dashHome = () => `<div class="content"><div><h3>Good evening</h3><div class="muted">4 conversations · 3 saved voices · 3 open tasks</div></div>
+  <div class="g1"><div class="card reccard"><span class="bigmic">${big(I.mic, 32)}</span><b style="font-size:16px">Start recording</b><span class="muted">or say “WhoSaid, start”</span><span style="display:flex;gap:8px"><span class="bg">${I.upload} Upload</span><span class="bg">Try the demo</span></span></div>
+  ${[['Conversations', '4', '+2 this week'], ['Hours recorded', '1.2', '72 min total'], ['Saved voices', '3', 'all with consent'], ['Open tasks', '3', '1 due Saturday']].map(([a, b, c]) => `<div class="card stat"><span class="muted">${a}</span><b>${b}</b><span class="muted" style="font-size:12px">${c}</span></div>`).join('')}</div>
+  <div class="g2"><div class="card" style="overflow:hidden"><table class="tbl"><thead><tr><th>Conversation</th><th>People</th><th>Length</th><th>Recorded</th><th>Status</th><th></th></tr></thead><tbody>
+  ${CONVS.map(c => `<tr><td><b>${c[0]}</b></td><td>${stackOf(c[1])}</td><td class="mono">${c[3]}</td><td class="muted">${c[4]}</td><td><span class="badge ${c[6]}">${c[5]}</span></td><td class="muted">${I.more}</td></tr>`).join('')}</tbody></table></div>
+  <div class="card" style="overflow:hidden"><div class="ch">Open tasks <span style="color:var(--accent)">${I.plus} Add</span></div>${TASKS.map(([k, t, d]) => `<div class="trow"><span class="cb"></span><div class="grow"><div>${t}</div><div class="muted" style="font-size:12px">Clinic visit</div></div>${av(k, 22)}<span class="badge">${d}</span></div>`).join('')}</div></div></div>`;
+TPL.push({ id: 't-dash', name: 'Dashboard', like: 'Stripe, Vercel, admin panels',
+  line: 'Top navigation, number tiles and tables. Everything at a glance, with steps opened in a focused dialog.',
+  best: 'Judges and managers: shows the whole product on one screen, good for the pitch video.',
+  phone: 'Tabs collapse into a menu; tiles stack two per row; tables become cards.',
+  crud: ['Tables with sortable columns and row menus (Rename, Re-check voices, Delete)', 'Naming happens in a dialog, one voice per step, with Back', 'Edit drawer slides in from the right for a person or a task'],
+  suits: ['carbon', 'primer', 'ocean'], url: 'localhost:3000/#overview',
+  screens: {
+    home: () => `${dashNav('Overview')}${dashHome()}`,
+    name: () => `${dashNav('Conversations')}<div style="position:relative;flex:1;display:flex;flex-direction:column">${dashHome()}<div class="scrim"><div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:16px">Name the voices · Clinic visit</b><span class="muted">✕</span></div>
+      <div class="stepper"><span class="done">Dr Rao ✓</span><span class="done">Rahul ✓</span><span class="on">Speaker 2</span></div>
+      <div style="font-size:20px;font-weight:600">Who is Speaker 2?</div>
+      <div class="player"><span class="pb">${I.play}</span><span style="color:var(--s3)">${wave(30, 2)}</span><span class="mono muted">0:05</span></div>
+      <div class="input focus"><span>Lakshmi</span>${I.mic}</div>
+      <div style="display:flex;gap:10px;align-items:center"><span class="cb on"></span>Save Lakshmi’s voice for next time <span class="muted">(she says “I agree”)</span></div>
+      <div style="display:flex;gap:8px"><span class="bg">Back</span><span class="grow"></span><span class="bg">Skip</span><span class="bp">Save and finish</span></div></div></div></div>`,
+    results: () => `${dashNav('Conversations')}<div class="content"><div class="crumb">Conversations / Clinic visit</div>
+      <div style="display:flex;gap:10px;align-items:center"><h3>Clinic visit</h3><span class="badge ok">Ready</span><span class="grow"></span><span class="bg">${I.share} Share summary</span><span class="bg">Re-check voices</span><span class="bg">${I.more}</span></div>
+      <div class="kpis">${[['Length', '0:52'], ['People', '3'], ['Decisions', '3'], ['Tasks', '3']].map(([a, b]) => `<div class="card stat"><span class="muted">${a}</span><b>${b}</b></div>`).join('')}</div>
+      <div class="g2"><div class="card" style="overflow:hidden"><table class="tbl"><thead><tr><th>Time</th><th>Person</th><th>Words</th><th></th></tr></thead><tbody>
+      ${LINES.slice(0, 5).map(([k, t, s]) => `<tr><td class="mono">${t}</td><td>${nm(k)}</td><td>${tx(s)}</td><td class="muted">${I.play}</td></tr>`).join('')}</tbody></table></div>
+      <div style="display:grid;gap:14px;align-content:start"><div class="card"><div class="ch">Decisions</div>${DECISIONS.map(d => `<div class="trow">${I.check}<span>${d}</span></div>`).join('')}</div>
+      <div class="card"><div class="ch">Tasks <span class="muted">${I.pen}</span></div>${TASKS.slice(0, 2).map(([k, t, d]) => `<div class="trow"><span class="cb"></span><span class="grow">${t}</span>${av(k, 22)}<span class="badge">${d}</span></div>`).join('')}</div></div></div></div>`,
+  } });
+
+/* 3. Studio */
+const SEGS = [[0, 0, 12], [1, 13, 18], [2, 23, 8], [1, 31, 8], [0, 43, 9], [1, 52, 14], [2, 67, 9], [0, 76, 11], [1, 88, 12]];
+const lanesHTML = (h = 'track') => [0, 1, 2].map(k => `<div class="lane"><span>${av(k, 22)}${P[k].n}</span><div class="${h}">${SEGS.filter(s => s[0] === k).map(([, l, w]) => `<b style="left:${l}%;width:${w}%;background:var(--s${k + 1})"></b>`).join('')}</div></div>`).join('');
+TPL.push({ id: 't-studio', name: 'Studio', like: 'Descript, audio editors',
+  line: 'A timeline with one lane per person. You see exactly who spoke when, and fix mistakes by selecting audio.',
+  best: 'Checking accuracy: journalists, researchers, and proving the voice separation works in the demo.',
+  phone: 'Lanes shrink to a coloured strip above the transcript; the inspector opens as a bottom sheet.',
+  crud: ['Drag across the timeline, then “Assign to…” to fix who spoke', 'Drag one lane onto another to merge two speakers', 'Inspector edits the selected line: person, words, hide, split'],
+  suits: ['electric', 'carbon', 'mono'], url: 'localhost:3000/#studio',
+  screens: {
+    home: () => `<div class="bar"><div class="brand"><span class="logo">W</span>WhoSaid Studio</div><span class="grow"></span><span class="input" style="width:280px">${I.search}<span class="grow">Search the library</span></span><span class="bp">${I.mic} Record</span></div>
+      <div class="lib"><div class="newrec" style="min-height:190px"><span class="r">${big(I.mic, 26)}</span>New recording<span class="muted" style="font-weight:400">or drop an audio file</span></div>
+      ${CONVS.concat([['Team stand-up', [0, 1], 4, '12:20', 'Thu 20 Nov', 'Ready', 'ok'], ['Shop order', [2, 1], 2, '3:05', 'Wed 19 Nov', 'Ready', 'ok'], ['Family call', [0, 2, 1], 4, '18:40', 'Mon 17 Nov', 'Ready', 'ok']]).map((c, i) => `<div class="card rcard"><div style="display:flex;justify-content:space-between"><b>${c[0]}</b><span class="mono muted">${c[3]}</span></div>
+        <div class="mlanes">${[0, 1, 2].map(k => `<div class="mlane">${SEGS.filter(s => s[0] === k).map(([, l, w]) => `<b style="left:${(l + i * 7) % 90}%;width:${w}%;background:var(--s${k + 1})"></b>`).join('')}</div>`).join('')}</div>
+        <div style="display:flex;justify-content:space-between;align-items:center">${stackOf(c[1])}<span class="badge ${c[6]}">${c[5]}</span></div></div>`).join('')}</div>`,
+    name: () => `<div class="bar"><div class="brand"><span class="logo">W</span>Clinic visit</div><span class="muted">/ Name voices</span><span class="grow"></span><span class="bg">Skip</span><span class="bp">Done</span></div>
+      <div class="transport"><span class="play">${I.play}</span><span class="mono">00:12.2 – 00:16.7</span><span class="muted">Speaker 2 · 2 of 3 voices left</span></div>
+      <div class="bigwave">${Array.from({ length: 120 }, (_, i) => `<i style="height:${16 + Math.round(110 * Math.abs(Math.sin(i * 0.37) * Math.cos(i * 0.11)))}px;background:var(--s${i >= 46 && i < 70 ? 3 : i % 3 === 0 ? 2 : 1});opacity:${i >= 46 && i < 70 ? 1 : 0.35}"></i>`).join('')}<span class="sel" style="left:38%;width:20%"></span></div>
+      <div class="namebox"><div style="display:grid;gap:12px;align-content:start"><div style="font-size:22px;font-weight:600">Who is this?</div><div style="display:flex;gap:8px;flex-wrap:wrap">${P.slice(0, 2).map((p, k) => `<span class="chip">${av(k, 18)} ${p.n}</span>`).join('')}<span class="chip on">${I.plus} New person: Lakshmi</span><span class="chip">Not a person (TV, noise)</span><span class="chip">Skip</span></div><span class="muted">Hold <kbd>Space</kbd> and say a name · <kbd>⌘Z</kbd> undo</span></div>
+      <div class="card" style="padding:14px;display:grid;gap:10px"><b>Voices</b>${[[1, 'Dr Rao', 'Known · 91%'], [0, 'Rahul', 'Named · voice saved']].map(([k, n, s]) => `<div style="display:flex;gap:10px;align-items:center">${av(k, 26)}<div class="grow"><b>${n}</b><div class="muted" style="font-size:12px">${s}</div></div>${I.check}</div>`).join('')}<div style="display:flex;gap:10px;align-items:center">${avQ(26)}<div class="grow"><b>Speaker 2</b><div class="muted" style="font-size:12px">Naming now</div></div></div></div></div>`,
+    results: () => `<div class="bar"><div class="brand"><span class="logo">W</span>Clinic visit</div><span class="muted">Today · 3 people</span><span class="grow"></span><span class="chip on">Original</span><span class="chip">English</span><span class="bg">${I.share} Export</span></div>
+      <div class="transport"><span class="play">${I.pause}</span><span class="mono">00:28 / 00:52</span><span class="chip">1×</span><span class="grow"></span><span class="muted">Drag on a lane to select · drop a lane on another to merge</span></div>
+      <div class="tl"><div class="ruler"><span></span><div>${['0:00', '0:10', '0:20', '0:30', '0:40', '0:52'].map(t => `<span>${t}</span>`).join('')}</div></div>${lanesHTML()}<span class="ph" style="left:calc(22px + 110px + (100% - 154px) * 0.54)"></span></div>
+      <div class="split"><div class="tx">${LINES.slice(2, 8).map(([k, t, s], i) => `<div class="tr ${i === 3 ? 'hl' : ''}"><span class="mono muted">${t}</span>${nm(k)}<span>${tx(s)}</span></div>`).join('')}</div>
+      <div class="insp"><b>Line 6</b><div class="field"><span>Person</span><div class="input"><span style="display:flex;gap:8px;align-items:center;color:var(--fg)">${av(1, 20)} Dr Rao</span>${I.chev}</div></div>
+      <div class="field"><span>Words</span><div class="input" style="color:var(--fg)"><span class="dev">मीठा बिल्कुल बंद, चावल कम, और रोज़ बीस मिनट चलना है।</span></div></div>
+      <div class="field"><span>Confidence</span><span class="bar2"><i style="width:84%;background:var(--s3)"></i></span></div>
+      <div style="display:flex;gap:8px"><span class="bg">Split here</span><span class="bg">Hide line</span></div></div></div>`,
+  } });
+
+/* 4. Assistant */
+const hist = () => `<aside class="hist"><div class="brand" style="padding:4px 6px 6px"><span class="logo">W</span>WhoSaid</div><div class="bp">${I.mic} New recording</div><div class="input">${I.search}<span class="grow">Search</span></div>
+  <div class="g">Today</div><div class="it on"><span>Clinic visit</span><span class="muted">${I.more}</span></div><div class="g">This week</div>${CONVS.slice(1).map(c => `<div class="it"><span>${c[0]}</span></div>`).join('')}
+  <div style="margin-top:auto;display:grid;gap:2px"><div class="it">${I.people} People</div><div class="it">${I.tasks} Tasks</div><div class="it">${I.cog} Settings</div></div></aside>`;
+const composer = ph => `<div class="composer"><span class="grow muted">${ph}</span><span class="muted">${I.upload}</span><span class="m">${I.mic}</span></div>`;
+TPL.push({ id: 't-chat', name: 'Assistant', like: 'ChatGPT, Claude, Gemini',
+  line: 'WhoSaid as an assistant you talk to. Naming, summaries and answers all happen as a conversation.',
+  best: 'Voice-first users: the whole app is one mic and a thread, which matches “say it, hear it back”.',
+  phone: 'History becomes a slide-out menu; the thread and mic already fit a phone.',
+  crud: ['Hover a message: Copy, Share, Delete; summaries regenerate after edits', 'Rename or delete a conversation from the history menu', 'Fix a name by saying it: “This isn’t Rahul, it’s Suresh”'],
+  suits: ['material', 'apple', 'electric'], url: 'localhost:3000/#ask',
+  screens: {
+    home: () => `${hist()}<main><div class="col" style="align-items:center;text-align:center"><span class="orb">${big(I.mic, 46)}</span><div style="font-size:30px;font-weight:700">What should I listen to?</div><div class="muted" style="font-size:15px">Start a recording, or ask about any past conversation.</div>
+      <div class="sugg" style="width:620px;margin-top:14px;text-align:left">${[['When is Lakshmi’s test?', 'Clinic visit'], ['What wage did Ramesh agree to?', 'Site wages'], ['Who is fixing the lift?', 'Society meeting'], ['Summarise this week', '4 conversations']].map(([a, b]) => `<div class="card"><b>${a}</b><span class="muted" style="font-size:12px">${b}</span></div>`).join('')}</div></div>${composer('Ask, or say “WhoSaid, start”')}</main>`,
+    name: () => `${hist()}<main><div class="col">
+      <div class="msg"><span class="bot">W</span><div style="display:grid;gap:8px">I found <b>3 voices</b>. I know <b>Dr Rao</b>. 2 are new, so let’s name them.<div class="card clip"><span class="bp" style="padding:8px;border-radius:50%">${I.play}</span><span style="color:var(--s3)">${wave(34, 2)}</span><div><b>Speaker 2</b><div class="muted mono">0:05</div></div></div>Who is this?</div></div>
+      <div class="me">${I.mic} Ye Lakshmi hai</div>
+      <div class="msg"><span class="bot">W</span><div style="display:grid;gap:10px">Lakshmi, L-A-K-S-H-M-I. Correct?<div class="qr"><span class="chip on">Yes</span><span class="chip">No</span><span class="chip">Skip</span><span class="chip">Type it</span></div></div></div>
+      <div class="msg"><span class="bot">W</span><div class="card" style="padding:12px 14px;display:flex;gap:12px;align-items:center">${av(2)}Save Lakshmi’s voice for next time? Lakshmi needs to say <b>“I agree”</b>.</div></div>
+      </div>${composer('Say a name, or type it')}</main>`,
+    results: () => `${hist()}<main><div class="col">
+      <div class="msg"><span class="bot">W</span><div class="card sum grow"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:15px">Clinic visit · summary</b>${stackOf([0, 1, 2])}</div><div>A follow-up visit about Lakshmi’s high sugar. Dr Rao raised the dose and set a food and walking plan.</div>
+        <h5>Decisions</h5><div style="display:grid;gap:3px">${DECISIONS.map(d => `<div>• ${d}</div>`).join('')}</div><h5>Tasks</h5><div style="display:flex;gap:8px;flex-wrap:wrap">${TASKS.map(([k, t, d]) => `<span class="chip">${av(k, 18)} ${t.split(' and')[0]} · ${d}</span>`).join('')}</div>
+        <div style="display:flex;gap:8px"><span class="bg">${I.doc} Transcript · 9 lines</span><span class="bg">${I.share} Send on WhatsApp</span></div></div></div>
+      <div class="me">${I.mic} When is the test?</div>
+      <div class="msg"><span class="bot">W</span><div style="display:grid;gap:8px" class="grow"><div><b>Rahul</b> will book the sugar test for <b>Saturday</b> and WhatsApp the report.</div><div class="quote"><span style="display:flex;gap:8px;align-items:center">${av(0, 20)}${nm(0)}<span class="mono muted">00:39</span><span class="grow"></span><span style="color:var(--accent);display:flex;gap:4px;align-items:center">${I.play} Play clip</span></span><span>Haan, main Saturday ka test book kar dunga…</span></div><div class="tools"><span>Copy</span><span>Share</span><span>Delete</span></div></div></div>
+      </div>${composer('Ask a follow-up')}</main>`,
+  } });
+
+/* 5. Big Voice */
+const bigHd = () => `<div class="hd"><div class="brand"><span class="logo">W</span>WhoSaid</div><div class="langs"><span>English</span><span class="on dev">हिन्दी</span><span>తెలుగు</span></div><span class="bigbtn g" style="padding:8px 14px;font-size:16px;border-radius:12px">A / A+</span></div>`;
+TPL.push({ id: 't-big', name: 'Big Voice', like: 'Google homepage, government kiosks',
+  line: 'One huge button per screen, big type, pictures with every label. Built for people who don’t read easily.',
+  best: '“Everyday access for all”: elders, first-time smartphone users, anyone in sunlight on a cheap phone.',
+  phone: 'Already phone-shaped: the column simply fills the screen; tiles stack.',
+  crud: ['Delete is “hold for 2 seconds” plus a spoken “yes”, so it can’t happen by accident', 'Every edit is a spoken question with big Yes / No buttons', 'At most three actions on any screen'],
+  suits: ['contrast', 'tiranga', 'apple'], url: 'localhost:3000/',
+  screens: {
+    home: () => `${bigHd()}<div class="body"><span class="mic">${big(I.mic, 64)}Record</span><div class="muted" style="font-size:20px">or say “WhoSaid, start”</div>
+      <div class="tiles">${[['people', 'People'], ['doc', 'Past talks'], ['play', 'Try the demo']].map(([ic, n]) => `<div class="tile">${big(I[ic], 36)}${n}</div>`).join('')}</div>
+      <div class="last">${stackOf([0, 1, 2])}<div class="grow"><b>Clinic visit</b> · today</div><span class="bigbtn p" style="padding:10px 18px;font-size:17px;border-radius:14px">${I.play} Listen to summary</span></div></div>`,
+    name: () => `${bigHd()}<div class="body"><div class="dots"><i class="on"></i><i class="on"></i><i></i></div><span class="playbig">${big(I.play, 60)}</span><div class="q">Who is this?</div><div class="muted" style="font-size:20px">Listen, then say their name.</div>
+      <span class="bigbtn p" style="width:420px">${big(I.mic, 28)} Say the name</span><div style="display:flex;gap:16px"><span class="bigbtn g" style="width:200px">Skip</span><span class="bigbtn g" style="width:200px">Type it</span></div></div>`,
+    results: () => `${bigHd()}<div class="body" style="gap:14px;padding-bottom:110px"><div style="width:780px;display:flex;align-items:center;gap:16px"><div class="grow"><div style="font-size:30px;font-weight:700">Clinic visit</div><div class="muted">Today · 3 people</div></div><span class="bigbtn p" style="font-size:18px">${I.play} Listen to summary</span></div>
+      ${LINES.slice(5, 8).map(([k, t, s]) => `<div class="lcard">${av(k, 56)}<div><div class="nm" style="color:var(--s${k + 1})">${P[k].n}</div><div style="font-size:18px">${tx(s)}</div></div><span class="pl">${big(I.play, 26)}</span></div>`).join('')}
+      <div class="dock"><span class="bigbtn p" style="width:420px">${big(I.mic, 26)} Ask a question</span><span class="bigbtn g"><span class="ring"></span> Hold to delete</span></div></div>`,
+  } });
+
+/* 6. Document */
+const docTb = (title, sub) => `<div class="tb"><span style="color:var(--accent)">${big(I.doc, 26)}</span><div class="title"><b>${title}</b><span class="menus">${sub}</span></div><span class="grow"></span><span class="seg2"><span class="on">Original</span><span>English</span></span><span class="bp">${I.share} Share</span><span class="av" style="background:var(--surface2);color:var(--fg)">MM</span></div>`;
+TPL.push({ id: 't-doc', name: 'Document', like: 'Google Docs, Notion pages',
+  line: 'Every conversation becomes a document: names in the margin, tasks as comments, edits tracked.',
+  best: 'Records that get shared and corrected: minutes, doctor notes, agreements.',
+  phone: 'Outline and comments fold away; comments open as a sheet when you tap a highlighted line.',
+  crud: ['Edit words straight in the page; changes show as tracked edits', 'Select text, then “Make a task”; tasks live as margin comments and resolve when done', 'Unnamed speakers are dashed chips you click to name'],
+  suits: ['primer', 'mono', 'material'], url: 'localhost:3000/#documents',
+  screens: {
+    home: () => `${docTb('WhoSaid', 'Conversations · 4 · sorted by date')}<div class="docs"><div class="page new">${big(I.mic, 30)}New recording</div>
+      ${CONVS.map((c, j) => `<div style="display:grid;gap:8px"><div class="page"><i class="n" style="width:55%;height:7px;background:var(--fg);opacity:.75"></i><i style="width:80%"></i>${[0, 1, 2, 0, 1, 2, 1].map((k, i) => `<i class="n" style="background:var(--s${((k + j) % 3) + 1})"></i><i style="width:${70 + (i * 13) % 30}%"></i>`).join('')}</div><b>${c[0]}</b><span class="muted" style="font-size:12px">${c[4]} · ${c[2]} people</span></div>`).join('')}</div>`,
+    name: () => `${docTb('Clinic visit', 'File · Edit · View · Voices')}<div class="work"><div class="outline"><span>Summary</span><span class="on">Transcript</span><span>Tasks</span></div>
+      <div style="position:relative;overflow:hidden"><div class="sheet"><h4>Clinic visit</h4><span class="ui muted" style="font-size:12px">2 voices still need names</span>
+      ${LINES.slice(0, 6).map(([k, t, s]) => `<div class="dl"><span class="n">${k === 1 ? `<span style="color:var(--s2)">Dr Rao</span>` : `<span class="unk">Speaker ${k === 0 ? 1 : 2} ▾</span>`}<span>${t}</span></span><span>${tx(s)}</span></div>`).join('')}</div>
+      <div class="dd" style="left:calc(50% - 300px);top:178px"><div class="muted" style="font-size:11px">Who is Speaker 2?</div><div>${av(0, 20)} Rahul</div><div>${av(1, 20)} Dr Rao</div><div style="background:var(--surface2)">${I.plus} New person: <b>Lakshmi</b></div><div>${I.mic} Say the name</div></div></div>
+      <div class="margin"><b>Unnamed voices · 2</b>${[[0, 'Speaker 1', '19 s'], [2, 'Speaker 2', '9 s']].map(([k, n, d], i) => `<div class="cmt ${i === 1 ? 'on' : ''}"><div style="display:flex;gap:8px;align-items:center">${avQ(24)}<b>${n}</b><span class="muted">${d}</span></div><div style="color:var(--s${k + 1});display:flex;gap:8px;align-items:center">${I.play}${wave(20, k)}</div><div class="input ${i === 1 ? 'focus' : ''}"><span>${i === 1 ? 'Lakshmi' : 'Name'}</span>${I.mic}</div></div>`).join('')}</div></div>`,
+    results: () => `${docTb('Clinic visit', 'Saved · you edited 2 minutes ago')}<div class="work"><div class="outline"><span>Summary</span><span>Decisions</span><span class="on">Transcript</span><span>Tasks · 3</span></div>
+      <div style="overflow:hidden"><div class="sheet"><h4>Clinic visit</h4><div style="font-style:italic;color:var(--muted)">Dose raised to two tablets a day; Rahul books Saturday’s test.</div>
+      ${LINES.slice(0, 8).map(([k, t, s], i) => `<div class="dl"><span class="n" style="color:var(--s${k + 1})">${P[k].n}<span>${t}</span></span><span>${i === 0 ? 'Doctor sahab, mummy ki sugar kal se zyada aa rahi hai. Morning mein <span class="del">two hundred ten</span> <span class="ins">210</span> thi.' : i === 7 ? '<span class="mark">Haan, main Saturday ka test book kar dunga</span>, aur report aapko WhatsApp kar dunga.' : tx(s)}</span></div>`).join('')}</div></div>
+      <div class="margin">${[['Edit', 'You', '“two hundred ten” → “210”', false], ['Task', 'Rahul · Saturday', 'Book the sugar test and WhatsApp the report', true], ['Decision', 'Dr Rao', 'Two tablets a day, after breakfast and after dinner', false]].map(([a, b, c, on]) => `<div class="cmt ${on ? 'on' : ''}"><div style="display:flex;justify-content:space-between"><b>${a}</b><span class="muted" style="font-size:12px">${b}</span></div><div>${c}</div>${a === 'Task' ? `<div style="display:flex;gap:8px"><span class="bp" style="padding:5px 10px">${I.check} Done</span><span class="bg" style="padding:5px 10px">Edit</span></div>` : a === 'Edit' ? '<span class="muted" style="font-size:12px">Undo</span>' : ''}</div>`).join('')}</div></div>`,
+  } });
+
+/* 7. Bento */
+const bentoHd = () => `<div class="hd"><div class="brand"><span class="logo">W</span>WhoSaid</div><div class="pills"><span class="on">Home</span><span>Talks</span><span>People</span><span>Tasks</span></div><span class="grow"></span><span class="input" style="width:240px;border-radius:999px">${I.search}<span class="grow">Search</span></span></div>`;
+TPL.push({ id: 't-bento', name: 'Bento', like: 'Apple product pages, modern home screens',
+  line: 'A grid of rounded tiles, each one a single job. Friendly and visual, with no long lists.',
+  best: 'Families and casual users, and a striking first screen for the demo video.',
+  phone: 'Tiles reflow to two columns, then one; the record tile stays first.',
+  crud: ['Each tile has a ⋯ menu for its own edits (rename, delete, add)', 'Speaker tiles: drag one onto another to merge', 'Tasks tick off right inside their tile'],
+  suits: ['apple', 'sunrise', 'forest'], url: 'localhost:3000/#home',
+  screens: {
+    home: () => `${bentoHd()}<div class="grid">
+      <div class="tile acc" style="grid-column:span 2;grid-row:span 2;justify-content:space-between"><h5>Record</h5><div style="display:grid;gap:14px;justify-items:start"><span style="width:110px;height:110px;border-radius:50%;background:var(--on-accent);color:var(--accent);display:grid;place-items:center">${big(I.mic, 46)}</span><div class="big">Record a<br>conversation</div><div class="muted">or say “WhoSaid, start”</div></div></div>
+      <div class="tile" style="grid-column:span 2"><span class="more">${I.more}</span><h5>Latest</h5><div style="display:flex;gap:10px;align-items:center"><b style="font-size:18px">Clinic visit</b>${stackOf([0, 1, 2])}</div><div class="muted">Dr Rao raised the dose to two tablets a day. Rahul books Saturday’s test.</div></div>
+      <div class="tile"><h5>People</h5><div class="num">3</div><div class="stack">${[0, 1, 2].map(k => av(k, 30)).join('')}</div><span style="color:var(--accent);font-weight:700;margin-top:auto">${I.plus} Add a voice</span></div>
+      <div class="tile"><h5>Tasks</h5>${TASKS.map(([k, t], i) => `<div style="display:flex;gap:8px;align-items:flex-start"><span class="cb ${i === 1 ? 'on' : ''}"></span><span style="font-size:12px;${i === 1 ? 'text-decoration:line-through;color:var(--muted)' : ''}">${t.split(' and')[0]}</span></div>`).join('')}</div>
+      <div class="tile"><h5>This week</h5><div class="num">31<span style="font-size:16px"> min</span></div><div class="bars">${[30, 55, 20, 80, 45, 100, 60].map((h, i) => `<i class="${i === 5 ? 'on' : ''}" style="height:${h}%"></i>`).join('')}</div></div>
+      <div class="tile"><h5>Demo</h5><b style="font-size:17px">Try a clinic visit</b><span class="muted">No microphone needed</span><span class="bp" style="margin-top:auto">${I.play} Load demo</span></div></div>`,
+    name: () => `${bentoHd()}<div class="grid">
+      <div class="tile"><h5>Known</h5>${av(1, 48)}<b style="font-size:18px">Dr Rao</b><span class="muted">Recognised · 91%</span><span class="badge ok" style="align-self:flex-start;margin-top:auto">${I.check} Known</span></div>
+      <div class="tile"><h5>Named</h5>${av(0, 48)}<b style="font-size:18px">Rahul</b><span class="muted">Voice saved with consent</span><span class="badge ok" style="align-self:flex-start;margin-top:auto">${I.check} Saved</span></div>
+      <div class="tile" style="grid-column:span 2;grid-row:span 2;box-shadow:0 0 0 2px var(--accent)"><h5>New voice · 2 of 3</h5><div class="big">Who is this?</div><div style="display:flex;gap:14px;align-items:center;color:var(--s3)"><span class="bp" style="width:56px;height:56px;border-radius:50%">${big(I.play, 22)}</span>${wave(40, 2, 30)}</div>
+        <div class="input focus" style="font-size:16px;padding:12px 14px;border-radius:14px"><span>Lakshmi</span>${I.mic}</div><div style="display:flex;gap:10px;align-items:center"><span class="tog"></span>Save voice · Lakshmi says “I agree”</div><div style="display:flex;gap:8px;margin-top:auto"><span class="bg">Skip</span><span class="bg">Same as…</span><span class="grow"></span><span class="bp">Confirm</span></div></div>
+      <div class="tile" style="grid-column:span 2"><h5>Tip</h5><b style="font-size:16px">Two tiles are the same person?</b><span class="muted">Drag one onto the other to merge them.</span></div>
+      <div class="tile acc" style="grid-column:span 2;justify-content:center;align-items:center;text-align:center"><div class="big" style="font-size:26px">Finish naming</div><span class="muted">2 of 3 done</span></div></div>`,
+    results: () => `${bentoHd()}<div class="grid">
+      <div class="tile" style="grid-column:span 2"><span class="more">${I.more}</span><h5>Clinic visit · summary</h5><div style="font-size:17px;font-weight:700;line-height:1.3">Dr Rao raised the dose to two tablets a day and set a food and walking plan.</div><div style="display:flex;gap:8px;margin-top:auto"><span class="bg">${I.play} Listen</span><span class="bg">${I.share} WhatsApp</span></div></div>
+      <div class="tile" style="flex-direction:row;align-items:center;gap:16px"><span class="donut" style="background:conic-gradient(var(--s2) 0 48%, var(--s1) 48% 82%, var(--s3) 82% 100%)"></span><div style="display:grid;gap:4px">${TALK.map(([k, p]) => `<span style="font-size:12px"><b style="color:var(--s${k + 1})">${P[k].n}</b> ${p}%</span>`).join('')}</div></div>
+      <div class="tile" style="grid-row:span 2"><h5>Transcript</h5>${LINES.slice(0, 6).map(([k, t, s]) => `<div class="ln">${av(k, 26)}<div style="font-size:12px"><b style="color:var(--s${k + 1})">${P[k].n}</b> <span class="mono muted">${t}</span><div>${tx(s)}</div></div></div>`).join('')}</div>
+      <div class="tile"><h5>Decisions</h5>${DECISIONS.map(d => `<div style="font-size:12.5px">• ${d}</div>`).join('')}</div>
+      <div class="tile"><h5>Tasks</h5>${TASKS.map(([k, t, d]) => `<div style="display:flex;gap:8px;align-items:center"><span class="cb"></span><span class="grow" style="font-size:12px">${t.split(' and')[0]}</span>${av(k, 20)}</div>`).join('')}</div>
+      <div class="tile acc" style="grid-column:span 2"><h5>Ask</h5><b style="font-size:18px">“When is the test?”</b><div>Rahul books it for <b>Saturday</b>.</div><span style="display:flex;gap:8px;align-items:center;margin-top:auto">${I.play} Rahul · 00:39 · play clip</span></div>
+      <div class="tile" style="grid-column:span 1"><h5>People</h5><div class="stack">${[0, 1, 2].map(k => av(k, 30)).join('')}</div><span class="muted">Tap a face to rename or forget</span></div></div>`,
+  } });
+
+/* ---------------- state ---------------- */
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('whosaid-web.' + k); return v ? JSON.parse(v) : d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem('whosaid-web.' + k, JSON.stringify(v)); } catch { /* storage unavailable */ } },
+};
+const prefersDark = () => { try { return matchMedia('(prefers-color-scheme: dark)').matches; } catch { return false; } };
+const state = { pal: store.get('pal', 'indigo'), mode: store.get('mode', prefersDark() ? 'dark' : 'light'), tabs: store.get('tabs', {}) };
+const SCREENS = [['home', 'Home'], ['name', 'Name voices'], ['results', 'Results']];
+
+/* ---------------- render ---------------- */
+const mini = (p, mode) => { const t = p[mode]; return `<span class="mini" style="background:${t.bg}"><span class="l" style="background:${t.surface}">${t.spk.map(c => `<i style="background:${c};margin:5px 8px;border-radius:3px;display:block"></i>`).join('')}</span><span class="r"><i style="background:${t.fg};width:70%"></i><i style="background:${t.muted};width:90%"></i><i style="background:${t.line};width:60%"></i><i class="btnx" style="background:${t.accent}"></i></span></span>`; };
+
+function renderPalettes() {
+  document.getElementById('dots').innerHTML = PAL.map(p => `<button class="dot" data-pal="${p.id}" aria-pressed="${p.id === state.pal}" title="${p.name}" aria-label="${p.name}">${[p[state.mode].bg, p[state.mode].accent, p[state.mode].spk[1], p[state.mode].spk[2]].map(c => `<i style="background:${c}"></i>`).join('')}</button>`).join('');
+  document.getElementById('pals').innerHTML = PAL.map(p => `<button class="pal" data-pal="${p.id}" aria-pressed="${p.id === state.pal}">${mini(p, state.mode)}<span class="nm"><b>${p.name}</b><span>${p.src}</span></span><span class="vibe">${p.vibe}</span></button>`).join('');
+  const p = palOf(state.pal), th = themeOf(p, state.mode);
+  document.getElementById('pname').textContent = p.name;
+  const roles = [['Background', th.bg], ['Panel', th.surface], ['Panel 2', th.surface2], ['Border', th.line], ['Text', th.fg], ['Secondary', th.muted], ['Accent', th.accent], ...th.spk.map((c, i) => [`Speaker ${i + 1}`, c])];
+  document.getElementById('detail').innerHTML = `<div class="row" style="justify-content:space-between"><h3>${p.name}</h3><span class="small muted">${p.src} · ${state.mode}</span></div>
+    <div class="sws">${roles.map(([n, h]) => `<div class="sw"><i style="background:${h}"></i>${n}<span>${h}</span></div>`).join('')}</div>
+    <div class="checks">${checksOf(th).map(([n, r, min]) => `<div><span>${n}</span><span class="row"><span class="r">${r.toFixed(1)}:1</span><span class="pill ${r >= min ? 'yes' : 'no'}">${r >= min ? 'Pass' : 'Fail'}</span></span></div>`).join('')}</div>
+    <div class="row"><button class="btn primary" id="copy">Copy CSS for both modes</button><span class="small muted" id="copied" role="status"></span></div>
+    <textarea class="tokens" id="tokens" readonly aria-label="CSS tokens" hidden>${cssFor(p)}</textarea>`;
+  document.getElementById('copy').addEventListener('click', copyTokens);
+  document.getElementById('m-light').setAttribute('aria-pressed', String(state.mode === 'light'));
+  document.getElementById('m-dark').setAttribute('aria-pressed', String(state.mode === 'dark'));
+}
+
+function cssFor(p) {
+  const blk = (t, ind) => { const th = themeOf(p, t); return [['--bg', th.bg], ['--surface', th.surface], ['--surface-2', th.surface2], ['--text', th.fg], ['--muted', th.muted], ['--border', th.line], ['--primary', th.accent], ['--primary-ink', th.onAccent], ...th.spk.map((c, i) => [`--speaker-${i + 1}`, c])].map(([k, v]) => `${ind}${k}: ${v};`).join('\n'); };
+  return `/* WhoSaid · ${p.name} (${p.src}) · paste into frontend/src/styles.css; --speaker-* replace SPEAKER_COLORS in lang.js */\n:root {\n${blk('light', '  ')}\n}\n@media (prefers-color-scheme: dark) {\n  :root {\n${blk('dark', '    ')}\n  }\n}`;
+}
+function copyTokens() {
+  const ta = document.getElementById('tokens'), msg = document.getElementById('copied');
+  const fallback = () => { ta.hidden = false; ta.select(); msg.textContent = 'Selected: press Ctrl or Cmd + C.'; };
+  if (!navigator.clipboard) return fallback();
+  navigator.clipboard.writeText(ta.value).then(() => { msg.textContent = 'Copied.'; }, fallback);
+}
+
+function renderTemplates() {
+  const host = document.getElementById('templates');
+  document.getElementById('toc').innerHTML = TPL.map((t, i) => `<a href="#${t.id}">${i + 1}. ${t.name}</a>`).join('');
+  host.innerHTML = TPL.map((t, i) => `<section class="tpl" id="${t.id}">
+    <div class="tpl-head"><div><span class="eyebrow">Template ${i + 1} of ${TPL.length} · feels like ${t.like}</span><h2>${t.name}</h2><p class="muted">${t.line}</p></div>
+      <div class="seg" role="group" aria-label="${t.name} screen">${SCREENS.map(([k, n]) => `<button data-tpl="${t.id}" data-screen="${k}" aria-pressed="false">${n}</button>`).join('')}</div></div>
+    <div class="frame"><div class="chrome"><span class="lights"><i></i><i></i><i></i></span><span class="url"></span></div><div class="stage"><div class="app ${t.id}" role="img" aria-label="${t.name} template mockup"></div></div></div>
+    <div class="notes"><div class="note"><span class="eyebrow">Best for</span><span>${t.best}</span></div><div class="note"><span class="eyebrow">On phones</span><span>${t.phone}</span></div>
+      <div class="note"><span class="eyebrow">Create, edit, delete here</span><ul>${t.crud.map(c => `<li>${c}</li>`).join('')}</ul></div>
+      <div class="note"><span class="eyebrow">Suits these colours</span><div class="suits">${t.suits.map(id => { const p = palOf(id); return `<button data-pal="${id}"><i style="background:${p.light.accent}"></i>${p.name}</button>`; }).join('')}</div></div></div></section>`).join('');
+  TPL.forEach(t => paintTemplate(t));
+  const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(es => es.forEach(e => e.target.style.setProperty('--k', e.contentRect.width / 1200))) : null;
+  document.querySelectorAll('.stage').forEach(s => { s.style.setProperty('--k', s.clientWidth / 1200); ro && ro.observe(s); });
+}
+
+function paintTemplate(t) {
+  const sec = document.getElementById(t.id);
+  const screen = state.tabs[t.id] || 'results';
+  const app = sec.querySelector('.app');
+  app.innerHTML = t.screens[screen]();
+  setVars(app, themeOf(palOf(state.pal), state.mode));
+  sec.querySelector('.url').textContent = t.url.replace(/#.*/, '') + (screen === 'home' ? (t.url.includes('#') ? t.url.slice(t.url.indexOf('#')) : '') : screen === 'name' ? '#name/12' : '#results/12');
+  sec.querySelectorAll('[data-screen]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.screen === screen)));
+}
+function repaintColours() {
+  const th = themeOf(palOf(state.pal), state.mode);
+  document.querySelectorAll('.stage > .app').forEach(a => setVars(a, th));
+  renderPalettes();
+}
+
+/* ---------------- events ---------------- */
+document.addEventListener('click', e => {
+  const pb = e.target.closest('[data-pal]');
+  if (pb) { state.pal = pb.dataset.pal; store.set('pal', state.pal); repaintColours(); return; }
+  const sb = e.target.closest('[data-screen]');
+  if (sb) { state.tabs[sb.dataset.tpl] = sb.dataset.screen; store.set('tabs', state.tabs); paintTemplate(TPL.find(t => t.id === sb.dataset.tpl)); }
+});
+['light', 'dark'].forEach(m => document.getElementById('m-' + m).addEventListener('click', () => { state.mode = m; store.set('mode', m); repaintColours(); }));
+
+renderPalettes();
+renderTemplates();
+</script>

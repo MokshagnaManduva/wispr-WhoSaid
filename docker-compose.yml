@@ -1,0 +1,17 @@
+services:
+  whosaid:
+    build: .
+    image: whosaid:latest
+    ports:
+      - "${PORT:-3000}:3000"  # open http://localhost:3000 (set PORT to use another host port)
+    environment:
+      # Optional. Without them the app still starts; those features show "key not set".
+      SARVAM_API_KEY: ${SARVAM_API_KEY:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      ANTHROPIC_MODEL: ${ANTHROPIC_MODEL:-claude-haiku-5-5}
+    volumes:
+      - whosaid-data:/data
+    restart: unless-stopped
+
+volumes:
+  whosaid-data:
