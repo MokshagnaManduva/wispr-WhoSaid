@@ -42,6 +42,8 @@ MAX_UPLOAD_BYTES = MAX_UPLOAD_MB * 1024 * 1024
 MAX_RECORDING_MINUTES = _f("MAX_RECORDING_MINUTES", 30)
 RATE_LIMIT_SCALE = _f("RATE_LIMIT_SCALE", 1.0)        # 0 turns rate limits off, 2 doubles them
 MAX_PARALLEL_JOBS = max(1, int(_f("MAX_PARALLEL_JOBS", 2)))
+# CPU threads for the voice models. On a tiny free server (0.1 CPU) use 1.
+VOICE_THREADS = max(1, int(_f("VOICE_THREADS", 4)))
 MAX_QUEUED_JOBS = max(1, int(_f("MAX_QUEUED_JOBS", 10)))
 # Behind a proxy (Hugging Face Spaces, Render, nginx) set to 1 so limits apply per visitor, not per proxy.
 TRUST_PROXY_HEADERS = os.getenv("TRUST_PROXY_HEADERS", "0").strip().lower() in ("1", "true", "yes")
