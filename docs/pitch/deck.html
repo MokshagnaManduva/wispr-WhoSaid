@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>WhoSaid pitch deck</title>
+<style>
+  @page { size: 13.333in 7.5in; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #ffffff; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    color: #09090b; font-size: 19px; line-height: 1.38;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .slide {
+    width: 1280px; height: 720px; padding: 44px 60px 40px; position: relative; overflow: hidden;
+    page-break-after: always; break-after: page; display: flex; flex-direction: column;
+  }
+  .slide:last-child { page-break-after: auto; break-after: auto; }
+  .kicker { font-size: 15px; letter-spacing: .08em; text-transform: uppercase; color: #5f5f69; font-weight: 600; margin: 0 0 8px; }
+  h1 { font-size: 34px; line-height: 1.15; margin: 0 0 20px; letter-spacing: -0.01em; }
+  h2 { font-size: 20px; margin: 0 0 6px; }
+  p { margin: 0 0 10px; }
+  .muted { color: #5f5f69; }
+  .foot { position: absolute; left: 60px; right: 60px; bottom: 16px; display: flex; justify-content: space-between;
+          font-size: 13px; color: #5f5f69; }
+  .grid { display: grid; gap: 14px; }
+  .g2 { grid-template-columns: 1fr 1fr; }
+  .g3 { grid-template-columns: repeat(3, 1fr); }
+  .g4 { grid-template-columns: repeat(4, 1fr); }
+  .card { border: 1px solid #e4e4e7; border-radius: 12px; padding: 14px 18px; background: #ffffff; }
+  .card.fill { background: #f4f4f5; border-color: #f4f4f5; }
+  .card.dark { background: #18181b; border-color: #18181b; color: #fafafa; }
+  .card.dark .muted { color: #a1a1aa; }
+  ul { margin: 0; padding-left: 22px; }
+  li { margin: 0 0 7px; }
+  li:last-child { margin-bottom: 0; }
+  .accent { color: #dc2626; }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #dc2626; margin-right: 8px; vertical-align: 1px; }
+  .stat b { display: block; font-size: 32px; line-height: 1.1; letter-spacing: -0.01em; }
+  .stat span { font-size: 18px; color: #5f5f69; }
+  .card.dark.stat span { color: #a1a1aa; }
+  table { border-collapse: collapse; width: 100%; font-size: 19px; }
+  th { text-align: left; font-size: 14px; text-transform: uppercase; letter-spacing: .06em; color: #5f5f69; font-weight: 600;
+       padding: 0 12px 8px 0; border-bottom: 1px solid #e4e4e7; }
+  td { padding: 8px 12px 8px 0; border-bottom: 1px solid #e4e4e7; vertical-align: top; }
+  td:first-child { font-weight: 600; width: 210px; }
+  .steps { counter-reset: s; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; }
+  .step { counter-increment: s; border: 1px solid #e4e4e7; border-radius: 12px; padding: 12px 16px 12px 56px; position: relative; }
+  .step::before { content: counter(s); position: absolute; left: 16px; top: 13px; width: 26px; height: 26px; border-radius: 50%;
+                  background: #18181b; color: #fafafa; font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .step b { display: block; }
+  .q { font-style: italic; }
+  .phase h2 { font-size: 19px; }
+  .phase .when { font-size: 15px; color: #5f5f69; font-weight: 600; margin-bottom: 6px; text-transform: uppercase; letter-spacing: .05em; }
+  .link { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 17px; word-break: break-all; }
+  .sources { font-size: 13px; color: #5f5f69; margin-top: auto; padding-top: 10px; border-top: 1px solid #e4e4e7; line-height: 1.45; }
+  /* cover */
+  .cover { justify-content: center; }
+  .cover .title { font-size: 96px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; margin: 0 0 14px; }
+  .cover .tag { font-size: 36px; font-weight: 600; margin: 0 0 22px; letter-spacing: -0.01em; }
+  .cover .pitch { font-size: 22px; max-width: 980px; margin: 0 0 34px; }
+  .meta { display: grid; grid-template-columns: 170px 1fr; gap: 8px 16px; font-size: 19px; }
+  .meta dt { color: #5f5f69; }
+  .meta dd { margin: 0; }
+</style>
+</head>
+<body>
+
+<!-- 1. Cover -->
+<section class="slide cover">
+  <p class="kicker">Scaler × Wispr Flow · Build for Bharat · Round 2</p>
+  <div class="title">WhoSaid</div>
+  <div class="tag">Know who said what, in any conversation.</div>
+  <p class="pitch">Put one phone on the table. WhoSaid separates every voice, puts a real name on each line,
+    and lets anyone ask out loud what was said, in Hindi, Telugu, English or a mix.</p>
+  <dl class="meta">
+    <dt>Theme</dt><dd>Everyday access for all</dd>
+    <dt>Built by</dt><dd>Mokshagna Manduva · Andhra Pradesh</dd>
+    <dt>Live link</dt><dd class="link">{{LIVE_URL}}</dd>
+    <dt>Code</dt><dd class="link">https://github.com/MokshagnaManduva/wispr-WhoSaid</dd>
+    <dt>In this deck</dt><dd>The problem · Our users · What it does · What it depends on · Launch plan</dd>
+  </dl>
+</section>
+
+<!-- 2. Problem -->
+<section class="slide">
+  <p class="kicker">The problem</p>
+  <h1>In India, important things are decided out loud, and nothing records who said what.</h1>
+  <div class="grid g3" style="margin-bottom:18px">
+    <div class="card fill"><h2>At the clinic</h2><p style="margin:0">A family leaves unsure whether the doctor said two tablets a day or three.</p></div>
+    <div class="card fill"><h2>On a work site</h2><p style="margin:0">A contractor and five workers agree a daily wage. A week later, everyone remembers a different rate.</p></div>
+    <div class="card fill"><h2>In a society meeting</h2><p style="margin:0">The meeting ends with “someone” responsible for the repair. Nobody knows who.</p></div>
+  </div>
+  <ul>
+    <li>When it matters later, there is only memory and argument: <span class="q">“Maine aisa kab bola?”</span> (When did I ever say that?)</li>
+    <li>These conversations happen in person, around one phone, with several people talking, switching between Hindi, Telugu and English mid-sentence.</li>
+    <li>Most transcription tools are built for English video calls, where each person has their own microphone. A room full of people speaking mixed languages is left out.</li>
+    <li>It hurts most for people who don’t read or write comfortably. They can’t even take their own notes.</li>
+  </ul>
+  <div class="foot"><span>WhoSaid</span><span>2</span></div>
+</section>
+
+<!-- 3. Users -->
+<section class="slide">
+  <p class="kicker">Our users</p>
+  <h1>Anyone who decides things out loud. We start with three groups.</h1>
+  <table style="margin-bottom:16px">
+    <tr><th>Who</th><th>Where</th><th>How often, and why it matters</th></tr>
+    <tr><td>Families at doctor visits</td><td style="width:230px">Clinics and hospitals</td>
+        <td>Every visit. They must remember doses and pass them on to relatives who weren’t there.</td></tr>
+    <tr><td>Informal workers and the people who hire them</td><td>Work sites, shops, homes</td>
+        <td>Every day. Wages, rates and deadlines are agreed by voice. 31.89 crore unorganised workers are registered on e-Shram.</td></tr>
+    <tr><td>Students, teams, housing societies, committees</td><td>Classrooms, offices, society halls</td>
+        <td>Every week. Decisions and tasks live in one person’s memory, or in nobody’s.</td></tr>
+  </table>
+  <div class="grid g4">
+    <div class="card stat"><b>800M+</b><span>internet users in India</span></div>
+    <div class="card stat"><b>57%</b><span>of urban internet users prefer content in Indian languages</span></div>
+    <div class="card" style="grid-column: span 2"><b>Languages and literacy.</b> Hindi, Telugu and English first, often mixed in one sentence.
+      Many users don’t read or type comfortably, so every step works by voice, with large buttons as backup.</div>
+  </div>
+  <p style="margin-top:14px"><b>First users for the pilot:</b> a clinic, a college and a small construction site.</p>
+  <div class="foot"><span>WhoSaid</span><span>3</span></div>
+</section>
+
+<!-- 4. What it does -->
+<section class="slide">
+  <p class="kicker">What it does, as built today</p>
+  <h1>One phone, every voice named, every answer by voice.</h1>
+  <div class="steps">
+    <div class="step"><b>Record or upload</b>Say “WhoSaid, start” or tap the mic, with the phone on the table. Or upload a voice note or audio file.</div>
+    <div class="step"><b>Separate the voices</b>WhoSaid finds each different voice in the room: Speaker 1, Speaker 2, and so on.</div>
+    <div class="step"><b>Registered voices are named automatically</b>Anyone who read three sentences once (about 10 seconds) is recognised by name.</div>
+    <div class="step"><b>Name the rest by speaking</b>It plays a clip and asks “Who is this?” Say “This is Ramesh”, “Ye Ramesh hai” or “Idi Ramesh”. Every line is relabelled and the voice is remembered.</div>
+    <div class="step"><b>Results</b>A named transcript with a play button on every line, a summary per person, and decisions and tasks with their owners.</div>
+    <div class="step"><b>Ask out loud</b><span class="q">“When did Sharma-ji say the deadline is?”</span> WhoSaid answers aloud, highlights the lines and plays the original clip.</div>
+  </div>
+  <div class="card fill" style="margin-top:14px"><b>Try it with no keys:</b> 4 demos are bundled. A scripted clinic visit, plus 3 real Hindi and Telugu
+    conversations with 2 to 4 people from Indic DiarBench.</div>
+  <div class="foot"><span>WhoSaid</span><span>4</span></div>
+</section>
+
+<!-- 5. Depends on: technology -->
+<section class="slide">
+  <p class="kicker">What it depends on · Technology</p>
+  <h1>Our own pipeline does the core. Keys only add words and summaries.</h1>
+  <table>
+    <tr><th>Part</th><th>What we use</th><th style="width:150px">Key needed?</th><th style="width:200px">Cost</th></tr>
+    <tr><td>Telling voices apart</td><td>Our own pipeline: Silero VAD finds speech, 3D-Speaker ERes2NetV2 voiceprints (via sherpa-onnx) tell people apart. Runs on a normal CPU. Models are in the repo.</td><td>No</td><td>Free, open source</td></tr>
+    <tr><td>Words (speech-to-text)</td><td>Sarvam AI saaras: Indian languages, including code-mixed speech like Hinglish.</td><td>Sarvam, optional</td><td>₹45 per hour of audio (list price)</td></tr>
+    <tr><td>Summaries, answers, translation</td><td>Claude Haiku, or Sarvam’s LLM.</td><td>Either one, optional</td><td>Pay per use</td></tr>
+    <tr><td>Voice commands</td><td>The browser’s speech recognition (Chrome), with Sarvam as a fallback.</td><td>No</td><td>Free</td></tr>
+    <tr><td>Running it</td><td>One Docker container on one server: <span class="link" style="font-size:18px">docker compose up</span>. Live link on Hugging Face Spaces.</td><td>No</td><td>Free tier for the prototype</td></tr>
+  </table>
+  <div class="card dark" style="margin-top:16px"><b>Without any keys:</b> voice separation, registered voices, naming by voice and all 4 demos work.
+    A new recording shows who spoke when, but without the words. Questions fall back to keyword search.</div>
+  <div class="foot"><span>WhoSaid</span><span>5</span></div>
+</section>
+
+<!-- 6. Depends on: conditions + evidence -->
+<section class="slide">
+  <p class="kicker">What it depends on · Accuracy and conditions</p>
+  <h1>Tested on 20 real Hindi and Telugu recordings (41 minutes, 2 to 8 people).</h1>
+  <div class="grid" style="grid-template-columns: 1.15fr 1fr; gap: 20px">
+    <div>
+      <div class="grid g2" style="gap:12px">
+        <div class="card stat"><b>8.7%</b><span>of speech given to the wrong person</span></div>
+        <div class="card stat"><b>80%</b><span>of recordings: number of people counted within ±1</span></div>
+        <div class="card stat"><b>72%</b><span>of registered people named automatically (14% more suggested as “Name?”)</span></div>
+        <div class="card stat"><b>4.3%</b><span>wrong automatic names, before the one-name-per-voice rule</span></div>
+      </div>
+      <p style="margin-top:12px">Overall error (DER) is 35%, mostly from overlapping speech: about 20% of the speech had two people
+        talking at once, and WhoSaid gives each moment to one person. Data: Indic DiarBench, human-labelled.</p>
+    </div>
+    <div>
+      <h2>It works best when</h2>
+      <ul style="margin-bottom:14px">
+        <li>One phone sits near the centre of the group.</li>
+        <li>Background noise is moderate.</li>
+        <li>People mostly take turns. Overlapping talk is the biggest gap; overlap detection is next.</li>
+        <li>Voice commands use Chrome’s speech recognition. Buttons always work.</li>
+        <li>A registered voice reads about 10 seconds of clean speech once.</li>
+      </ul>
+      <div class="card fill"><b>Trust rule: a wrong name is worse than an empty one.</b> Uncertain lines are faded with a “?”,
+        weak matches are asked as “Priya?” first, and the original audio is one tap away on every line.</div>
+    </div>
+  </div>
+  <div class="foot"><span>WhoSaid</span><span>6</span></div>
+</section>
+
+<!-- 7. Launch plan -->
+<section class="slide">
+  <p class="kicker">Launch plan</p>
+  <h1>Prove it in a small pilot, make it private, then grow through partners.</h1>
+  <div class="grid g4" style="align-items: stretch; min-height: 400px">
+    <div class="card dark phase"><div class="when" style="color:#a1a1aa">Now · 30 Nov 2026</div><h2>Working prototype</h2>
+      <ul><li>Open source on GitHub.</li><li>Starts with one command, no keys needed.</li><li>Live link:<br><span class="link" style="font-size:15px">{{LIVE_URL}}</span></li></ul></div>
+    <div class="card phase"><div class="when">Phase 1 · Dec 2026 – Jan 2027</div><h2>4-week pilot</h2>
+      <ul><li>100 users at a clinic, a college and a small construction site.</li><li>Tune the name thresholds on their real recordings.</li><li>Measure the targets on the next page.</li></ul></div>
+    <div class="card phase"><div class="when">Phase 2 · Feb – Mar 2027</div><h2>Before public launch</h2>
+      <ul><li>Accounts, so each person’s recordings are private.</li><li>Spoken consent before a voice is saved; encrypted voiceprints.</li><li>Overlap detection.</li><li>Installable phone app (PWA) and WhatsApp sharing.</li></ul></div>
+    <div class="card phase"><div class="when">Phase 3 · From Apr 2027</div><h2>Grow through partners</h2>
+      <ul><li>Clinics, colleges, worker and contractor groups, housing societies.</li><li>More Indian languages for the spoken prompts.</li></ul></div>
+  </div>
+  <div class="card fill" style="margin-top:14px"><b>Cost basis:</b> about ₹45 per recorded hour for speech-to-text (Sarvam list price).
+    Telling voices apart runs on our own server, with no per-use fee.</div>
+  <div class="foot"><span>WhoSaid</span><span>7</span></div>
+</section>
+
+<!-- 8. Measures + risk -->
+<section class="slide">
+  <p class="kicker">How we’ll know it worked · Main risk</p>
+  <h1>Pilot targets, and what could go wrong.</h1>
+  <div class="grid g2" style="gap:20px">
+    <div class="card">
+      <h2>Pilot targets <span class="muted" style="font-weight:400">(goals we set, not results yet)</span></h2>
+      <ul>
+        <li><b>Names:</b> at least 90% of lines carry the correct name for registered voices, and 80% for voices named afterwards.</li>
+        <li><b>Effort:</b> all new speakers named in under 60 seconds.</li>
+        <li><b>Recall:</b> a day later, users answer at least 30% more questions about the conversation correctly than people without WhoSaid.</li>
+        <li><b>Habit:</b> at least 40% record a second conversation within two weeks.</li>
+        <li><b>Trust:</b> fewer “I never said that” disputes than the month before.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2><span class="dot"></span>Main risk: a wrong name</h2>
+      <p>A wrong name on a line could start an argument instead of settling one. Accuracy drops with noise, overlapping talk and similar voices.
+        So WhoSaid marks uncertain lines instead of guessing, and keeps the original audio on every line.</p>
+      <h2 style="margin-top:10px"><span class="dot"></span>Second risk: secret recording</h2>
+      <p style="margin:0">Today WhoSaid announces recording aloud and shows it on screen. Before a public launch we add spoken consent
+        before saving a voice, and private accounts.</p>
+    </div>
+  </div>
+  <div class="sources">Sources: IAMAI, Internet in India report (800M+ users, 57% Indic preference) · PIB, e-Shram registrations, Aug 2026 ·
+    Sarvam AI pricing, docs.sarvam.ai · Indic DiarBench by Sarvam AI and AI4Bharat, CC BY 4.0 · Full benchmark: docs/benchmark.md in the repo.</div>
+  <div class="foot" style="display:none"></div>
+</section>
+
+</body>
+</html>

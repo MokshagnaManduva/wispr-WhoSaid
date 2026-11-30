@@ -9,6 +9,11 @@ services:
       SARVAM_API_KEY: ${SARVAM_API_KEY:-}
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
       ANTHROPIC_MODEL: ${ANTHROPIC_MODEL:-claude-haiku-5-5}
+      # Public-deployment guards (defaults are safe; see .env.example)
+      MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-50}
+      MAX_RECORDING_MINUTES: ${MAX_RECORDING_MINUTES:-30}
+      RATE_LIMIT_SCALE: ${RATE_LIMIT_SCALE:-1}
+      TRUST_PROXY_HEADERS: ${TRUST_PROXY_HEADERS:-0}
     volumes:
       - whosaid-data:/data
     restart: unless-stopped

@@ -38,7 +38,7 @@ export default function Settings({ status }) {
         <h2>Privacy</h2>
         <ul>
           <li>Recording is announced aloud and shown on screen while it runs.</li>
-          <li>A voice is saved only after that person says “I agree”. Only a voiceprint (a list of numbers) is kept.</li>
+          <li>Only a voiceprint (a list of numbers) is kept for each saved voice, never the recording.</li>
           <li>Delete any person or conversation at any time.</li>
           <li>Voice separation runs on this server. Audio goes to Sarvam AI only for transcription, and only when a key is set.</li>
           <li>With a Claude key, transcript text (never audio) goes to Anthropic for summaries, answers and translation, and short voice commands are sent there to be understood.</li>

@@ -13,9 +13,14 @@ export default function Home({ status, onDemo }) {
   const [busy, setBusy] = useState('')
   const [error, setError] = useState('')
   const [query, setQuery] = useState('')
+  const [demos, setDemos] = useState([])
+  const [dragging, setDragging] = useState(false)
   const fileRef = useRef()
 
-  useEffect(() => { api.recordings().then(setRecs).catch(() => {}) }, [])
+  useEffect(() => {
+    api.recordings().then(setRecs).catch(() => {})
+    api.demos().then(setDemos).catch(() => {})
+  }, [])
 
   useVoiceHandler(async (text) => {
     if (isStart(text)) { go('record'); return true }
@@ -31,14 +36,24 @@ export default function Home({ status, onDemo }) {
     })
   }, [handsFree, v.lang, v.state])
 
-  const demo = async () => {
-    setBusy('demo')
-    try { await onDemo() } catch (e) { setError(e.message); setBusy('') }
+  const demo = async (demoId = 'clinic') => {
+    setBusy(`demo:${demoId}`)
+    try { await onDemo(demoId) } catch (e) { setError(e.message); setBusy('') }
   }
 
+  const limits = status.limits || { upload_mb: 50, minutes: 30 }
   const upload = async (e) => {
-    const file = e.target.files?.[0]
-    if (!file) return
+    const file = e.target.files?.[0] || e.dataTransfer?.files?.[0]
+    if (e.target.value) e.target.value = ''
+    if (!file || busy) return
+    if (!/^(audio|video)\//.test(file.type) && !/\.(webm|ogg|oga|opus|mp3|m4a|mp4|aac|wav|flac|3gp|amr|mov|mkv|caf)$/i.test(file.name)) {
+      setError('That isn\'t an audio file. Try an MP3, M4A, WAV, OGG or a WhatsApp voice note.')
+      return
+    }
+    if (file.size > limits.upload_mb * 1024 * 1024) {
+      setError(`That file is too big. The limit is ${limits.upload_mb} MB.`)
+      return
+    }
     setBusy('upload')
     setError('')
     try {
@@ -69,11 +84,11 @@ export default function Home({ status, onDemo }) {
           <p className="muted">Every line has a name on it and the original audio one tap away.</p>
         </div>
         <div className="row">
-          <button className="btn" onClick={demo} disabled={!!busy || !status.demo}>
-            <Icon name="sparkle" /> {busy === 'demo' ? 'Loading…' : 'Try the demo'}</button>
+
           <button className="btn" onClick={() => fileRef.current.click()} disabled={!!busy}>
             <Icon name="upload" /> {busy === 'upload' ? 'Uploading…' : 'Upload audio'}</button>
-          <input ref={fileRef} type="file" accept="audio/*,video/*" hidden onChange={upload} />
+          <input ref={fileRef} type="file" hidden onChange={upload}
+            accept="audio/*,video/*,.webm,.ogg,.opus,.mp3,.m4a,.mp4,.aac,.wav,.flac,.3gp,.amr,.mov,.mkv,.caf" />
         </div>
       </div>
 
@@ -85,7 +100,30 @@ export default function Home({ status, onDemo }) {
       )}
       {error && <div className="error">{error}</div>}
 
-      <section className="pane">
+      {demos.length > 0 && (
+        <section className="pane demos-pane">
+          <h5>Try a demo <span className="muted">· no keys needed</span></h5>
+          <div className="demo-grid">
+            {demos.map((d) => (
+              <button key={d.id} className="demo-card" onClick={() => demo(d.id)} disabled={!!busy}>
+                <span className="row spread"><b>{busy === `demo:${d.id}` ? 'Loading…' : d.title}</b>
+                  <span className="badge">{d.real ? 'real recording' : 'scripted'}</span></span>
+                <span className="muted small">{d.subtitle}</span>
+                <span className="muted small">{d.people} people · {({ 'hi-IN': 'Hindi', 'te-IN': 'Telugu' })[d.language] || d.language}
+                  {d.duration ? ` · ${fmtTime(d.duration)}` : ''}</span>
+              </button>
+            ))}
+          </div>
+          {demos.some((d) => d.real) && (
+            <p className="muted small credit">Real recordings: Indic DiarBench by Sarvam AI and AI4Bharat, CC BY 4.0.</p>
+          )}
+        </section>
+      )}
+
+      <section className={`pane ${dragging ? 'dropping' : ''}`}
+        onDragOver={(e) => { e.preventDefault(); setDragging(true) }}
+        onDragLeave={() => setDragging(false)}
+        onDrop={(e) => { e.preventDefault(); setDragging(false); upload(e) }}>
         <div className="toolbar">
           <label className="search">
             <Icon name="search" />
@@ -99,7 +137,9 @@ export default function Home({ status, onDemo }) {
           </label>
         </div>
 
-        {recs.length === 0 && <p className="muted empty">Nothing yet. Record one or try the demo.</p>}
+        <p className="muted small drop-hint">Drop an audio file here or use <b>Upload audio</b>: MP3, M4A, WAV, OGG or a
+          WhatsApp voice note, up to {limits.upload_mb} MB and {limits.minutes} minutes.</p>
+        {recs.length === 0 && <p className="muted empty">Nothing yet. Record one or try a demo.</p>}
         {recs.length > 0 && shown.length === 0 && <p className="muted empty">No conversation matches “{query}”.</p>}
         {shown.length > 0 && (
           <div className="conv-table" role="table" aria-label="Conversations">

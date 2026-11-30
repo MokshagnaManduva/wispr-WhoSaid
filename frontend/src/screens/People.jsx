@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { api } from '../api.js'
 import { go } from '../App.jsx'
-import { ENROL_SENTENCES, isAgree, isNo, isYes, spell } from '../lang.js'
+import { ENROL_SENTENCES, isYes, spell } from '../lang.js'
 import { startRecorder } from '../speech.js'
 import { Avatar } from '../ui.jsx'
 import { smartName } from '../understand.js'
@@ -13,7 +13,7 @@ const MAX_SECONDS = 15
 export default function People({ startAdding }) {
   const v = useVoice()
   const [people, setPeople] = useState([])
-  const [step, setStep] = useState(null) // null | name | consent | read | saving | done
+  const [step, setStep] = useState(null) // null | name | read | saving | done
   const [name, setName] = useState('')
   const [typed, setTyped] = useState('')
   const [seconds, setSeconds] = useState(0)
@@ -29,7 +29,7 @@ export default function People({ startAdding }) {
     return () => { v.cancelFlow(); clearInterval(timerRef.current); recRef.current?.cancel() }
   }, [startAdding]) // eslint-disable-line react-hooks/exhaustive-deps
 
-  // "Add a person": name -> confirm -> spoken consent -> read 3 sentences -> saved.
+  // "Add a person": name -> confirm -> read 3 sentences -> saved.
   const startFlow = async () => {
     const flow = ++v.flowRef.current
     const alive = () => v.flowRef.current === flow
@@ -51,14 +51,7 @@ export default function People({ startAdding }) {
 
   const afterName = async (person, alive = () => true) => {
     setName(person)
-    setStep('consent')
-    const consent = await v.ask((p) => p.consentEnrol(person))
     if (!alive()) return
-    if (!isAgree(consent) || isNo(consent)) {
-      await v.say((p) => p.noConsent)
-      setStep(null)
-      return
-    }
     await startReading(person)
   }
 
@@ -106,7 +99,7 @@ export default function People({ startAdding }) {
     <div className="stack">
       <h1>People</h1>
       <p className="muted">Register a voice once and WhoSaid names that person automatically in every conversation.
-        A voice is only saved when the person says “I agree”. Only a voiceprint is kept, not the recording.</p>
+        Only a voiceprint is kept, not the recording.</p>
 
       {!step && <button className="btn primary big" onClick={startFlow}>+ Add a person</button>}
 
@@ -120,17 +113,6 @@ export default function People({ startAdding }) {
                 <input value={typed} onChange={(e) => setTyped(e.target.value)} placeholder="Name" autoFocus />
                 <button className="btn" type="submit">Next</button>
               </form>
-            </>
-          )}
-          {step === 'consent' && (
-            <>
-              <h2>{name}, do you agree?</h2>
-              <p>Say <b>“I agree”</b> to let WhoSaid recognise your voice in future conversations.
-                You can delete it any time.</p>
-              <div className="row">
-                <button className="btn primary" onClick={() => { v.cancelFlow(); startReading(name) }}>{name} agrees</button>
-                <button className="btn" onClick={() => { v.cancelFlow(); setStep(null) }}>Cancel</button>
-              </div>
             </>
           )}
           {step === 'read' && (
@@ -165,7 +147,7 @@ export default function People({ startAdding }) {
             <div className="grow">
               <b>{p.name}</b> {p.is_demo && <span className="badge">demo</span>}
               <div className="small muted">{p.samples} voice sample{p.samples === 1 ? '' : 's'}
-                {p.consent_at ? ` · agreed ${new Date(p.consent_at * 1000).toLocaleDateString()}` : ''}</div>
+                {p.consent_at ? ` · saved ${new Date(p.consent_at * 1000).toLocaleDateString()}` : ''}</div>
             </div>
             <button className="btn small danger" onClick={() => remove(p)} aria-label={`Delete ${p.name}'s voice`}>Delete</button>
           </li>

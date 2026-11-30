@@ -22,14 +22,13 @@ Sarvam's LLM. Without keys those features show "key not set".
 
 ## The core flow (try it in 2 minutes)
 
-1. **People → Add a person** (or say *"add a person"*). Say the name, the person says *"I agree"*, then reads
+1. **People → Add a person** (or say *"add a person"*). Say the name, then the person reads
    three sentences (about 10 s). WhoSaid saves a voiceprint, not the audio.
 2. **Home → Start recording** (or say *"start"*, or turn on hands-free and say *"WhoSaid, start"*). Talk.
    Say *"WhoSaid, stop"* or tap Stop.
 3. WhoSaid says *"I found 3 voices. I know 1: Priya. 2 are new. Let's name them."* For each new voice it plays
    a clip and asks *"Who is this?"* Answer in any language: *"This is Ramesh"*, *"Ye Ramesh hai"*,
-   *"Idi Ramesh"*. It confirms the name, relabels every line, and asks whether to remember Ramesh's voice
-   (only if Ramesh says *"I agree"*).
+   *"Idi Ramesh"*. It confirms the name, relabels every line, and remembers Ramesh's voice for next time.
 4. **Results**: a named transcript with a ▶ on every line, a per-person summary, decisions, and tasks with owners.
    Ask by voice: *"Who will book the test?"* / *"Doctor ne kitni tablets boli?"* WhoSaid answers aloud, highlights
    the lines, and plays the original clip.
@@ -66,8 +65,8 @@ Spoken replies: speechSynthesis         3D-Speaker ERes2Net: a voiceprint per 1.
 * Tap any name on a line to move the line to someone else. Naming a voice with a name already used in that
   conversation merges the two ("Speaker 2 and Speaker 5 are the same person").
 * Misheard names are repeated and spelled back (*"Ramesh, R-A-M-E-S-H. Correct?"*); after two misses, a keyboard.
-* Recording is announced aloud and shown on screen. A voice is saved only after spoken consent; people and
-  conversations can be deleted at any time.
+* Recording is announced aloud and shown on screen. People and conversations can be deleted at any time.
+  (Spoken consent before saving a voice is planned for a later version.)
 
 ## Project layout
 
@@ -89,6 +88,10 @@ Spoken replies: speechSynthesis         3D-Speaker ERes2Net: a voiceprint per 1.
 | `SARVAM_API_KEY` | – | Speech-to-text for recordings (and summaries, answers, translation when no Claude key is set) |
 | `ANTHROPIC_API_KEY` | – | Claude for summaries, answers, translation and understanding voice commands |
 | `ANTHROPIC_MODEL` | `claude-haiku-5-5` | Which Claude model to use |
+| `MAX_UPLOAD_MB` | `50` | Largest audio file people can upload |
+| `MAX_RECORDING_MINUTES` | `30` | Longest recording accepted |
+| `RATE_LIMIT_SCALE` | `1` | Scales the per-visitor rate limits (0 turns them off) |
+| `TRUST_PROXY_HEADERS` | `0` | Set to `1` behind a proxy so limits apply per visitor |
 | `AUTO_MATCH` | 0.60 | Similarity to auto-name a registered voice |
 | `MAYBE_MATCH` | 0.45 | Similarity to suggest "Name?" |
 | `CLUSTER_THRESHOLD` | 0.50 | Similarity for two windows to count as the same voice |
@@ -98,3 +101,25 @@ Spoken replies: speechSynthesis         3D-Speaker ERes2Net: a voiceprint per 1.
 
 Silero VAD (MIT), 3D-Speaker ERes2Net (Apache-2.0), run with sherpa-onnx (Apache-2.0). Speech-to-text,
 translation and LLM by Sarvam AI. The demo conversation is synthesised with text-to-speech voices.
+
+## Demo conversations
+
+- **Clinic visit**: scripted, synthesised voices (`scripts/make_demo.py`), with Dr Rao pre-registered.
+- **Friends on AI tools** (Hindi, 2 people), **Talking about Premchand** (Hindi, 3 people) and **Group
+  discussion** (Telugu, 4 people): real recordings with their human transcripts from
+  [Indic DiarBench](https://huggingface.co/datasets/sarvamai/indic-diarbench) by Sarvam AI and AI4Bharat,
+  licensed CC BY 4.0. Transcripts were lightly cleaned (annotation tags and English glosses removed).
+
+## Uploads and keys on a public server
+
+- Keys are read from environment variables only; no endpoint returns them and errors never include them.
+- Uploads: allowed audio/video extensions only, size limit while streaming, saved under random names, and
+  decoded by ffmpeg restricted to plain audio containers and local-file input (blocks playlist/concat tricks
+  that could read files such as `/proc/self/environ`). Decoding stops just past the length limit.
+- Rate limits per visitor and overall on uploads, demos, voice registration and every endpoint that spends
+  Sarvam or Claude credit; at most 2 recordings are processed at once, with a queue of 10.
+- No interactive API docs; `nosniff`, frame-ancestors limited to this site and Hugging Face, and a
+  microphone-only permissions policy on every response.
+- Not covered yet: accounts. Everyone who opens the app sees the same conversations and saved voices, so a
+  public link should be used for demos, not private recordings.
+

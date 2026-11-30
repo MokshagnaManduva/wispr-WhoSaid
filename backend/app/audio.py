@@ -12,11 +12,19 @@ import soundfile as sf
 SR = 16000
 
 
-def to_wav16k(src: Path, dst: Path) -> None:
-    """Browsers upload webm/opus or mp4/aac; ffmpeg turns anything into 16 kHz mono WAV."""
+def to_wav16k(src: Path, dst: Path, max_seconds: float | None = None) -> None:
+    """Browsers upload webm/opus or mp4/aac; ffmpeg turns them into 16 kHz mono WAV.
+
+    Uploads are untrusted: ffmpeg may only open plain audio/video containers from this one local
+    file (no playlists, concat lists or network), and decoding stops just past the length limit."""
+    from .guard import FFMPEG_FORMATS
     if shutil.which("ffmpeg"):
-        cmd = ["ffmpeg", "-nostdin", "-loglevel", "error", "-y", "-i", str(src),
-               "-ac", "1", "-ar", str(SR), "-sample_fmt", "s16", str(dst)]
+        cmd = ["ffmpeg", "-nostdin", "-loglevel", "error", "-y",
+               "-format_whitelist", FFMPEG_FORMATS, "-protocol_whitelist", "file",
+               "-i", str(src), "-map", "0:a:0", "-vn", "-sn", "-dn"]
+        if max_seconds:
+            cmd += ["-t", str(int(max_seconds) + 5)]
+        cmd += ["-ac", "1", "-ar", str(SR), "-sample_fmt", "s16", str(dst)]
         res = subprocess.run(cmd, capture_output=True, timeout=300)
         if res.returncode == 0:
             return

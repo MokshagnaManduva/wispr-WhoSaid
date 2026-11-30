@@ -36,6 +36,16 @@ MAYBE_MATCH = _f("MAYBE_MATCH", 0.65)      # >= this: shown as "Priya?" to confi
 CLUSTER_THRESHOLD = _f("CLUSTER_THRESHOLD", 0.40)  # windows above this are the same voice
 MIN_SPEAKER_SECONDS = _f("MIN_SPEAKER_SECONDS", 1.0)  # less speech never makes a new speaker
 
+# Guards for a public deployment (see app/guard.py).
+MAX_UPLOAD_MB = int(_f("MAX_UPLOAD_MB", 50))
+MAX_UPLOAD_BYTES = MAX_UPLOAD_MB * 1024 * 1024
+MAX_RECORDING_MINUTES = _f("MAX_RECORDING_MINUTES", 30)
+RATE_LIMIT_SCALE = _f("RATE_LIMIT_SCALE", 1.0)        # 0 turns rate limits off, 2 doubles them
+MAX_PARALLEL_JOBS = max(1, int(_f("MAX_PARALLEL_JOBS", 2)))
+MAX_QUEUED_JOBS = max(1, int(_f("MAX_QUEUED_JOBS", 10)))
+# Behind a proxy (Hugging Face Spaces, Render, nginx) set to 1 so limits apply per visitor, not per proxy.
+TRUST_PROXY_HEADERS = os.getenv("TRUST_PROXY_HEADERS", "0").strip().lower() in ("1", "true", "yes")
+
 DATA_DIR.mkdir(parents=True, exist_ok=True)
 (DATA_DIR / "audio").mkdir(exist_ok=True)
 

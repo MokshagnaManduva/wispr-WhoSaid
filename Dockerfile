@@ -19,7 +19,9 @@ COPY backend/app ./app
 COPY backend/models ./models
 COPY backend/demo ./demo
 COPY --from=web /web/dist ./static
-ENV DATA_DIR=/data
+# /data must be writable when the host runs the container as a non-root user (e.g. Hugging Face Spaces).
+RUN mkdir -p /data && chmod 777 /data
+ENV DATA_DIR=/data HOME=/tmp
 EXPOSE 3000
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s CMD python -c "import urllib.request; urllib.request.urlopen('http://localhost:3000/api/status')"
 CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "3000"]

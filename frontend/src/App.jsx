@@ -51,8 +51,8 @@ export default function App() {
 
   useEffect(() => { voice.setReply(''); window.scrollTo(0, 0) }, [route.name, route.id]) // eslint-disable-line
 
-  const startDemo = async () => {
-    const { id } = await api.loadDemo()
+  const startDemo = async (demoId = 'clinic') => {
+    const { id } = await api.loadDemo(demoId)
     go(`processing/${id}`)
   }
 

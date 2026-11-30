@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { api, playUrl, stopAudio } from '../api.js'
 import { go } from '../App.jsx'
-import { speakerColor, isAgree, isNo, isSkip, isYes, spell } from '../lang.js'
+import { speakerColor, isNo, isSkip, isYes, spell } from '../lang.js'
 import { Avatar, Icon } from '../ui.jsx'
 import { smartName } from '../understand.js'
 import { useVoice } from '../voice.jsx'
@@ -83,16 +83,10 @@ export default function NameSpeakers({ id, auto }) {
         await v.say((p) => p.merged(name))
         return
       }
-      await api.nameSpeaker(s.id, name, false)
+      // The voice is remembered straight away, so this person is named automatically next time.
+      await api.nameSpeaker(s.id, name, true)
       await load()
-      const consent = await v.ask((p) => p.saveVoice(name))
-      if (!alive()) return
-      if (isAgree(consent) && !isNo(consent)) {
-        await api.nameSpeaker(s.id, name, true)
-        await v.say((p) => p.savedVoice(name))
-      } else {
-        await v.say((p) => p.notSaved)
-      }
+      await v.say((p) => p.savedVoice(name))
       return
     }
     // Two misses: fall back to the keyboard for this speaker.
@@ -154,12 +148,10 @@ export default function NameSpeakers({ id, auto }) {
               </div>
             )}
             {needsName(s) && (
-              <form className="row" onSubmit={(e) => { e.preventDefault(); typeName(s, false) }}>
+              <form className="row" onSubmit={(e) => { e.preventDefault(); typeName(s, true) }}>
                 <input id={`type-${s.id}`} placeholder="Or type a name" value={typing[s.id] || ''}
                   onChange={(e) => setTyping((t) => ({ ...t, [s.id]: e.target.value }))} />
                 <button className="btn" type="submit">Save</button>
-                <button className="btn" type="button" title="Only with their permission"
-                  onClick={() => typeName(s, true)}>Save + remember voice</button>
               </form>
             )}
           </li>

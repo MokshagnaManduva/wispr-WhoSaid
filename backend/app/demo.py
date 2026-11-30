@@ -1,7 +1,12 @@
-"""Demo mode: a bundled three-person clinic conversation that works with no API keys.
+"""Demo mode: bundled conversations that work with no API keys.
+
+- "clinic": a scripted three-person clinic visit (synthesised voices) with a pre-registered
+  voice (Dr Rao) and a ready-made summary.
+- samples/*.json: real Hindi and Telugu conversations from Indic DiarBench (Sarvam AI +
+  AI4Bharat, CC BY 4.0) with their human-written transcripts.
 
 Voice separation and matching run for real on the bundled audio. Only the words are
-pre-supplied (as if they came from speech-to-text), so the demo never spends credits.
+pre-supplied (as if they came from speech-to-text), so demos never spend credits.
 """
 from __future__ import annotations
 
@@ -13,12 +18,34 @@ import uuid
 from . import audio, config, db, pipeline, voice
 
 
+SAMPLES = config.DEMO_DIR / "samples"
+
+
 def available() -> bool:
     return (config.DEMO_DIR / "demo.json").exists()
 
 
 def _meta() -> dict:
     return json.loads((config.DEMO_DIR / "demo.json").read_text())
+
+
+def _sample(demo_id: str) -> dict | None:
+    if not re.fullmatch(r"[a-z]+_\d+", demo_id or ""):  # ids only, never paths
+        return None
+    path = SAMPLES / f"{demo_id}.json"
+    return json.loads(path.read_text()) if path.exists() else None
+
+
+def catalogue() -> list[dict]:
+    out = []
+    if available():
+        out.append({"id": "clinic", "title": "Clinic visit", "subtitle": "A doctor, a patient and her son, in Hindi and "
+                    "English. One voice is already registered.", "language": "hi-IN", "people": 3, "real": False})
+    for path in sorted(SAMPLES.glob("*.json")):
+        m = json.loads(path.read_text())
+        out.append({k: m[k] for k in ("id", "title", "subtitle", "language", "people", "duration", "source")}
+                   | {"real": True})
+    return out
 
 
 def ensure_registered_people() -> None:
@@ -37,18 +64,30 @@ def ensure_registered_people() -> None:
                    reg["name"], json.dumps([[round(float(x), 6) for x in vp]]), db.now(), 1, db.now())
 
 
-def create_recording() -> int:
-    meta = _meta()
-    ensure_registered_people()
+def exists(demo_id: str) -> bool:
+    return (demo_id == "clinic" and available()) or _sample(demo_id) is not None
+
+
+def create_recording(demo_id: str = "clinic") -> int:
+    if demo_id == "clinic":
+        meta, src = _meta(), config.DEMO_DIR / "conversation.wav"
+        ensure_registered_people()
+        title = meta["title"]
+    else:
+        meta = _sample(demo_id)
+        src, title = SAMPLES / meta["audio"], f"{meta['title']} (demo)"
     dst = config.DATA_DIR / "audio" / f"demo-{uuid.uuid4().hex[:8]}.wav"
-    shutil.copy(config.DEMO_DIR / "conversation.wav", dst)
+    shutil.copy(src, dst)
     return db.execute(
         "INSERT INTO recordings (title, created_at, duration, audio_path, status, stage, is_demo)"
         " VALUES (?,?,?,?,?,?,1)",
-        meta["title"], db.now(), audio.duration(dst), str(dst), "processing", "Starting")
+        title, db.now(), audio.duration(dst), str(dst), "processing", "Starting")
 
 
-def process(rec_id: int) -> None:
+def process(rec_id: int, demo_id: str = "clinic") -> None:
+    if demo_id != "clinic":
+        pipeline.process(rec_id, demo_lines=_sample(demo_id)["lines"])
+        return
     meta = _meta()
     letters = pipeline.process(rec_id, demo_lines=meta["lines"])
     if not letters:

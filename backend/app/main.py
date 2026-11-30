@@ -8,18 +8,21 @@ import threading
 import uuid
 from pathlib import Path
 
-from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
+from fastapi import Depends, FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from . import audio, config, db, demo, insights, llm, pipeline, sarvam, voice
+from . import audio, config, db, demo, guard, insights, llm, pipeline, sarvam, voice
+from .guard import rate_limit
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 log = logging.getLogger("whosaid")
 
-app = FastAPI(title="WhoSaid", version="0.1.0")
-MAX_RECORDING_SECONDS = 30 * 60
+# No interactive API docs on a public server.
+app = FastAPI(title="WhoSaid", version="0.1.0", docs_url=None, redoc_url=None, openapi_url=None)
+app.add_middleware(guard.GuardMiddleware)
+MAX_RECORDING_SECONDS = config.MAX_RECORDING_MINUTES * 60
 
 
 @app.on_event("startup")
@@ -49,20 +52,39 @@ def claude_error(_: Request, exc: llm.ClaudeError):
 # ---- helpers --------------------------------------------------------------
 
 async def _save_upload(upload: UploadFile, prefix: str) -> Path:
-    raw = await upload.read()
-    if len(raw) < 1000:
-        raise HTTPException(400, "That recording is empty. Check that the microphone is allowed.")
-    ext = Path(upload.filename or "a.webm").suffix or ".webm"
+    """Save an untrusted upload under a random name, with type and size checks, then convert it."""
+    ext = Path(upload.filename or "").suffix.lower() or ".webm"
+    if ext not in guard.ALLOWED_EXTENSIONS:
+        raise HTTPException(400, "That file type isn't supported. Use an audio file such as MP3, M4A, WAV, OGG, "
+                                 "OPUS or WEBM (a WhatsApp voice note works).")
     tmp = config.DATA_DIR / "audio" / f"{prefix}-{uuid.uuid4().hex[:10]}{ext}"
-    tmp.write_bytes(raw)
-    wav = tmp.with_suffix(".wav") if ext != ".wav" else tmp.with_name(tmp.stem + "-16k.wav")
+    size = 0
     try:
-        audio.to_wav16k(tmp, wav)
-    except Exception as e:
-        raise HTTPException(400, f"Couldn't read that audio ({e}).")
+        with tmp.open("wb") as f:
+            while chunk := await upload.read(1 << 20):
+                size += len(chunk)
+                if size > config.MAX_UPLOAD_BYTES:
+                    raise HTTPException(413, f"That file is too big. The limit is {config.MAX_UPLOAD_MB} MB.")
+                f.write(chunk)
+        if size < 1000:
+            raise HTTPException(400, "That recording is empty. Check that the microphone is allowed.")
+        wav = tmp.with_name(tmp.stem + "-16k.wav")
+        try:
+            audio.to_wav16k(tmp, wav, max_seconds=MAX_RECORDING_SECONDS)
+        except Exception:
+            log.info("rejected upload %s (%d bytes)", ext, size)
+            wav.unlink(missing_ok=True)
+            raise HTTPException(400, "Couldn't read that file as audio. Try an MP3, M4A, WAV or OGG file.") from None
+        return wav
     finally:
         tmp.unlink(missing_ok=True)
-    return wav
+
+
+def _start_processing(rec_id: int, fn, *args) -> None:
+    """Background processing through the shared queue, so a burst of uploads can't overload the server."""
+    def on_wait():
+        pipeline.set_stage(rec_id, "Waiting for other recordings to finish")
+    threading.Thread(target=guard.run_queued, args=(on_wait, fn, *args), daemon=True).start()
 
 
 def _recording_or_404(rec_id: int) -> dict:
@@ -102,6 +124,7 @@ def _next_speaker_label(rec_id: int) -> str:
 def status():
     return {"sarvam": config.sarvam_enabled(), "claude": config.claude_enabled(), "llm": config.llm_enabled(),
             "demo": demo.available(),
+            "limits": {"upload_mb": config.MAX_UPLOAD_MB, "minutes": config.MAX_RECORDING_MINUTES},
             "thresholds": {"auto": config.AUTO_MATCH, "maybe": config.MAYBE_MATCH}}
 
 
@@ -112,7 +135,7 @@ def list_people():
     return [db.public_person(p) for p in db.rows("SELECT * FROM people ORDER BY is_demo, name")]
 
 
-@app.post("/api/people")
+@app.post("/api/people", dependencies=[Depends(rate_limit("enrol", per_ip=20, total=200))])
 async def register_person(name: str = Form(...), consent: str = Form(...), audio_file: UploadFile = File(...)):
     """Register a voice. Requires the person's spoken consent ("I agree") captured by the app."""
     if consent.lower() not in ("true", "yes", "1"):
@@ -155,26 +178,43 @@ def list_recordings():
     return recs
 
 
-@app.post("/api/recordings")
+@app.post("/api/recordings", dependencies=[Depends(rate_limit("upload", per_ip=20, total=200))])
 async def upload_recording(audio_file: UploadFile = File(...), title: str = Form("")):
+    if guard.queue_full():
+        raise HTTPException(503, "WhoSaid is busy with other recordings. Please try again in a few minutes.")
     wav = await _save_upload(audio_file, "rec")
     dur = audio.duration(wav)
     if dur > MAX_RECORDING_SECONDS:
         wav.unlink(missing_ok=True)
-        raise HTTPException(400, "Recordings can be up to 30 minutes long.")
+        raise HTTPException(400, f"Recordings can be up to {config.MAX_RECORDING_MINUTES:g} minutes long.")
+    if dur < 1:
+        wav.unlink(missing_ok=True)
+        raise HTTPException(400, "That recording is too short.")
     rec_id = db.execute(
         "INSERT INTO recordings (title, created_at, duration, audio_path, status, stage) VALUES (?,?,?,?,?,?)",
-        title.strip() or "Conversation", db.now(), dur, str(wav), "processing", "Starting")
-    threading.Thread(target=pipeline.process, args=(rec_id,), daemon=True).start()
+        title.strip()[:120] or "Conversation", db.now(), dur, str(wav), "processing", "Starting")
+    _start_processing(rec_id, pipeline.process, rec_id)
     return {"id": rec_id}
 
 
-@app.post("/api/recordings/demo")
-def load_demo():
-    if not demo.available():
-        raise HTTPException(404, "Demo files are missing")
-    rec_id = demo.create_recording()
-    threading.Thread(target=demo.process, args=(rec_id,), daemon=True).start()
+class DemoBody(BaseModel):
+    id: str = "clinic"
+
+
+@app.get("/api/demos")
+def list_demos():
+    return demo.catalogue()
+
+
+@app.post("/api/recordings/demo", dependencies=[Depends(rate_limit("demo", per_ip=30, total=300))])
+def load_demo(body: DemoBody | None = None):
+    demo_id = (body.id if body else "clinic") or "clinic"
+    if not demo.exists(demo_id):
+        raise HTTPException(404, "That demo isn't available")
+    if guard.queue_full():
+        raise HTTPException(503, "WhoSaid is busy with other recordings. Please try again in a few minutes.")
+    rec_id = demo.create_recording(demo_id)
+    _start_processing(rec_id, demo.process, rec_id, demo_id)
     return {"id": rec_id}
 
 
@@ -301,7 +341,7 @@ def reassign_segment(seg_id: int, body: ReassignBody):
 
 # ---- understanding --------------------------------------------------------
 
-@app.post("/api/recordings/{rec_id}/insights")
+@app.post("/api/recordings/{rec_id}/insights", dependencies=[Depends(rate_limit("llm", per_ip=60, total=600))])
 def make_insights(rec_id: int):
     _recording_or_404(rec_id)
     return insights.generate(rec_id)
@@ -311,7 +351,7 @@ class AskBody(BaseModel):
     question: str
 
 
-@app.post("/api/recordings/{rec_id}/ask")
+@app.post("/api/recordings/{rec_id}/ask", dependencies=[Depends(rate_limit("llm", per_ip=60, total=600))])
 def ask(rec_id: int, body: AskBody):
     _recording_or_404(rec_id)
     if not body.question.strip():
@@ -328,7 +368,7 @@ class TranslateBody(BaseModel):
     target: str = "en-IN"
 
 
-@app.post("/api/recordings/{rec_id}/translate")
+@app.post("/api/recordings/{rec_id}/translate", dependencies=[Depends(rate_limit("translate", per_ip=20, total=200))])
 def translate(rec_id: int, body: TranslateBody):
     _recording_or_404(rec_id)
     segs = db.rows("SELECT id, text, language FROM segments WHERE recording_id = ? AND text != ''"
@@ -350,7 +390,7 @@ class UnderstandBody(BaseModel):
     expect: str = "command"  # command | name
 
 
-@app.post("/api/understand")
+@app.post("/api/understand", dependencies=[Depends(rate_limit("understand", per_ip=200, total=2000))])
 def understand(body: UnderstandBody):
     """Smarter voice commands with Claude: what the user wants, and any name they said.
     Without a key the app keeps using its built-in keyword rules."""
@@ -362,7 +402,7 @@ def understand(body: UnderstandBody):
     return llm.understand(text, body.expect)
 
 
-@app.post("/api/stt")
+@app.post("/api/stt", dependencies=[Depends(rate_limit("stt", per_ip=120, total=1200))])
 async def stt(audio_file: UploadFile = File(...), language: str = Form("unknown")):
     """Short voice commands, for browsers without built-in speech recognition."""
     if not config.sarvam_enabled():
