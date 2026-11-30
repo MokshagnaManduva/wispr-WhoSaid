@@ -4,7 +4,7 @@
 // are kept in this browser only. Recording, uploads and adding voices need the full app (docker compose up).
 
 const DATA = './demo-data'
-const KEY = 'whosaid.static.v1'
+const KEY = 'whosaid.static.v2' // v2: demo transcripts no longer repeat long lines
 export const FULL_APP_URL = 'https://github.com/MokshagnaManduva/wispr-WhoSaid'
 const NEEDS_SERVER = 'This online version runs the demos in your browser. Recording, uploading and adding '
   + 'voices need the full app: run it from GitHub with one command (docker compose up).'
