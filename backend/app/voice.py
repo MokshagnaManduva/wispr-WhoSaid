@@ -59,7 +59,7 @@ def _get_extractor() -> sherpa_onnx.SpeakerEmbeddingExtractor:
     with _lock:
         if _extractor is None:
             cfg = sherpa_onnx.SpeakerEmbeddingExtractorConfig(
-                model=str(config.MODELS_DIR / "speaker_embedding.onnx"), num_threads=4
+                model=str(config.MODELS_DIR / "speaker_embedding.onnx"), num_threads=config.VOICE_THREADS
             )
             _extractor = sherpa_onnx.SpeakerEmbeddingExtractor(cfg)
         return _extractor
@@ -254,13 +254,20 @@ def diarize(samples: np.ndarray, threshold: float | None = None, prints: WindowP
             s += MAX_SEGMENT
         final.append(Turn(s, t.end, t.cluster))
 
-    # Per-turn confidence = similarity of the turn's voiceprint to its speaker centroid.
+    # Per-turn confidence = similarity of the turn's voiceprint to its speaker centroid. The turn's voiceprint
+    # is the mean of the window voiceprints inside it (already computed), so no new model run on long audio:
+    # embedding a whole 30 s turn needed ~450 MB, too much for a 512 MB server.
+    centres = np.array([(w[0] + w[1]) / 2 for w in wins])
     speech = {c: 0.0 for c in centroids}
     best: dict[int, tuple[float, float, float]] = {}
     for t in final:
-        seg = samples[int(t.start * SR):int(t.end * SR)]
-        if with_confidence and len(seg) >= int(MIN_WIN * SR):
-            t.confidence = round(float(embed(seg) @ centroids[t.cluster]), 3)
+        if with_confidence:
+            inside = (centres >= t.start) & (centres < t.end)
+            if inside.any():
+                t.confidence = round(float(unit(X[inside].mean(axis=0)) @ centroids[t.cluster]), 3)
+            elif t.end - t.start >= MIN_WIN:
+                seg = samples[int(t.start * SR):int(min(t.end, t.start + 3.0) * SR)]
+                t.confidence = round(float(embed(seg) @ centroids[t.cluster]), 3)
         speech[t.cluster] += t.end - t.start
         # Best clip for "who is this?": confident turn, ideally 3-8 s long.
         length = t.end - t.start
