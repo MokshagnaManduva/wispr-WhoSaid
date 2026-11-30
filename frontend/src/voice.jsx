@@ -1,7 +1,7 @@
 // Shared voice layer: one place that speaks, listens and routes what the user said.
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react'
-import { hasPrompts, prompts } from './lang.js'
-import { canRecognize, hasVoiceFor, listenOnce, speak, stopListening, stopSpeaking } from './speech.js'
+import { prompts } from './lang.js'
+import { canRecognize, listenOnce, stopListening, stopSpeaking } from './speech.js'
 
 const VoiceCtx = createContext(null)
 
@@ -23,23 +23,12 @@ export function VoiceProvider({ children }) {
     try { localStorage.setItem('whosaid.lang', l) } catch { /* private mode */ }
   }
 
-  // say(p => p.whoIsThis) speaks the prompt in the user's language when the device
-  // has a voice for it, otherwise speaks the English version (still shows native text).
+  // say(p => p.whoIsThis) shows the prompt in the user's language. WhoSaid doesn't read prompts aloud
+  // (synthetic voices sounded robotic); a short pause keeps the screen readable before it listens.
   const say = useCallback(async (what) => {
-    let shown = what
-    let spoken = what
-    let speakLang = lang
-    if (typeof what === 'function') {
-      shown = what(prompts(lang))
-      const canSpeakLang = hasPrompts(lang) && hasVoiceFor(lang)
-      spoken = canSpeakLang ? shown : what(prompts('en-IN'))
-      speakLang = canSpeakLang ? lang : 'en-IN'
-    } else if (!hasVoiceFor(lang)) {
-      speakLang = 'en-IN'
-    }
-    setReply(shown)
+    setReply(typeof what === 'function' ? what(prompts(lang)) : what)
     setState('speaking')
-    await speak(spoken, speakLang)
+    await new Promise((r) => setTimeout(r, 700))
     setState('idle')
   }, [lang])
 

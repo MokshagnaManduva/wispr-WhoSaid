@@ -26,11 +26,11 @@ Sarvam's LLM. Without keys those features show "key not set".
    three sentences (about 10 s). WhoSaid saves a voiceprint, not the audio.
 2. **Home → Start recording** (or say *"start"*, or turn on hands-free and say *"WhoSaid, start"*). Talk.
    Say *"WhoSaid, stop"* or tap Stop.
-3. WhoSaid says *"I found 3 voices. I know 1: Priya. 2 are new. Let's name them."* For each new voice it plays
-   a clip and asks *"Who is this?"* Answer in any language: *"This is Ramesh"*, *"Ye Ramesh hai"*,
+3. WhoSaid opens the transcript and shows *"I found 3 voices. I know 1: Priya. 2 are new."* Tap
+   **Name 2 new voices**: for each one it plays a clip and asks *"Who is this?"* Answer in any language: *"This is Ramesh"*, *"Ye Ramesh hai"*,
    *"Idi Ramesh"*. It confirms the name, relabels every line, and remembers Ramesh's voice for next time.
 4. **Results**: a named transcript with a ▶ on every line, a per-person summary, decisions, and tasks with owners.
-   Ask by voice: *"Who will book the test?"* / *"Doctor ne kitni tablets boli?"* WhoSaid answers aloud, highlights
+   Ask by voice: *"Who will book the test?"* / *"Doctor ne kitni tablets boli?"* WhoSaid answers on screen, highlights
    the lines, and plays the original clip.
 
 **No microphone handy?** Tap **Try the demo**: a 3-person Hindi/English clinic visit. Dr Rao is pre-registered
@@ -65,7 +65,7 @@ Spoken replies: speechSynthesis         3D-Speaker ERes2Net: a voiceprint per 1.
 * Tap any name on a line to move the line to someone else. Naming a voice with a name already used in that
   conversation merges the two ("Speaker 2 and Speaker 5 are the same person").
 * Misheard names are repeated and spelled back (*"Ramesh, R-A-M-E-S-H. Correct?"*); after two misses, a keyboard.
-* Recording is announced aloud and shown on screen. People and conversations can be deleted at any time.
+* Recording is shown clearly on screen while it runs. People and conversations can be deleted at any time.
   (Spoken consent before saving a voice is planned for a later version.)
 
 ## Project layout

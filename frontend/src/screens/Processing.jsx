@@ -30,7 +30,8 @@ export default function Processing({ id }) {
       const unknown = r.speakers.filter((s) => s.status !== 'known').length
       await v.say((p) => p.found(r.speakers.length, known, unknown))
       if (stop) return
-      go(unknown ? `name/${id}/auto` : `results/${id}`)
+      // Open the transcript; naming starts only when the user taps "Name N new voices".
+      go(`results/${id}`)
     }
     poll()
     return () => { stop = true; clearTimeout(timer) }
