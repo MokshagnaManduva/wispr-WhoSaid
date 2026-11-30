@@ -4,7 +4,7 @@
 // are kept in this browser only. Recording, uploads and adding voices need the full app (docker compose up).
 
 const DATA = './demo-data'
-const KEY = 'whosaid.static.v2' // v2: demo transcripts no longer repeat long lines
+const KEY = 'whosaid.static.v3' // v3: real Birthday plan demo replaces the synthetic clinic visit
 export const FULL_APP_URL = 'https://github.com/MokshagnaManduva/wispr-WhoSaid'
 const NEEDS_SERVER = 'This online version runs the demos in your browser. Recording, uploading and adding '
   + 'voices need the full app: run it from GitHub with one command (docker compose up).'
@@ -128,7 +128,7 @@ export const staticApi = {
   demos: async () => (await getCatalogue()).demos,
   loadDemo: async (demoId = 'clinic') => {
     const cat = await getCatalogue()
-    if (!cat.demos.some((d) => d.id === demoId)) fail("That demo isn't available", 404)
+    if (!cat.demos.some((d) => d.id === demoId)) demoId = cat.demos[0].id  // e.g. "demo" by voice
     // Already open: reopen it (with any names given) instead of adding a duplicate.
     const open = Object.values(load().recs).find((r) => r.demo_id === demoId)
     if (open) return { id: open.id }

@@ -1,12 +1,14 @@
 {
  "demos": [
   {
-   "id": "clinic",
-   "title": "Clinic visit",
-   "subtitle": "A doctor, a patient and her son, in Hindi and English. One voice is already registered.",
-   "language": "hi-IN",
-   "people": 3,
-   "real": false
+   "id": "telugu_birthday",
+   "title": "Birthday plan",
+   "subtitle": "Two friends plan a surprise birthday, in Telugu and English. One voice is already registered.",
+   "language": "te-IN",
+   "people": 2,
+   "duration": 67.4,
+   "real": true,
+   "source": "Indic DiarBench by Sarvam AI and AI4Bharat (recording telugu_nf_017), CC BY 4.0: https://huggingface.co/datasets/sarvamai/indic-diarbench"
   },
   {
    "id": "hindi_001",
@@ -41,11 +43,11 @@
  ],
  "people": [
   {
-   "id": 1,
-   "name": "Dr Rao",
+   "id": 19,
+   "name": "Shivarani",
    "is_demo": true,
-   "consent_at": 1795798527.458887,
-   "created_at": 1795798527.4588873,
+   "consent_at": 1796061641.2494316,
+   "created_at": 1796061641.240397,
    "samples": 1
   }
  ]
