@@ -1,5 +1,5 @@
 import { LANGUAGES, prompts } from '../lang.js'
-import { canRecognize, hasVoiceFor } from '../speech.js'
+import { canRecognize } from '../speech.js'
 import { useVoice } from '../voice.jsx'
 
 export default function Settings({ status }) {
@@ -18,9 +18,6 @@ export default function Settings({ status }) {
               onClick={() => { v.setLang(l.code); v.say(prompts(l.code).askHint) }}>{l.name}</button>
           ))}
         </div>
-        {!hasVoiceFor(v.lang) && (
-          <p className="small muted">This device has no {v.lang} voice, so spoken replies use English.</p>
-        )}
       </section>
 
       <section>
@@ -37,7 +34,7 @@ export default function Settings({ status }) {
       <section>
         <h2>Privacy</h2>
         <ul>
-          <li>Recording is announced aloud and shown on screen while it runs.</li>
+          <li>Recording is shown clearly on screen while it runs.</li>
           <li>Only a voiceprint (a list of numbers) is kept for each saved voice, never the recording.</li>
           <li>Delete any person or conversation at any time.</li>
           <li>Voice separation runs on this server. Audio goes to Sarvam AI only for transcription, and only when a key is set.</li>
