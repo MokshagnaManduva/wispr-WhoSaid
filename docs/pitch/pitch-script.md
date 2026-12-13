@@ -37,8 +37,8 @@ video call: tools for that already exist.
 and then it is gone. It costs feedback written for the wrong person, promises nobody follows up, and an evening
 rebuilding the day from memory. Today is the example: every mentor in this hall meets team after team.
 
-**4. Market.** The first market is India's 16 lakh teachers in higher education, who review 4.3 crore students.
-One national hackathon alone had 68,766 student teams. And India already keeps voice records: over 1.35 lakh
+**4. Market.** A teacher who does research told me this is exactly what happens at research expos. The first
+market is India's 16 lakh teachers in higher education, who review 4.3 crore students. One national hackathon alone had 68,766 student teams. And India already keeps voice records: over 1.35 lakh
 gram panchayats use SabhaSaar, and over 6,000 courtrooms use Adalat AI. Everyday conversations are still open.
 
 **5. Today and competitors.** Today people use memory, notes or a recorder, which gives one long file with no
@@ -86,8 +86,9 @@ rebuilding the day from memory.
 **+** One hackathon finale last year had 1,360 teams and over 1,300 mentors, at 60 centres. Today is the example:
 every mentor in this hall meets team after team.
 
-**4. Market.** The first market is India's 16 lakh teachers in higher education, who review 4.3 crore students
-at 45,000 colleges. One national hackathon alone had 68,766 student teams.
+**4. Market.** A teacher who does research told me this is exactly what happens at research expos: many
+conversations in a day, and afterwards no record of who said what. The first market is India's 16 lakh teachers
+in higher education, who review 4.3 crore students at 45,000 colleges. One national hackathon alone had 68,766 student teams.
 **+** And India already keeps voice records: over 1.35 lakh gram panchayats have used SabhaSaar for meeting
 minutes, and over 6,000 courtrooms in 11 states use Adalat AI. 14% of Wispr Flow's installs are from India. Those
 serve one institution each. Everyday in-person conversations have no record yet.
