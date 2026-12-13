@@ -30,8 +30,7 @@ Two answers to have ready, word for word:
 day I want to ask, **"Who said this?"**, and hear, **"Ravi did."**
 
 **2. Our user.** The person who meets many people in one day. First, the mentor, judge or teacher who reviews
-student projects. Then the speaker at a seminar, and the person at a stall in a research expo. Not someone on a
-video call: tools for that already exist.
+student projects. Then the speaker at a seminar, and the person at a stall in a research expo.
 
 **3. The pain.** It happens on every review day, at every seminar, at every expo. A name is said once, out loud,
 and then it is gone. It costs feedback written for the wrong person, promises nobody follows up, and an evening
@@ -78,8 +77,7 @@ day I want to ask, "Who said this?", and hear, "Ravi did."
 **2. Our user.** The person who meets many people in one day. First, the mentor, judge or teacher who reviews
 student projects. Then the speaker at a seminar, and the person at a stall in a research expo.
 **+** What they share: every conversation is in person, with someone they have just met; each name is said
-once; their eyes and hands are busy; and the talk is in Hindi, Telugu and English at once. Not someone on a
-video call: tools for that already exist.
+once; their eyes and hands are busy; and the talk is in Hindi, Telugu and English at once.
 
 **3. The pain.** It happens on every review day, at every seminar, at every expo. A name is said once, out loud,
 and then it is gone. It costs feedback written for the wrong person, promises nobody follows up, and an evening
