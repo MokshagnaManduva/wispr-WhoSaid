@@ -8,8 +8,9 @@ sources slide (S). **[check]** marks a fact I could not verify in the repo.
 
 **1. Who is your first user, and who pays?**
 The first user is someone who meets many people in one day: a mentor, judge or teacher going round student
-project teams, hearing each name once. The first payer we would test is the organiser: a college, an event, an
-incubator. Free for one person, a fee for the organiser. That is a plan, not something tested. One teacher who does
+project teams, hearing each name once. It is subscription based: a free tier for one person, paid tiers for
+heavier use, and packages for institutions (a college, an event, an incubator). The prices are not set, and none
+of this is tested yet. One teacher who does
 research has described the problem to me from their own research expos; I have not done structured interviews
 with mentors or organisers yet.
 

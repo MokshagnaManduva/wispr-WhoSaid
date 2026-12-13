@@ -110,7 +110,8 @@ voice only after "I agree", and works with the Wi-Fi off.
 colleges and 30 events. If 30% try it and 40% of those stay, that is about 1,000 regular users.
 **+** The numbers come from public figures: a college has about 27 teachers and about 40 project teams a year,
 and a hackathon centre has about 22 mentors and 23 teams. A hundred colleges is one in 450. By year three the
-goal is 16,000 regular users at 2,000 colleges. One person uses it free; the college or the event pays.
+goal is 16,000 regular users at 2,000 colleges. It is a subscription: a free tier, paid tiers, and packages for
+institutions.
 
 **8. How it works.** The part that has to be trusted is ours: finding speech, voiceprints, telling voices apart
 and naming them all run on our own computer, with no internet. Sarvam writes the words and Claude writes the
