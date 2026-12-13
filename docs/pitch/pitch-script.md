@@ -37,9 +37,9 @@ video call: tools for that already exist.
 and then it is gone. It costs feedback written for the wrong person, promises nobody follows up, and an evening
 rebuilding the day from memory. Today is the example: every mentor in this hall meets team after team.
 
-**4. Evidence and market.** On one hour of a real public hearing, WhoSaid named eight people from their own
-words. It was tuned on 30 real Hindi and Telugu conversations. That is evidence it works; I have no evidence from
-users yet, and today's demo with you is its first real use. The first market is India's 16 lakh teachers in higher education, who review 4.3 crore students.
+**4. Market.** The first market is India's 16 lakh teachers in higher education, who review 4.3 crore students.
+One national hackathon alone had 68,766 student teams. And India already keeps voice records: over 1.35 lakh
+gram panchayats use SabhaSaar, and over 6,000 courtrooms use Adalat AI. Everyday conversations are still open.
 
 **5. Today and competitors.** Today people use memory, notes or a recorder, which gives one long file with no
 names. Wispr's Notetaker, Teams and Fireflies are built for calls. **Meeting tools take names from a call and a
@@ -49,9 +49,9 @@ calendar. A day in person has neither.**
 answer in the person's own voice. Voice, because the day is already spoken and your eyes are on the person. It
 is hard to copy because every share reaches the people you met, saved voices build up, and it never guesses.
 
-**7. Adoption.** A realistic first year: we reach about a thousand mentors and teachers at 20 colleges and 20
-events. If 30% try it and 40% of those stay, that is **about 120 regular users**. By year three the goal is
-16,000, one percent of India's higher-education teachers.
+**7. Adoption.** A realistic first year: we reach about 8,000 people, the teachers and student team leads at 100
+colleges and 30 events. If 30% try it and 40% of those stay, that is **about 1,000 regular users**. By year three
+the goal is 16,000, at 2,000 colleges.
 
 **8. How it works.** The part that has to be trusted is ours: finding speech, voiceprints, telling voices apart
 and naming them all run on our own computer. Sarvam writes the words and Claude writes the summary. When they
@@ -86,12 +86,11 @@ rebuilding the day from memory.
 **+** One hackathon finale last year had 1,360 teams and over 1,300 mentors, at 60 centres. Today is the example:
 every mentor in this hall meets team after team.
 
-**4. Evidence and market.** On one hour of a real public hearing, WhoSaid named eight people from their own
-words. It was tuned on 30 real Hindi and Telugu conversations, and it gives the wrong name to 2.9% of speech in
-a quiet room. That is evidence it works; I have no evidence from users yet, and today's demo with you is its
-first real use.
-**+** The first market is India's 16 lakh teachers in higher education, who review 4.3 crore students at 45,000
-colleges. One national hackathon alone had 68,766 student teams.
+**4. Market.** The first market is India's 16 lakh teachers in higher education, who review 4.3 crore students
+at 45,000 colleges. One national hackathon alone had 68,766 student teams.
+**+** And India already keeps voice records: over 1.35 lakh gram panchayats have used SabhaSaar for meeting
+minutes, and over 6,000 courtrooms in 11 states use Adalat AI. 14% of Wispr Flow's installs are from India. Those
+serve one institution each. Everyday in-person conversations have no record yet.
 
 **5. Today and competitors.** Today people use memory, notes or a recorder, which gives one long file with no
 names. Wispr's Notetaker, Teams and Fireflies are built for calls.
@@ -104,11 +103,11 @@ answer in the person's own voice. Voice, because the day is already spoken and y
 every saved voice and past conversation makes the next one better. Trust: it asks "Priya?" when unsure, saves a
 voice only after "I agree", and works with the Wi-Fi off.
 
-**7. Adoption.** A realistic first year: we reach about a thousand mentors and teachers at 20 colleges and 20
-events. If 30% try it and 40% of those stay, that is about 120 regular users.
-**+** The numbers come from public figures: about 27 teachers per college and about 22 mentors per hackathon
-centre. By year three the goal is 16,000 regular users, one percent of India's higher-education teachers. One
-person uses it free; the organiser pays.
+**7. Adoption.** A realistic first year: we reach about 8,000 people, the teachers and student team leads at 100
+colleges and 30 events. If 30% try it and 40% of those stay, that is about 1,000 regular users.
+**+** The numbers come from public figures: a college has about 27 teachers and about 40 project teams a year,
+and a hackathon centre has about 22 mentors and 23 teams. A hundred colleges is one in 450. By year three the
+goal is 16,000 regular users at 2,000 colleges. One person uses it free; the college or the event pays.
 
 **8. How it works.** The part that has to be trusted is ours: finding speech, voiceprints, telling voices apart
 and naming them all run on our own computer, with no internet. Sarvam writes the words and Claude writes the
