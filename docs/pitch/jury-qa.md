@@ -7,60 +7,69 @@ sources slide (S). **[check]** marks a fact I could not verify in the repo.
 ## 1. Problem and market
 
 **1. Who is your first user, and who pays?**
-The first user is a family at a doctor's visit; the first payer we would test is the organiser of a group: a
-clinic, a contractor, a housing society, a self-help group federation. Free for the family, a monthly fee for the
-organiser. That is a plan for the pilot, not something tested.
+The first user is someone who meets many people in one day: a mentor, judge or teacher going round student
+project teams, hearing each name once. The first payer we would test is the organiser: a college, an event, an
+incubator. Free for one person, a fee for the organiser. That is a plan, not something tested, and we have not
+interviewed mentors or organisers yet.
 
 **2. "Any conversation" is too broad. What do you launch with?**
-The product is general, the launch is not: clinic visits first, because forgetting there is measured. People
-forget 40 to 80% of what a doctor says at once (Kessels 2003), and only 40% of 380 Kolkata outpatients understood
-their dose frequency (S). The pilot adds a college and a building site.
+The product is general, the launch is not: student project reviews first, because that is where we already are.
+The first step is one college's project reviews, and one expo day. Today is the example: the Smart India Hackathon
+2025 finale alone had 1,360 teams and over 1,300 mentors at 60 centres (S). How much a mentor forgets by evening
+is not measured; we have no number for it.
 
 **3. How big is the market really?**
-I don't claim a TAM. The counts: about 4.3 billion doctor consultations in FY2021 (Praxis estimate), 31.89 crore
-e-Shram registrations, 94.4 lakh self-help groups (S). The only market-size number on the deck is a vendor
-estimate, $366M in 2025 to $954M in 2030 for Indian speech recognition (MarketsandMarkets), shown as that.
+I don't claim a TAM. The counts: 15.98 lakh teachers and 4.33 crore students in higher education, at 45,473
+colleges (AISHE 2021-22); 68,766 student teams entered the Smart India Hackathon 2025; later, 94.4 lakh self-help
+groups (S). Seminars and expos are not counted: we found no figure we would trust. The only market-size number on
+the deck is a vendor estimate, $366M in 2025 to $954M in 2030 for Indian speech recognition (MarketsandMarkets),
+shown as that.
 
 **4. Do people even want their conversations recorded?**
-Not measured yet; that is what the pilot's habit goal tests: 40% record a second conversation within two weeks.
-Spoken records do get adopted when there is a reason: SabhaSaar is used by 1,11,486 gram panchayats (PIB, Jan 2026).
+Not measured yet; that is what the first step tests. The goal: 40% of the people who try it record again within
+two weeks. Spoken records do get adopted when there is a reason: SabhaSaar is used by 1,11,486 gram panchayats
+(PIB, Jan 2026).
 
 **5. Why voice, and not a better notes app?**
-Because the conversation is already spoken and one in five people aged 7+ can't read (literacy 80.9%, PLFS
-2023-24). Voice is the input, the way to name people, the way to ask, and the proof: every answer plays the
+Because the day is already spoken, and a mentor's eyes are on the team, not a keyboard. Names are said out loud
+once anyway. Voice is the input, the way to name people, the way to ask, and the proof: every answer plays the
 person's own voice.
 
 ## 2. Competitive edge and adoption
 
 **6. Wispr already has a Notetaker. Why this?**
-Wispr's Notetaker is built for someone at a laptop who reads the notes afterwards; WhoSaid is built for the room
-around one phone, in mixed Indian languages, where some people can't read, so naming, asking and hearing the
-answer all happen by voice.
+Wispr's Notetaker takes names from the calendar, your dictionary and names said aloud, on Mac and Windows, and
+Telugu is not in its 21 languages (S). It keeps no voiceprints, by design, so a team you met last week is new
+again. WhoSaid does both, a name said once and a saved voice, in person, in mixed Indian languages, with the Wi-Fi
+off, and naming, asking and hearing the answer all happen by voice.
 
 **7. Why store voiceprints when Wispr chose not to?**
-Wispr can skip voiceprints because its user has a calendar and can type a name; the people we build for often
-have neither, so remembering a voice, only after that person says "I agree" and deletable any time, is what gives
-them a named record with nothing to set up. We keep 192 numbers per print, never the audio (README).
+Wispr can skip voiceprints because its user has a calendar invite and a keyboard to type a name; a mentor on
+review day has neither, with no invite per team and eyes on the students. Remembering a voice, only after that
+person says "I agree" and deletable any time, is what names them next time with nothing to set up, and lets "Tell
+me who this is" recap who they are and what you talked about. We keep 192 numbers per print, never the audio
+(README).
 
 **8. Teams Rooms already has enrolled voiceprints. What is left for you?**
 Enrolled voiceprints are not new, and the deck says so. Teams needs Teams Rooms and enterprise licences and
-covers Hindi but not Telugu (S); WhoSaid runs from a phone browser, handles mixed languages, and is usable without
-reading. Our case is reach, price and consent.
+covers Hindi but not Telugu (S); WhoSaid runs in a browser, handles mixed languages, and is run by voice. Our case
+is reach, price and consent.
 
 **9. What stops Google, Otter or Fireflies adding this next quarter?**
 Nothing technical, and I won't pretend there is a moat yet. Today Pixel Recorder labels speakers in US English
 only, Otter's Hindi is "coming soon", Fireflies has mixing in beta (S). What we have is a pipeline measured on
-real Indian rooms and a voice-only flow; the pilot has to prove people come back.
+real Indian rooms and a voice-only flow; the first college and expo day have to show that people come back.
 
-**10. Why a phone web app and not WhatsApp?**
-A WhatsApp bot can't sit in a room and record live; the phone on the table has to. WhatsApp is at both ends
-already: you can upload a WhatsApp voice note, and results go out as WhatsApp text or a voice note. A bot that
-takes voice notes directly is a next step, not built.
+**10. Why a web app and not WhatsApp?**
+A WhatsApp bot can't record a conversation live as it happens; a browser on the device in front of you can.
+WhatsApp is at both ends already: you can upload a WhatsApp voice note, and results go out as WhatsApp text or a
+voice note. A bot that takes voice notes directly is a next step, not built.
 
 **11. How does it spread without marketing?**
-Through the people who weren't in the room: every shared summary carries names on lines and a clip as proof. One
-organiser brings a fixed group of voices, and each saved voice makes the next recording better. Not measured; the
-pilot's second-conversation goal is the signal.
+Through the people you met that day: a team gets its own lines, its promises and the clip as a WhatsApp message
+or voice note, and sees its names on what it said. One organiser brings a college's mentors and teams, and each
+saved voice makes the next recording better. Not measured; the goal for the first step, 40% recording again
+within two weeks, is the signal.
 
 ## 3. Technical depth
 
@@ -105,8 +114,8 @@ model (DL); a model only reads the freely worded rest.
 **18. How does it scale beyond a laptop?**
 One Docker container on CPU: voiceprints cost 0.034 s per second of audio on 4 threads, a 4-minute recording has
 voices and names in about 10 to 15 s, and peak memory is about 0.4 GB, or 0.83 GB with on-computer words
-(ARCHITECTURE §8). It processes 2 recordings at once. Accounts, a shared multi-group server and models on the phone
-are not built; there is no load test.
+(ARCHITECTURE §8). It processes 2 recordings at once. Accounts, a shared multi-group server and models that run on
+the user's own device are not built; there is no load test.
 
 **19. What did you build, and what did AI coding tools build?**
 I used AI coding agents to write most of the code. I chose the product and its rules ("a wrong name is worse than
@@ -129,8 +138,8 @@ saved a voice. Now a question never counts, and every hearing of the clip has to
 the test suite. The DPDP Rules were notified in Nov 2025, with the main duties
 from May 2027; the Act asks for notice in English or any of the 22 scheduled languages and withdrawal as easy as
 consent, which suits a voice-first app. Not built yet: encryption at rest, accounts, a spoken notice in each
-language. **[check: the Act's exemption for purely personal or domestic use (s.3(c)(i)) may cover a family, not a
-clinic or contractor]**
+language. **[check: the Act's exemption for purely personal or domestic use (s.3(c)(i)) likely does not cover a
+mentor at work, a college or an event]**
 
 **22. What about recording people who don't know?**
 Today the screen shows recording the whole time, and it is announced aloud only when spoken replies are on. Nobody's
@@ -141,13 +150,15 @@ language, is the next step; a roll call ("I'm Priya, I agree") was set aside for
 No: registering a voice that already matches another saved person at 0.75 or more is refused (DL, 12 Dec). The
 same name can add a sample; a different name can't take over a voice.
 
-**24. What would the pilot cost?**
-Our estimate: 100 users recording 2 hours a week for 4 weeks is 800 hours, about ₹24,000 of Sarvam speech-to-text
-at ₹0.49 a minute (list price, Dec 2026), plus a few hundred rupees of language model, plus one server. Voices,
-names and fallbacks cost nothing per use. **[check: the 2 hours a week is an assumption, and server cost is not priced]**
+**24. What would the first step cost?**
+Our estimate for one college's project reviews and one expo day: if 100 people record 2 hours a week for 4 weeks,
+that is 800 hours, about ₹24,000 of Sarvam speech-to-text at ₹0.49 a minute, about ₹30 per recorded hour (list
+price, Dec 2026), plus a few hundred rupees of language model, plus one server. Voices, names and fallbacks cost
+nothing per use. **[check: the 100 people and 2 hours a week are assumptions, and server cost is not priced]**
 
 **25. What is the biggest thing that doesn't work yet?**
 Crowded rooms: in a hall, saved voices are mostly asked about rather than named, words are rough, and overlap
-marking is off in noise. It also runs on one laptop with no accounts. (Every demo is a real recording; the doctor
-visit is a real GP with a role-playing patient, in English.) **[check: whether you tested on a real phone end to end; CLAUDE.md lists it
-as still to do]**
+marking is off in noise. It also runs on one laptop with no accounts, and naming from a spoken name, built today,
+has only been tried on test conversations. (Every demo is a real recording with real voices; in the English one,
+one speaker is role-playing.) **[check: whether you tested on a real device and microphone end to end; CLAUDE.md
+lists real-device testing as still to do]**

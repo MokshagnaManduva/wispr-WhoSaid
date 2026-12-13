@@ -21,7 +21,7 @@ const SAID = [
   'Demo Friday tak ready hai.',
 ]
 const STAGES = [
-  'One phone on the table hears one sound.',
+  'One microphone hears one sound.',
   'WhoSaid pulls the voices apart.',
   'Then it puts a name on each one.',
 ]
@@ -183,7 +183,7 @@ function Hero({ onDemo, busy }) {
 
         <div className="l-head">
           <LiveType lines={['Know who', 'said what.']} engine={engine} />
-          <p className="l-lede">Put one phone on the table and talk the way you always do. WhoSaid tells up to 12 voices
+          <p className="l-lede">Start recording and talk the way you always do. WhoSaid tells up to 12 voices
             apart, puts a name on every line, and keeps Hindi, Telugu and English exactly as they were spoken.</p>
           <div className="l-cta">
             <a className="l-btn rec" href="#/record"><MicIcon size={20} />Start recording</a>

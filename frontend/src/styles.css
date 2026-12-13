@@ -1198,17 +1198,31 @@ a.conv-row:focus-visible .c-wave { opacity: 1; }
   background: color-mix(in srgb, var(--text) 16%, transparent); opacity: 0; }
 .hover-ring.on { opacity: 1; animation: ring-lap 0.9s cubic-bezier(0.3, 0, 0.2, 1) 1 both; }
 .hover-ring.on::before { animation: ring-rest 0.9s ease 1 both; }
-/* the frame that draws itself: from one point, all the way round, closing where it began, and it stays */
-@property --ring-fill { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
-.hover-ring.draw { background: conic-gradient(from -45deg, color-mix(in srgb, var(--text) 58%, transparent) 0deg var(--ring-fill), transparent var(--ring-fill) 360deg); }
-.hover-ring.draw::before { display: none; }
-.hover-ring.draw.on { animation: ring-draw 0.75s cubic-bezier(0.35, 0, 0.2, 1) 1 both; }
-@keyframes ring-draw { from { --ring-fill: 0deg; } to { --ring-fill: 360deg; } }
 @keyframes ring-lap { 0% { --ring-turn: -60deg; --ring-ink: 85; } 70% { --ring-ink: 85; } 100% { --ring-turn: 300deg; --ring-ink: 0; } }
 @keyframes ring-rest { 0%, 55% { opacity: 0; } 100% { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) {
-  .hover-ring.on, .hover-ring.draw.on { animation: none; background: color-mix(in srgb, var(--text) 30%, transparent); }
+  .hover-ring.on { animation: none; background: color-mix(in srgb, var(--text) 30%, transparent); }
   .hover-ring.on::before { animation: none; }
   .conv-table[data-sort] .conv-row, .search:focus-within svg, .mainnav .nav-search:hover svg { animation: none; }
   .search, .search svg, .sort-bars i { transition: none; }
 }
+
+/* ---- Conversations: every conversation as a card, row after row (13 Dec) ---- */
+/* roomier (asked for): three across on a laptop instead of four, more air inside each card and between them */
+.conv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 26px; margin-top: 18px; }
+.conv-grid .conv-card { padding: 26px 26px 24px; gap: 12px; border-radius: 18px; }
+.conv-grid .conv-card .wstrip { height: 44px; margin-bottom: 14px; }
+.conv-grid .conv-card b { font-size: 1.12rem; line-height: 1.3; }
+.conv-grid .conv-card .recent-people { margin-top: 2px; }
+.conv-grid .conv-card > .muted.small:last-child { margin-top: 6px; }
+.pane > .conv-head { margin-top: 22px; }
+/* a long title ends in "…" inside its card, and the wave never runs past the card's edge */
+.conv-grid .conv-card { grid-template-columns: minmax(0, 1fr); overflow: hidden; }
+.conv-grid .conv-card > * { min-width: 0; max-width: 100%; }
+.conv-grid .conv-card .row b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.conv-grid > * { min-width: 0; animation: row-in 0.26s var(--ease-out, ease) backwards; }
+.conv-grid > :nth-child(2) { animation-delay: 0.02s; } .conv-grid > :nth-child(3) { animation-delay: 0.04s; }
+.conv-grid > :nth-child(4) { animation-delay: 0.06s; } .conv-grid > :nth-child(n+5) { animation-delay: 0.08s; }
+.conv-card .badge { flex: none; }
+@media (max-width: 560px) { .conv-grid { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .conv-grid > * { animation: none; } }

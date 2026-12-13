@@ -2,7 +2,7 @@
 
 **Theme: Everyday access for all** · Scaler × Wispr Flow *Build for Bharat*
 
-Put one phone on the table and talk normally, in any mix of Indian languages. WhoSaid separates the voices,
+Start recording and talk normally, for one conversation or a whole day of them, in any mix of Indian languages. WhoSaid separates the voices,
 puts a **real name** on every line, and lets anyone ask questions about the conversation **by voice**, with the
 original audio as proof. Nobody needs to read, type or take notes.
 
@@ -46,9 +46,9 @@ Settings → *What your keys turn on* shows what is on right now.
 **Install it as an app:** Settings → *Install WhoSaid* (or the install button in Chrome's address bar). It gets
 its own window and icon with shortcuts to Record, Search and Promises, and its screens open without a connection.
 
-**On a phone:** browsers only allow the microphone (and installing) on `https` addresses or on localhost. To use
-WhoSaid from a phone, give your computer an https address, for example with a tunnel such as
-`cloudflared tunnel --url http://localhost:3000`, open that address on the phone, and set
+**From another device:** browsers only allow the microphone (and installing) on `https` addresses or on localhost. To use
+WhoSaid from another device, give your computer an https address, for example with a tunnel such as
+`cloudflared tunnel --url http://localhost:3000`, open that address on the other device, and set
 `TRUST_PROXY_HEADERS=1` so rate limits apply per visitor. Anyone with the address can reach the app.
 
 **If something's wrong**
@@ -78,7 +78,7 @@ WhoSaid from a phone, give your computer an https address, for example with a tu
    ask a question about all your conversations at once; **Promises** lists who agreed to do what, to tick off.
    **Promises in your calendar**: tell WhoSaid who you are (Settings, "This is me" on your page, or register with
    "This is me" ticked). Promises made by you or to you are marked "You", and each one with a clear date gets
-   **+ Add to calendar** (a prefilled Google Calendar page on Android and desktop, an .ics on iPhone/iPad) with the
+   **+ Add to calendar** (a prefilled Google Calendar page, or an .ics file that Apple's Calendar opens) with the
    original words and a link back to the clip; **Add all my promises** downloads one .ics. No account, and nothing
    is added without a tap. Promises without a clear day ("soon", "every day") stay in the list, never guessed.
    (In the doctor visit demo, open **The doctor** in People and tap **This is me**: "You: write the prescription"

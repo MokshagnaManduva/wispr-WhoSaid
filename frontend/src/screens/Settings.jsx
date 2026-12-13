@@ -31,8 +31,8 @@ function Install() {
           <p className="muted">Put WhoSaid on your home screen or dock, in its own window, with shortcuts to Record,
             Search and Promises. Its screens open even without a connection; conversations stay on this server.</p>
           {offer ? <button className="btn primary" onClick={install}>Install WhoSaid</button> : (
-            <p className="small muted">In Chrome or Edge, use the install button in the address bar. On an iPhone, open
-              it in Safari and choose Share, then Add to Home Screen. A phone needs the app on an https address
+            <p className="small muted">In Chrome or Edge, use the install button in the address bar. In Safari, choose
+              Share, then Add to Dock. Another device needs the app on an https address
               (see the README).</p>
           )}
         </>
@@ -198,7 +198,7 @@ export default function Settings({ status }) {
           <li>A voice is saved only after that person says “I agree”. Naming someone without it keeps just the name.</li>
           <li>Delete any person or conversation at any time. Deleting a person erases their voice from every conversation.</li>
           <li>Promises reach your calendar only when you tap Add to calendar: it opens Google Calendar with the event filled in,
-            or an .ics file for your phone's Calendar. WhoSaid has no access to your calendar.</li>
+            or an .ics file for your Calendar app. WhoSaid has no access to your calendar.</li>
           <li>Voice separation runs on this server. Audio goes to Sarvam AI only for transcription, and only when a key is set.
             Spoken replies send the reply text (not your audio) to Sarvam.</li>
           <li>Voice commands, and the live captions while recording, are recognised by your browser. Chrome does

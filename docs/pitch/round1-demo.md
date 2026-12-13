@@ -13,9 +13,9 @@ misbehaves, the old path still works: it asks "Who is this?" and the person says
 ## Before mentors arrive (15 minutes)
 
 The word said first is now **"Note"** ("Note, start", "Note, stop"), changed on 13 Dec because recognisers write it
-more reliably than the app's name (`docs/benchmark.md`, "The starting word"). "WhoSaid, start" still works, so the
-deck and the landing video are not wrong. It was tried with synthesised voices only: say it once through the real
-microphone before mentors arrive.
+more reliably than the app's name (`docs/benchmark.md`, "The starting word"). The deck says "Note" too.
+"WhoSaid, start" still works, so the landing video is not wrong. It was tried with synthesised voices only: say it
+once through the real microphone before mentors arrive.
 
 0. **Sarvam credit.** The key ran out of credit on the night of 12 Dec (every call answered "no credits"). Top it
    up at dashboard.sarvam.ai (Billing) before anything else, then open Home: if a note says "Sarvam is not
@@ -49,25 +49,25 @@ microphone before mentors arrive.
 
 | Time | Do / say | Mentor should notice | Quote |
 |---|---|---|---|
-| 0:00-0:20 **User fit** | "Some people meet a lot of people in one day: a mentor going through everyone's project, someone running a seminar, an interviewer, a site supervisor. You ask 'What's your name?', they say 'Ravi', and they start talking. By evening you want to ask 'Who said this?' and hear 'Ravi did'. You're that person today: a new team every few minutes." | A pain the mentor has right now, and why it has to be voice: names are already said out loud, so the app only has to listen. | "Who said this?" "Ravi did." |
+| 0:00-0:20 **User fit** | "Some people meet a lot of people in one day: a mentor going through everyone's project, someone running a seminar or a workshop, a stall at a research expo. You ask 'What's your name?', they say 'Ravi', and they start talking. By evening you want to ask 'Who said this?' and hear 'Ravi did'. You're that person today: a new team every few minutes." | A pain the mentor has right now, and why it has to be voice: names are already said out loud, so the app only has to listen. | "Who said this?" "Ravi did." |
 | 0:20-1:15 **Voice-first** | Say **"Note, start"**. Ask the mentor **"What's your name?"** and let them answer ("Ankit", or "My name is Ankit"). Talk 20-30 s, mixing languages, and make a promise: "Main Monday ko report bhej dunga." Say **"Note, stop"**. **(confirm in the morning)** **(new today: confirm before mentors arrive)** | The mentor's name is already on their lines, with no naming step: it heard them say it. They show up in People, name only. Their voice is saved only if they say "I agree"; silence keeps only the name. **(new today: confirm before mentors arrive)** If they are not named automatically, it plays the mentor's clip and asks "Who is this?"; the mentor says "This is Ankit" (or "Ye Ankit hai"), it spells it back and asks "Save Ankit's voice? Ankit, say I agree". **(confirm in the morning)** | You said your name once, the way you always do; no typing anywhere. |
 | 1:15-1:45 **Ask** | Tap the mic (or "Note, ...") and ask **"What did I promise, and when?"** **(confirm in the morning)** | The answer; press **Play the original** and it goes to the line and plays the person's own voice. The Promises card shows the promise with a date and *+ Add to calendar*. | Every answer comes with the original audio. |
 | 1:45-2:20 **Build depth** | Open **How this was worked out** under the cards. | Voiceprints found, room level against the 14 dB noisy mark, each voice's match score against the 0.75 and 0.65 bars, seconds per step, what ran on this computer. | Six voiceprint models benchmarked; wrong name on 2.9% of speech in a quiet room, 7.8% in a simulated hall. |
 | 2:20-3:00 **Wi-Fi off** | "Now I turn the Wi-Fi off and do it again." Tap **Start recording** (tap, don't rely on the wake word), talk 15 s, stop. | Voices and names as before. A note: "These words were written on this computer, without the internet." Press English, then Summarise: both made on the laptop and marked. The panel says what ran where. | A fake Sarvam fails 9 ways in our tests; words still arrive in 4 to 15 s. |
 
-Do the Wi-Fi-off moment on the laptop's own microphone: a phone reaches the laptop over the network, so it stops
-working when the Wi-Fi does. **Turn the Wi-Fi back on** straight after.
+Do the Wi-Fi-off moment on the laptop's own microphone: another device reaches the laptop over the network, so it
+stops working when the Wi-Fi does. **Turn the Wi-Fi back on** straight after.
 
 ## Hand it over
 
-Give the mentor the laptop and say: "This is one of the conversations it handles, a doctor visit with real
-voices. Ask it anything about it, by voice, in any language."
-Open the doctor visit demo first (Start demo again). Good questions: "How many tablets can she take?", "Which
-medicines did the doctor suggest?", "When should she come back?", "Doctor ne kya bola?". Then: "Name Speaker 1
-by voice": they press *Name 1 new voice* and answer "Who is this?". Only if there is time: for clinic
-conversations there is also a visit report (button under the cards) that lists the medicines, the advice and the
-follow-up as a plain report (each item was checked against the words before it is shown). **(confirm in the
-morning)** After each mentor: Start demo again, delete their recording, Wi-Fi on.
+Give the mentor the laptop and say: "This is the conversation we just had. Ask it anything about it, by voice,
+in any language."
+Good questions: "Who promised what?", "What did Ankit say?", "Ankit ne kya bola?". If they were named, turn on **Tell me
+who this is** (the switch on the recording screen, or Settings), start a new recording and let them say their
+name: it shows and says who they are and what you talked about. **(new today: confirm before mentors arrive)** Only if there is time, one more example: a bundled
+demo (Start demo again), for instance the short English doctor visit, which has a voice already registered.
+"Name Speaker 1 by voice": they press *Name 1 new voice* and answer "Who is this?". **(confirm in the morning)**
+After each mentor: Start demo again, delete their recording, Wi-Fi on.
 
 ## If a step fails
 

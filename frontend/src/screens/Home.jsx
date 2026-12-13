@@ -130,7 +130,7 @@ export default function Home({ status, onDemo }) {
       {unsent.length > 0 && (
         <section className="pane unsent-pane" aria-label="Recordings not sent yet">
           <h2>Not sent yet</h2>
-          <p className="muted small">These are kept only on this phone until WhoSaid has them.</p>
+          <p className="muted small">These are kept only on this device until WhoSaid has them.</p>
           {unsent.map((u) => (
             <div key={u.id} className="row spread unsent-row">
               <span className="grow"><b>{u.title}</b>{' '}
@@ -209,27 +209,30 @@ export default function Home({ status, onDemo }) {
         {recs.length === 0 && <p className="muted empty">Nothing yet. Record a conversation, or open a sample above.</p>}
         {recs.length > 0 && shown.length === 0 && <p className="muted empty">No conversation matches “{query}”.</p>}
         {listed.length > 0 && (
-          <div className="conv-table" role="list" aria-label={q ? 'Conversations found' : 'All conversations'} data-sort={order} key={order}>
+          <>
             {!q && <h2 className="conv-head">All conversations</h2>}
-            {listed.map((r) => {
-              const [label, tone] = state(r)
-              return (
-                <a key={r.id} role="listitem" className="conv-row"
-                  href={r.status === 'processing' ? `#/processing/${r.id}` : `#/results/${r.id}`}>
-                  <span className="c-title"><b>{r.title}</b>{r.is_demo ? <span className="badge">demo</span> : null}</span>
-                  <span className="c-wave"><WaveStrip seed={`${r.id}${r.title}`} colors={r.colors?.length ? r.colors : [0]} bars={28} /></span>
-                  <span className="c-people">
-                    {r.speakers.length > 0 && <AvatarStack names={r.speakers} colors={r.colors} size={24} />}
-                    <span className="muted small ellipsis">{r.speakers.join(', ')}</span>
-                  </span>
-                  <span className="c-len muted">{howLong(r.duration)}</span>
-                  <span className="c-date muted">{whenSaid(r.created_at)}</span>
-                  <span className="c-status">{r.status !== 'ready' && <span className={`status ${tone}`}>{label}</span>}</span>
-                  <span className="c-go muted"><Icon name="chev" size={16} /></span>
-                </a>
-              )
-            })}
-          </div>
+            {/* Every conversation as a card, left to right and on to the next row, in the chosen order (13 Dec,
+                asked for; it was a list of rows). */}
+            <div className="conv-grid" role="list" aria-label={q ? 'Conversations found' : 'All conversations'} data-sort={order} key={order}>
+              {listed.map((r) => {
+                const [label, tone] = state(r)
+                return (
+                  <a key={r.id} role="listitem" className="demo-card recent-card conv-card"
+                    href={r.status === 'processing' ? `#/processing/${r.id}` : `#/results/${r.id}`}>
+                    <WaveStrip seed={`${r.id}${r.title}`} colors={r.colors?.length ? r.colors : [0]} />
+                    <span className="row spread"><b className="ellipsis">{r.title}</b>
+                      {r.status !== 'ready' ? <span className={`status ${tone}`}>{label}</span>
+                        : r.is_demo ? <span className="badge">demo</span> : null}</span>
+                    <span className="recent-people">
+                      {r.speakers.length > 0 && <AvatarStack names={r.speakers} colors={r.colors} size={24} />}
+                      <span className="muted small ellipsis">{r.speakers.length ? r.speakers.join(', ') : 'No voices yet'}</span>
+                    </span>
+                    <span className="muted small">{whenSaid(r.created_at)} · {howLong(r.duration)}</span>
+                  </a>
+                )
+              })}
+            </div>
+          </>
         )}
       </section>
     </div>

@@ -30,7 +30,7 @@ def process(rec_id: int, demo_lines: list[dict] | None = None) -> dict[str, int]
         t_voices = time.monotonic()
         db.execute("UPDATE recordings SET snr_db = ?, noisy = ? WHERE id = ?", d.snr_db, int(d.noisy), rec_id)
         if not d.turns:
-            set_stage(rec_id, "", "error", "I couldn't hear anyone speaking. Move the phone closer and try again.")
+            set_stage(rec_id, "", "error", "I couldn't hear anyone speaking. Come a little closer and try again.")
             return {}
 
         set_stage(rec_id, "Matching voices you've registered")

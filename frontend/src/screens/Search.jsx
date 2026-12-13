@@ -40,7 +40,7 @@ export default function Search() {
         {busy && <span className="small shimmer">Searching…</span>}
       </label>
 
-      <AskAll voice title="Ask about all your conversations" placeholder="Who promised to book the test?"
+      <AskAll voice title="Ask about all your conversations" placeholder="Who promised to send the report?"
         hint="Ask by voice or type, in any language. The answer names who said it and plays the clip." />
 
       {error && <div className="error">{error}</div>}

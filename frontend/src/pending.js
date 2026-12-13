@@ -79,7 +79,7 @@ export async function loadPending(id) {
   const t = db.transaction(['sessions', 'chunks'])
   const meta = await done(t.objectStore('sessions').get(id))
   const chunks = await done(t.objectStore('chunks').index('session').getAll(id)) // in the order they were added
-  if (!meta || !chunks.length) throw new Error('That recording is no longer on this phone.')
+  if (!meta || !chunks.length) throw new Error('That recording is no longer on this device.')
   return new Blob(chunks.map((c) => c.buf), { type: meta.mime || 'audio/webm' })
 }
 

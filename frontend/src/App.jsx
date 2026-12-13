@@ -100,11 +100,11 @@ const HINTS = {
   new: 'Say "start" to record now, or "go home" to go back.',
   record: 'Say "Note, stop" or tap Stop when you\'re done.',
   name: 'Answer "This is Ramesh", "Ye Ramesh hai" or "Idi Ramesh". Say "skip" if unsure.',
-  results: 'Ask a question, like "Who will book the test?", or say "help" for what else works here.',
+  results: 'Ask a question, like "Who said the demo was ready?", or say "help" for what else works here.',
   people: 'Say "add a person" to register a voice.',
   settings: 'Say "go home", "people" or "promises".',
   person: 'Ask about this person, like "What did they say about the test?"',
-  search: 'Ask anything about your conversations, like "Who promised to book the test?"',
+  search: 'Ask anything about your conversations, like "Who promised to send the report?"',
   tasks: 'Ask about your conversations, or say "go home".',
   processing: 'Working on it. I will tell you what I found.',
 }

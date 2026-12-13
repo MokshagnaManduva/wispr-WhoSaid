@@ -1,11 +1,12 @@
-// One ring for everything that can be pressed inside the app (13 Dec, asked for): on hover, a thin line starts at
-// one point of the element's outer edge, grows all the way round and closes on itself, so the frame draws itself
-// and stays while the pointer is there. (The tabs of the top bar keep the first version: a short arc, one lap.) It is one element that is moved over
+// One ring for everything that can be pressed inside the app (13 Dec, asked for): on hover, a thin arc runs once
+// around the outer edge of the element and leaves a faint ring behind. It is one element that is moved over
 // whatever the pointer is on, so buttons, cards and rows need no styles of their own for it (many of them already
 // use their ::before and ::after for other things), and the effect is the same everywhere.
 // Not on touch screens (hover would stick), not on the front page, and with "reduce motion" the ring appears
 // without the lap.
-const TARGETS = 'a[href], button, select, [role="button"], label.search, label.sort-by, summary'
+// 13 Dec, later the same day (asked for): only the tabs of the top bar. Cards, rows, buttons and the rest are
+// back to the hover they had before any moving line (a card lifts, a row takes a tint, an arrow slides in).
+const TARGETS = '.mainnav a[href]'
 const SKIP = '.landing, .l-root, .hover-ring-off, .voicebar .mic, .toggle'
 
 export function installHoverRing() {
@@ -33,9 +34,6 @@ export function installHoverRing() {
     if (el === on) return
     on = el
     place()
-    // Everywhere but the tabs of the top bar, the line starts at one point, grows all the way round and closes
-    // on itself: the frame draws itself and stays. The tabs keep the short arc that runs one lap.
-    ring.classList.toggle('draw', !el.closest('.mainnav'))
     ring.classList.remove('on')
     void ring.offsetWidth // start the lap again for the new element
     ring.classList.add('on')
