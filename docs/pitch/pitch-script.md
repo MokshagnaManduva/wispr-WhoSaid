@@ -47,7 +47,8 @@ calendar. A day in person has neither.**
 
 **6. Why switch, why voice.** A name on every voice with nothing to set up, the whole day you can ask, and every
 answer in the person's own voice. Voice, because the day is already spoken and your eyes are on the person. It
-is hard to copy because every share reaches the people you met, saved voices build up, and it never guesses.
+is hard to copy because every conversation can be shared in many forms with the people you met, saved voices
+build up, and it never guesses.
 
 **7. Adoption.** A realistic first year: we reach about 8,000 people, the teachers and student team leads at 100
 colleges and 30 events. If 30% try it and 40% of those stay, that is **about 1,000 regular users**. By year three
@@ -100,7 +101,8 @@ in Hindi but not Telugu. Meeting tools take names from a call and a calendar. A 
 
 **6. Why switch, why voice.** A name on every voice with nothing to set up, the whole day you can ask, and every
 answer in the person's own voice. Voice, because the day is already spoken and your eyes are on the person.
-**+** It is hard to copy for three reasons. Distribution: every team you met gets its lines on WhatsApp. Data:
+**+** It is hard to copy for three reasons. Distribution: one conversation goes out as a WhatsApp message, a voice note, a proof clip, minutes or a calendar
+entry, and every share shows it to someone new. Data:
 every saved voice and past conversation makes the next one better. Trust: it asks "Priya?" when unsure, saves a
 voice only after "I agree", and works with the Wi-Fi off.
 
