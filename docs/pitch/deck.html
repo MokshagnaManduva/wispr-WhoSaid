@@ -96,6 +96,7 @@
   .roomy .stats6 .stat span { font-size: 19px; }
   .roomy .flow > div { padding: 16px 18px; }
   .roomy .small { font-size: 19px; }
+  .kicker .pt { color: #09090b; }
 </style>
 </head>
 <body>
@@ -115,7 +116,7 @@
 
 <!-- 2. Who the user is -->
 <section class="slide roomy">
-  <p class="kicker">Problem and market opportunity</p>
+  <p class="kicker">Problem and market opportunity · <span class="pt">Who exactly your user is</span></p>
   <h1>Our user: the person who meets many people in one day.</h1>
   <div class="grid g3" style="margin-bottom:18px">
     <div class="card dark"><h2>First: the mentor, judge or teacher</h2><p style="margin:0">Reviews student projects team after team: reviews, vivas, hackathons, project expos.</p></div>
@@ -130,7 +131,7 @@
 
 <!-- 3. The pain -->
 <section class="slide roomy">
-  <p class="kicker">Problem and market opportunity</p>
+  <p class="kicker">Problem and market opportunity · <span class="pt">The specific pain point: how often it happens and what it costs them</span></p>
   <h1>The pain: by evening, nobody can say who said what.</h1>
   <div class="grid g2" style="gap:18px; margin-bottom:16px">
     <div class="card fill">
@@ -157,11 +158,11 @@
 
 <!-- 4. Market size -->
 <section class="slide roomy">
-  <p class="kicker">Problem and market opportunity</p>
+  <p class="kicker">Problem and market opportunity · <span class="pt">How big the market is · Evidence from real users</span></p>
   <h1>How big the market is, and why now.</h1>
   <div class="grid g2" style="gap:18px">
     <div>
-      <h2>Market size</h2>
+      <h2>How big the market is</h2>
       <div class="stats6">
         <div class="card dark stat"><b>15.98 lakh</b><span>teachers in higher education: our first market</span></div>
         <div class="card stat"><b>4.33 crore</b><span>students they teach and review, at 45,473 colleges</span></div>
@@ -179,12 +180,13 @@
       </div>
     </div>
   </div>
+  <div class="card fill" style="margin-top:16px"><b>Evidence from real users, not only desk research.</b> Real recordings so far, not interviews: in one hour of a real public hearing, eight people each said their name once, and WhoSaid named them from it. The first use by real mentors is today’s demo.</div>
   <span class="src">AISHE 2021-22 (Ministry of Education) · Smart India Hackathon 2025 · IAMAI–Kantar 2025 · PIB, 2026 (SabhaSaar: 1,35,956 gram panchayats) · Press reports, 2026 (Adalat AI) · TechCrunch, May 2026 (Wispr Flow)</span><span class="num">4</span>
 </section>
 
 <!-- 5. Today and competitors -->
 <section class="slide">
-  <p class="kicker">Competitive edge and adoption potential</p>
+  <p class="kicker">Competitive edge and adoption potential · <span class="pt">How users solve this problem today, and who your competitors are</span></p>
   <h1>Today: memory, notes, or a recorder. The tools that exist are built for calls.</h1>
   <table class="tight">
     <tr><th>How it is done today</th><th>In person, no call needed</th><th>Indian languages, mixed</th><th>Real names, remembered next time</th><th style="width:150px">Run by voice</th></tr>
@@ -201,11 +203,11 @@
 
 <!-- 6. Why switch, why voice, hard to copy -->
 <section class="slide">
-  <p class="kicker">Competitive edge and adoption potential</p>
+  <p class="kicker">Competitive edge and adoption potential · <span class="pt">Why switch · Why voice · What makes it hard to copy</span></p>
   <h1>Why they would switch, why voice, and why it is hard to copy.</h1>
   <div class="grid g2" style="gap:18px; margin-bottom:16px">
     <div class="card">
-      <h2>Why switch</h2>
+      <h2>Why users would switch to us</h2>
       <ul>
         <li>A name on every voice with nothing to set up: no calendar, no typing.</li>
         <li>The whole day can be asked: “Who said the demo was ready?”</li>
@@ -221,7 +223,7 @@
       </ul>
     </div>
   </div>
-  <h2>What makes it hard to copy</h2>
+  <h2>What makes it hard to copy: distribution, data and trust</h2>
   <div class="grid g3">
     <div class="card fill"><h2>Distribution</h2><p style="margin:0">Each team you met gets its own lines and promises on WhatsApp, with the clip. Every share shows the product to new people.</p></div>
     <div class="card fill"><h2>Data</h2><p style="margin:0">Every voice saved with consent, and every past conversation, makes the next one better. A newcomer starts with none of it.</p></div>
@@ -232,7 +234,7 @@
 
 <!-- 7. Adoption estimate -->
 <section class="slide roomy">
-  <p class="kicker">Competitive edge and adoption potential</p>
+  <p class="kicker">Competitive edge and adoption potential · <span class="pt">A realistic estimate of how many users will adopt it</span></p>
   <h1>A realistic estimate: about 1,000 regular users in year one.</h1>
   <div class="flow" style="margin-bottom:18px">
     <div class="own" style="font-size:20px"><b style="font-size:44px">8,000</b>people reached at 100 colleges and 30 hackathon or expo events</div>
@@ -263,7 +265,7 @@
 
 <!-- 8. How it works -->
 <section class="slide">
-  <p class="kicker">Technical depth and relevance</p>
+  <p class="kicker">Technical depth and relevance · <span class="pt">How the product works, and what you built yourselves on top of the APIs</span></p>
   <h1>How it works, and what we built ourselves on top of the APIs.</h1>
   <div class="flow" style="margin-bottom:14px">
     <div class="own"><b>1 Hear</b>Finds speech; rates the room’s noise.</div>
@@ -297,12 +299,12 @@
 
 <!-- 9. By voice, in their language -->
 <section class="slide">
-  <p class="kicker">Technical depth and relevance</p>
+  <p class="kicker">Technical depth and relevance · <span class="pt">The main task by voice · Why voice suits your user · Their language</span></p>
   <h1>The main task by voice, end to end, in the languages people mix.</h1>
   <div class="grid" style="grid-template-columns: 1.3fr 1fr; gap: 20px">
     <div>
       <table class="tight">
-        <tr><th style="width:250px">What is said</th><th>What WhoSaid does</th></tr>
+        <tr><th style="width:250px">The main task by voice, end to end</th><th>What WhoSaid does</th></tr>
         <tr><td>“Note, start”</td><td>Starts recording.</td></tr>
         <tr><td>“What’s your name?” “Ravi.”</td><td>That voice is Ravi from then on. Nobody types anything.</td></tr>
         <tr><td>Someone you met before says their name</td><td>In your ear, one line: who they are and what matters from last time.</td></tr>
@@ -313,10 +315,10 @@
       </table>
     </div>
     <div>
-      <div class="card dark" style="margin-bottom:12px"><h2>Why voice suits this user</h2>
+      <div class="card dark" style="margin-bottom:12px"><h2>Why voice suits our user</h2>
         <p style="margin:0">They are standing, talking and looking at a person. The names they need are being said aloud already. Voice is the only input that does not interrupt the conversation.</p>
       </div>
-      <div class="card fill"><h2>In their language</h2>
+      <div class="card fill"><h2>It works in their language and in Hinglish</h2>
         <ul style="font-size:17px">
           <li>Hindi, Telugu and English, also with no internet.</li>
           <li>Hinglish and Tenglish, mixed mid-sentence, kept exactly as spoken.</li>
@@ -331,10 +333,10 @@
 
 <!-- 10. Risks -->
 <section class="slide">
-  <p class="kicker">Risks and challenges</p>
+  <p class="kicker">Risks and challenges · <span class="pt">The key risks · Your fallback plan for each risk · What you don’t know yet</span></p>
   <h1>The key risks, the fallback for each, and what we don’t know yet.</h1>
   <table class="tight">
-    <tr><th>Risk</th><th>Our fallback</th></tr>
+    <tr><th>The key risks</th><th>Our fallback plan for each risk</th></tr>
     <tr><td>Accuracy: a wrong name on a voice</td><td>An unsure match is asked (“Priya?”), never assumed. A name taken from speech must be in that person’s own line, and one tap undoes it. Every line plays its own audio.</td></tr>
     <tr><td>Accuracy: noisy halls</td><td>A room check switches to a noisy-room rule (wrong names in a simulated hall fell from 35% to 7.8%). Saving a voice in the same room helps most.</td></tr>
     <tr><td>Accuracy: long recordings</td><td>A day is recorded as many short conversations; People, Promises and Ask work across all of them.</td></tr>
