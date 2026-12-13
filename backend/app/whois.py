@@ -15,8 +15,9 @@ wrong or is one it has never been told. Only a saved voice that matches surely c
 voice after a recording); a weaker match says nothing. It is only ever a private reminder, and it speaks only
 about people already known.
 
-The recap is put together from what is stored (the last conversation's summary, or that person's own longest
-lines when there is none, and their open promises): no model is asked, so it answers at once and offline.
+The recap is one short line (see gist): written by the language model once, when the person's conversation is
+worked out, and kept on the person, so nothing has to be waited for when they give their name. With no model it
+is the first point of the summary, or the start of their longest line.
 """
 from __future__ import annotations
 
@@ -27,7 +28,23 @@ import numpy as np
 
 from . import calendar, config, db, intros, memory, nlu, share, voice
 
-MAX_CHARS = 420   # about 25 seconds spoken: a reminder, not a report
+MAX_CHARS = 160   # a few seconds spoken: the gist, said while the other person is still talking
+
+# The gist of a person, written once by the language model when their conversation is worked out (and kept on the
+# person), so that it is ready the moment they give their name. 13 Dec: the first recap read out two long lines of
+# theirs word for word, which is far too much to listen to in the middle of a conversation.
+GIST_TIMEOUT = 6.0
+GIST_SYSTEM = """You help someone who meets many people in a day remember one of them. You get that person's own lines from the last conversation with them, and anything they promised.
+Write ONE spoken reminder of at most 14 words: who they are (their role or what they work on, only if the lines say it) and the single thing that matters most from what they said or promised. It is heard in the middle of a conversation, so shorter is better.
+Plain words, no quotes, no "they discussed" or "the conversation was about". Do not say the person's name: it is spoken just before your line. Never write "you" or "your": speak about the people in the lines. Use only what is in the lines.
+Reply with JSON only: {"gist": "..."}
+Examples:
+{"gist": "School superintendent. Wants faster school internet from the cable company."}
+{"gist": "Built the payments page. Promised it ready by Friday."}"""
+GIST_SCHEMA = {"type": "object", "properties": {"gist": {"type": "string"}}, "required": ["gist"],
+               "additionalProperties": False}
+
+
 
 
 def said_name(text: str, prev: str, known: list[str]) -> str:
@@ -52,38 +69,91 @@ def said_name(text: str, prev: str, known: list[str]) -> str:
     return ""
 
 
-def brief(person_id: int) -> str | None:
-    """A short spoken recap of one person, or None when there is no earlier conversation with them."""
-    p = db.row("SELECT id, name FROM people WHERE id = ?", person_id)
-    seen = db.rows("SELECT sp.id AS sid, r.id AS rec_id, r.title, r.created_at, r.insights FROM speakers sp"
-                   " JOIN recordings r ON r.id = sp.recording_id WHERE sp.person_id = ? AND r.status = 'ready'"
-                   " ORDER BY r.created_at DESC", person_id) if p else []
-    if not seen:
-        return None
-    name, last = p["name"], seen[0]
-    d = calendar.local(last["created_at"])
-    out = [f"{name}.", f"You last spoke on {d.strftime('%A')} {d.day} {d.strftime('%B')}"
-                       + (f", and {len(seen)} times in all." if len(seen) > 1 else ".")]
-    said: list[str] = []
+def _last(person_id: int) -> dict | None:
+    """The person's most recent conversation: {sid, rec_id, created_at, insights}."""
+    return db.row("SELECT sp.id AS sid, r.id AS rec_id, r.created_at, r.insights FROM speakers sp"
+                  " JOIN recordings r ON r.id = sp.recording_id WHERE sp.person_id = ? AND r.status = 'ready'"
+                  " ORDER BY r.created_at DESC LIMIT 1", person_id)
+
+
+def _promise_line(person_id: int, name: str) -> str:
+    t = next(iter(memory.tasks(done=False, person_id=person_id)), None)
+    if not t:
+        return ""
+    return share._promise(name, share._fill(t["text"], share._labels(t["recording_id"])), t["due"] or "").rstrip(".") + "."
+
+
+def _plain_gist(person_id: int, name: str, last: dict) -> str:
+    """With no language model: the first point the summary gives for them, or the start of their longest line."""
     ins = json.loads(last["insights"]) if last["insights"] else None
     if ins and not ins.get("error"):
         labels = share._labels(last["rec_id"])
         for person in ins.get("people") or []:
-            if person.get("speaker") == f"[S{last['sid']}]":
-                said = [share._fill(pt, labels).rstrip(". ") for pt in (person.get("points") or [])[:2]]
-    if said:
-        out.append(f"{name}: " + ". ".join(said) + ".")
-    else:
-        own = db.rows("SELECT text, translation FROM segments WHERE speaker_id = ? AND text != ''"
-                      " ORDER BY (end - start) DESC LIMIT 2", last["sid"])
-        words = [(ln["translation"] or ln["text"]).strip()[:140] for ln in own]
-        if words:
-            out.append(f"{name} said: " + " ".join(f"“{w}”" for w in words))
-    for t in memory.tasks(done=False, person_id=person_id)[:2]:
-        labels = share._labels(t["recording_id"])
-        out.append(share._promise(name, share._fill(t["text"], labels), t["due"] or "").rstrip(".") + ".")
-    text = " ".join(out)
-    return text if len(text) <= MAX_CHARS else text[:MAX_CHARS].rsplit(" ", 1)[0] + "…"
+            if person.get("speaker") == f"[S{last['sid']}]" and person.get("points"):
+                return share._fill(person["points"][0], labels).rstrip(". ") + "."
+    own = db.row("SELECT text, translation FROM segments WHERE speaker_id = ? AND text != ''"
+                 " ORDER BY (end - start) DESC LIMIT 1", last["sid"])
+    words = ((own["translation"] or own["text"]) if own else "").split()
+    return (" ".join(words[:16]) + ("…" if len(words) > 16 else "")) if words else ""
+
+
+def gist(person_id: int, wait: bool = True) -> str:
+    """One short line about a person, from their last conversation. Kept on the person until they have a newer
+    conversation or a different open promise. `wait` False: only what is already kept ('' if nothing)."""
+    p = db.row("SELECT id, name, gist FROM people WHERE id = ?", person_id)
+    last = _last(person_id) if p else None
+    if not last:
+        return ""
+    promise = _promise_line(person_id, p["name"])
+    kept = json.loads(p["gist"]) if p.get("gist") else None
+    if kept and kept.get("rec_id") == last["rec_id"] and kept.get("promise") == promise and kept.get("text"):
+        return kept["text"]
+    if not wait:
+        return ""
+    text, by = "", "rules"
+    if config.llm_enabled():
+        lines = db.rows("SELECT text, translation FROM segments WHERE speaker_id = ? AND text != '' ORDER BY start",
+                        last["sid"])
+        said = "\n".join(f"- {ln['translation'] or ln['text']}" for ln in lines)[:3500]
+        try:
+            from . import llm
+            r = llm.chat_json(GIST_SYSTEM, f"Their lines:\n{said}\n\nPromised: {promise or 'nothing'}", GIST_SCHEMA,
+                              effort="low", sarvam_max_tokens=200, timeout=GIST_TIMEOUT)
+            text = " ".join(str((r or {}).get("gist") or "").split())
+            by = llm.provider() or "rules"
+        except Exception as e:  # noqa: BLE001 - no internet, no credit: the plain line below
+            intros.log.warning("gist for person %s: the model could not be asked (%s)", person_id, e)
+    if not text or len(text) > MAX_CHARS:
+        text, by = _plain_gist(person_id, p["name"], last), "rules"
+        if promise and len(text) + len(promise) < MAX_CHARS:
+            text = f"{text} {promise}".strip()
+    if text:
+        db.execute("UPDATE people SET gist = ? WHERE id = ?",
+                   json.dumps({"text": text, "rec_id": last["rec_id"], "promise": promise, "by": by}, ensure_ascii=False),
+                   person_id)
+    return text
+
+
+def refresh(rec_id: int) -> int:
+    """Write the gist of everyone named in a recording that has just been worked out, so it is there before they
+    are met again. Returns how many were written."""
+    done = 0
+    for sp in db.rows("SELECT DISTINCT person_id FROM speakers WHERE recording_id = ? AND person_id IS NOT NULL", rec_id):
+        try:
+            done += bool(gist(sp["person_id"]))
+        except Exception:  # noqa: BLE001 - one person's gist must not fail the recording
+            intros.log.exception("gist for person %s failed", sp["person_id"])
+    return done
+
+
+def brief(person_id: int) -> str | None:
+    """What is said about a person when they give their name: the name and one short line. None when there is no
+    earlier conversation with them."""
+    p = db.row("SELECT id, name FROM people WHERE id = ?", person_id)
+    if not p or not _last(person_id):
+        return None
+    line = gist(person_id)
+    return f"{p['name']}. {line}".strip()
 
 
 MIN_VOICE_SECONDS = 2.0   # less sound than this is not checked for voices

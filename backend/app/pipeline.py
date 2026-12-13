@@ -151,6 +151,14 @@ def process(rec_id: int, demo_lines: list[dict] | None = None) -> dict[str, int]
         db.execute("UPDATE recordings SET diag = ? WHERE id = ?", json.dumps(diag), rec_id)
 
         set_stage(rec_id, "", "ready")
+        # After it is ready (nobody waits for this): one short line about each person named in it, kept for the
+        # next time they are met ("Tell me who this is", app/whois.py). Never for a demo.
+        if demo_lines is None:
+            try:
+                from . import whois
+                whois.refresh(rec_id)
+            except Exception:
+                log.exception("gists failed")
         return _letter_map(d, speaker_ids, demo_lines) if demo_lines else {}
     except Exception as e:  # surface any failure to the UI instead of hanging
         log.exception("processing failed")

@@ -1,15 +1,15 @@
 # WhoSaid pitch script (jury round)
 
-Two versions: **3 minutes** (about 450 spoken words) and **5 minutes** (the same, plus the lines marked **+**;
-if you run long, drop the **+** lines on slides 5 and 8). Slide numbers match `WhoSaid-pitch-deck.pdf`. Say it,
-don't read it; the bold lines are worth getting word for word.
+Two versions: **3 minutes** (about 430 spoken words) and **5 minutes** (the same, plus the lines marked **+**).
+Slide numbers match `WhoSaid-pitch-deck.pdf`. Each slide answers one part of the jury's sheet. Say it, don't
+read it; the bold lines are worth getting word for word.
 
 | Jury criterion | Slides | The one line |
 |---|---|---|
-| Problem and market | 2, 3 | After a day of meeting people, nobody can say who said what. |
-| Competitive edge and adoption | 4, 5, 6 | Meeting tools need a call and a calendar. A day in person has neither. |
-| Technical depth | 7, 8 | The part that must be trusted is ours, the whole task works by voice, and every other step has a fallback. |
-| Risks and challenges | 9 | A wrong name is worse than an empty one. Here is what is still open. |
+| Problem and market opportunity | 2, 3, 4 | After a day of meeting people, nobody can say who said what. |
+| Competitive edge and adoption potential | 5, 6, 7 | Meeting tools need a call and a calendar. A day in person has neither. |
+| Technical depth and relevance | 8, 9 | The part that must be trusted is ours, and the whole task works by voice. |
+| Risks and challenges | 10 | A wrong name is worse than an empty one. |
 
 Two answers to have ready, word for word:
 
@@ -29,40 +29,40 @@ Two answers to have ready, word for word:
 "What's your name?" He says "Ravi", and he starts talking. Then the next person, and the next. At the end of the
 day I want to ask, **"Who said this?"**, and hear, **"Ravi did."**
 
-**2. Problem.** A mentor on review day, a seminar, a research expo: names are said once, out loud, and then they
-are gone. By evening nobody can say who promised the fix by Friday. Feedback goes to the wrong person, and
-follow-ups are lost. At one hackathon finale last year there were 1,360 teams and over 1,300 mentors. And today
-is the example: every mentor in this hall meets team after team.
+**2. Our user.** The person who meets many people in one day. First, the mentor, judge or teacher who reviews
+student projects. Then the speaker at a seminar, and the person at a stall in a research expo. Not someone on a
+video call: tools for that already exist.
 
-**3. Market.** Our first user is the mentor, judge or teacher who reviews student projects: India has about 16
-lakh teachers and 4.3 crore students in higher education. Next come the people who run seminars and expos, and
-then anyone whose work is a day of conversations. I have not counted those yet, and the slide says so.
+**3. The pain.** It happens on every review day, at every seminar, at every expo. A name is said once, out loud,
+and then it is gone. It costs feedback written for the wrong person, promises nobody follows up, and an evening
+rebuilding the day from memory. Today is the example: every mentor in this hall meets team after team.
 
-**4. Product.** Press record and talk. WhoSaid tells the voices apart without the internet. **When someone says
-"My name is Ravi", that voice is Ravi: there is no naming step.** If you have met them before, it can tell you
-in your ear who they are and what you talked about. Afterwards, ask out loud, "Who said the demo was ready?" It
-answers, and plays that person saying it.
+**4. Evidence and market.** On one hour of a real public hearing, WhoSaid named eight people from their own
+words. It was tuned on 30 real Hindi and Telugu conversations. Today's demo with you is its first real use. The
+first market is India's 16 lakh teachers in higher education, who review 4.3 crore students.
 
-**5. Edge.** Meeting tools need a call and a calendar. A day in person has neither. Wispr's Notetaker takes
-names said aloud, on a laptop. Teams has saved voices, in offices. **Ours is both together, in person, in mixed
-Indian languages, and it still works with the Wi-Fi off.**
+**5. Today and competitors.** Today people use memory, notes or a recorder, which gives one long file with no
+names. Wispr's Notetaker, Teams and Fireflies are built for calls. **Meeting tools take names from a call and a
+calendar. A day in person has neither.**
 
-**6. Adoption.** It spreads through the people you met: each team gets its own lines and promises on WhatsApp,
-with the clip. Panchayats and courtrooms already keep voice records at scale. Our first step is one college's
-project reviews and one expo day. The goal is that 40% of the people who try it record again within two weeks.
+**6. Why switch, why voice.** A name on every voice with nothing to set up, the whole day you can ask, and every
+answer in the person's own voice. Voice, because the day is already spoken and your eyes are on the person. It
+is hard to copy because every share reaches the people you met, saved voices build up, and it never guesses.
 
-**7 and 8. Technical depth.** The part that has to be trusted is ours: finding speech, voiceprints, grouping,
-overlap and names all run on our own computer. The APIs write the words and the summary, and when they fail, in
-nine ways I tested, the words still come out. The whole task works by voice, in Hindi, Telugu and English mixed.
-In a quiet room it gives the wrong name to 2.9% of speech; in a simulated noisy hall, 7.8%.
+**7. Adoption.** A realistic first year: we reach about a thousand mentors and teachers at 20 colleges and 20
+events. If 30% try it and 40% of those stay, that is **about 120 regular users**. By year three the goal is
+16,000, one percent of India's higher-education teachers.
 
-**9. Risks.** **The rule behind it all: a wrong name is worse than an empty one.** A weak match is asked,
-"Priya?", never assumed. Halls are hard. A voice is saved only after that person says "I agree". Still open:
-there is no single summary of the whole day yet, an hour-long recording is not measured, and I have not
-interviewed users.
+**8. How it works.** The part that has to be trusted is ours: finding speech, voiceprints, telling voices apart
+and naming them all run on our own computer. Sarvam writes the words and Claude writes the summary. When they
+fail, our own computer does it.
 
-**10.** WhoSaid turns "who said that?" into something you can check. Start a recording, ask someone their name,
-and ask it who said what. Then turn the Wi-Fi off and do it again.
+**9. By voice.** "Note, start." "What's your name?" "Ravi." "Note, stop." "Who said the demo was ready?" The
+whole task works by voice, in Hindi, Telugu and English, mixed mid-sentence.
+
+**10. Risks.** **A wrong name is worse than an empty one**, so an unsure match is asked, never assumed. A voice
+is saved only after "I agree". If an API fails, it runs on our own computer. What I don't know yet: whether a
+mentor comes back after the first day, and how it holds up in a loud hall.
 
 ---
 
@@ -74,54 +74,55 @@ Same order; lines marked **+** are the extra ones.
 "What's your name?" He says "Ravi", and he starts talking. Then the next person, and the next. At the end of the
 day I want to ask, "Who said this?", and hear, "Ravi did."
 
-**2. Problem.** A mentor on review day, a seminar, a research expo: names are said once, out loud, and then they
-are gone. By evening nobody can say who promised the fix by Friday. Feedback goes to the wrong person, and
-follow-ups are lost.
-**+** Tools miss it because these conversations are in person, with no call and no calendar invite, in Hindi,
-Telugu and English mixed mid-sentence. A recorder gives one long file with no names in it. At one hackathon
-finale last year there were 1,360 teams and over 1,300 mentors. Today is the example: every mentor in this hall
-meets team after team.
+**2. Our user.** The person who meets many people in one day. First, the mentor, judge or teacher who reviews
+student projects. Then the speaker at a seminar, and the person at a stall in a research expo.
+**+** What they share: every conversation is in person, with someone they have just met; each name is said
+once; their eyes and hands are busy; and the talk is in Hindi, Telugu and English at once. Not someone on a
+video call: tools for that already exist.
 
-**3. Market.** Our first user is the mentor, judge or teacher who reviews student projects: about 16 lakh
-teachers and 4.3 crore students in higher education, at 45,000 colleges. Next come the people who run seminars
-and expos, and then anyone whose work is a day of conversations.
-**+** I have not counted seminars and expos, and the slide says so. 14% of Wispr Flow's installs are from India:
-India already talks to its devices. What is missing is the record of a day of conversations, with names.
+**3. The pain.** It happens on every review day, at every seminar, at every expo. A name is said once, out loud,
+and then it is gone. It costs feedback written for the wrong person, promises nobody follows up, and an evening
+rebuilding the day from memory.
+**+** At one hackathon finale last year, 1,360 teams met over 1,300 mentors. Today is the example: every mentor
+in this hall meets team after team.
 
-**4. Product.** Press record and talk. WhoSaid tells the voices apart without the internet. When someone says
-"My name is Ravi", that voice is Ravi: there is no naming step. A voice saved with "I agree" is recognised the
-next time.
-**+** With "Tell me who this is" switched on, it says in your ear who a person is and what you talked about
-before. Afterwards there is a play button on every line, a summary, and every promise with its owner and date.
-Ask out loud, "Who said the demo was ready?" It answers, and plays that person saying it.
+**4. Evidence and market.** On one hour of a real public hearing, WhoSaid named eight people from their own
+words. It was tuned on 30 real Hindi and Telugu conversations, and it gives the wrong name to 2.9% of speech in
+a quiet room. Today's demo with you is its first real use.
+**+** The first market is India's 16 lakh teachers in higher education, who review 4.3 crore students at 45,000
+colleges. One national hackathon alone had 68,766 student teams.
 
-**5. Edge.** Meeting tools need a call and a calendar. A day in person has neither. Wispr's Notetaker takes
-names said aloud, on a laptop. Teams has saved voices, in offices, in Hindi but not Telugu.
-**+** I read every competitor's own pages. Taking a spoken name is not new, and saved voices are not new. Ours is
-both together, in person, in mixed Indian languages, and it still works with the Wi-Fi off.
+**5. Today and competitors.** Today people use memory, notes or a recorder, which gives one long file with no
+names. Wispr's Notetaker, Teams and Fireflies are built for calls.
+**+** I read each product's own pages. Wispr takes names from the calendar. Teams has saved voices, in offices,
+in Hindi but not Telugu. Meeting tools take names from a call and a calendar. A day in person has neither.
 
-**6. Adoption.** It spreads through the people you met: each team gets its own lines and promises on WhatsApp,
-with the clip. Every voice saved with consent makes the next conversation better.
-**+** Panchayats and courtrooms already keep voice records at scale. Our first step is one college's project
-reviews and one expo day. The goal is that 40% of the people who try it record again within two weeks, and
-about a thousand regular users in a year: hundreds, not lakhs. One person uses it free; the organiser pays.
+**6. Why switch, why voice.** A name on every voice with nothing to set up, the whole day you can ask, and every
+answer in the person's own voice. Voice, because the day is already spoken and your eyes are on the person.
+**+** It is hard to copy for three reasons. Distribution: every team you met gets its lines on WhatsApp. Data:
+every saved voice and past conversation makes the next one better. Trust: it asks "Priya?" when unsure, saves a
+voice only after "I agree", and works with the Wi-Fi off.
 
-**7. Pipeline.** The part that has to be trusted is ours. Finding speech, voiceprints, grouping, overlap and
-names all run on our own computer, with no key and no internet. The APIs write the words and the summary.
-**+** Every one of those steps has a fallback on the same computer. A fake Sarvam fails in nine ways, from no
-credit to dead Wi-Fi, and the words still come out.
+**7. Adoption.** A realistic first year: we reach about a thousand mentors and teachers at 20 colleges and 20
+events. If 30% try it and 40% of those stay, that is about 120 regular users.
+**+** The numbers come from public figures: about 27 teachers per college and about 22 mentors per hackathon
+centre. By year three the goal is 16,000 regular users, one percent of India's higher-education teachers. One
+person uses it free; the organiser pays.
 
-**8. By voice.** The whole task works by voice: "Note, start", "What's your name?", "Note, stop", "Who said the
-demo was ready?", "Go to promises". It works in Hindi, Telugu and English, mixed mid-sentence, kept as spoken.
-**+** In a quiet room it gives the wrong name to 2.9% of speech; in a simulated noisy hall, 7.8%, down from 35%.
-On 110 test conversations, the voice that said a name got it in 107, and nobody else did.
+**8. How it works.** The part that has to be trusted is ours: finding speech, voiceprints, telling voices apart
+and naming them all run on our own computer, with no internet. Sarvam writes the words and Claude writes the
+summary.
+**+** Our own rules understand 98.9% of 565 spoken commands with no model. And every step has a second way:
+when the APIs fail, the words, the English and the summary are made on the same computer. It is not a chatbot:
+the model only sees a transcript we have already split by voice and named.
 
-**9. Risks.** The rule behind it all: **a wrong name is worse than an empty one.** A weak match is asked,
-"Priya?", and a name taken from speech can be undone with one tap. Halls are hard; the best commercial system
-has 16% error on this benchmark. A voice is saved only after that person says "I agree".
-**+** Still open: there is no single summary of the whole day yet, an hour-long recording is not measured, two
-people with the same name are one person today, and the naming from a spoken name was built today and has only
-been tried on test conversations. I have not interviewed users yet.
+**9. By voice.** "Note, start." "What's your name?" "Ravi." "Note, stop." "Who said the demo was ready?" The
+whole task works by voice.
+**+** Voice suits this user because they are standing, talking and looking at a person. It works in Hindi,
+Telugu and English, also with no internet, and Hinglish is kept exactly as spoken.
 
-**10.** WhoSaid turns "who said that?" into something you can check. Start a recording, ask someone their name,
-and ask it who said what. Then turn the Wi-Fi off and do it again. Thank you.
+**10. Risks.** A wrong name is worse than an empty one, so an unsure match is asked, never assumed, and a name
+taken from speech can be undone with one tap. A voice is saved only after "I agree". If an API fails, it runs on
+our own computer, and Sarvam's words cost about 30 rupees per recorded hour.
+**+** What I don't know yet: whether a mentor comes back after the first day, how it holds up in a loud hall,
+whether one recording can run for an hour, and what an organiser will pay. Thank you.

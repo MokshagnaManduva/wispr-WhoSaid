@@ -22,6 +22,9 @@
   h2 { font-size: 20px; margin: 0 0 6px; }
   p { margin: 0 0 10px; }
   .muted { color: #5f5f69; }
+  .src { position: absolute; left: 60px; right: 110px; bottom: 16px; font-size: 12.5px; color: #8a8a93; }
+  .num { position: absolute; right: 60px; bottom: 16px; font-size: 13px; color: #5f5f69; }
+  .big { font-size: 22px; line-height: 1.35; }
   .foot { position: absolute; left: 60px; right: 60px; bottom: 16px; display: flex; justify-content: space-between;
           font-size: 13px; color: #5f5f69; }
   .grid { display: grid; gap: 14px; }
@@ -81,243 +84,269 @@
   .stats6 .card { padding: 10px 14px; }
   .stats6 .stat b { font-size: 27px; }
   .stats6 .stat span { font-size: 15.5px; line-height: 1.3; display: block; }
+  /* slides with little on them: larger type, so the page is used */
+  .roomy { font-size: 23px; }
+  .roomy h2 { font-size: 24px; margin-bottom: 8px; }
+  .roomy .card { padding: 20px 24px; }
+  .roomy li { margin-bottom: 11px; }
+  .roomy .big { font-size: 25px; }
+  .roomy .stats6 { gap: 14px; }
+  .roomy .stats6 .card { padding: 16px 20px; }
+  .roomy .stats6 .stat b { font-size: 38px; }
+  .roomy .stats6 .stat span { font-size: 19px; }
+  .roomy .flow > div { padding: 16px 18px; }
+  .roomy .small { font-size: 19px; }
 </style>
 </head>
 <body>
 
 <!-- 1. Cover -->
 <section class="slide cover">
-  <p class="kicker">Scaler × Wispr Flow · Build for Bharat · Finale, 13 Dec 2026</p>
   <div class="title">WhoSaid</div>
   <div class="tag">Know who said what, after a day of talking to many people.</div>
   <p class="pitch">Press record and talk. WhoSaid tells the voices apart and puts a name on each one: people say their own name
     once, out loud, and that is enough. Afterwards it answers “who said this?” with that person’s own voice,
     in Hindi, Telugu, English or a mix.</p>
   <dl class="meta">
-    <dt>Theme</dt><dd>Everyday access for all</dd>
     <dt>Built by</dt><dd>Mokshagna Manduva · solo</dd>
-    <dt>Runs with</dt><dd class="link">docker compose up</dd>
-    <dt>In this deck</dt><dd>Problem and market · Edge and adoption · Technical depth · Risks</dd>
+    <dt>Event</dt><dd>Scaler × Wispr Flow · Build for Bharat · Finale, 13 Dec 2026</dd>
   </dl>
 </section>
 
-<!-- 2. Problem -->
-<section class="slide">
-  <p class="kicker">1 · The problem</p>
-  <h1>After a day of meeting people, nobody can say who said what.</h1>
-  <div class="grid g3" style="margin-bottom:16px">
-    <div class="card fill"><h2>A mentor on review day</h2><p style="margin:0">Team after team, new names each time. By evening: which student said the demo was ready, and who promised the fix by Friday?</p></div>
-    <div class="card fill"><h2>A seminar or a workshop</h2><p style="margin:0">Questions and promises come from the floor. The speaker remembers the question, not who asked it.</p></div>
-    <div class="card fill"><h2>A research expo or a demo day</h2><p style="margin:0">Dozens of short conversations, one stall after another. The follow-ups are lost because the names are.</p></div>
-  </div>
-  <ul>
-    <li><b>How often:</b> at every review, every seminar, every expo. A name is said once, out loud, and then it is gone. When it matters later, there is only memory: <span class="q">“Maine aisa kab bola?”</span> (When did I ever say that?)</li>
-    <li><b>What it costs:</b> feedback written for the wrong person, a promise nobody follows up, the same questions asked again, an evening spent rebuilding the day from memory.</li>
-    <li><b>Why tools miss it:</b> these conversations are in person, with no call and no calendar invite, in Hindi, Telugu and English mixed mid-sentence. Meeting tools take names from the invite. A recorder gives one long file with no names in it.</li>
-  </ul>
-  <div class="grid g3" style="margin-top:14px">
-    <div class="card stat"><b>1,360 teams</b><span>and over 1,300 mentors at one event: the Smart India Hackathon 2025 finale, at 60 centres</span></div>
-    <div class="card stat"><b>68,766</b><span>student teams entered that hackathon. Each one was heard by someone</span></div>
-    <div class="card dark"><b>Today is the example.</b> Every mentor in this hall meets team after team, hears each name once, and has to remember who said what by the end of the day.</div>
-  </div>
-  <div class="foot"><span>Evidence so far: our own review days, and tests on real recordings. We have not interviewed mentors or organisers yet; that comes first (page 9).</span><span>2</span></div>
-</section>
-
-<!-- 3. Market -->
-<section class="slide">
-  <p class="kicker">1 · Market opportunity</p>
+<!-- 2. Who the user is -->
+<section class="slide roomy">
+  <p class="kicker">Problem and market opportunity</p>
   <h1>Our user: the person who meets many people in one day.</h1>
-  <table style="margin-bottom:14px">
-    <tr><th>Who</th><th style="width:400px">How big</th><th>Why they need it</th></tr>
-    <tr><td><b>First:</b> mentors, judges and teachers who review student projects</td><td>15.98 lakh teachers and 4.33 crore students in higher education, at 45,473 colleges (AISHE 2021-22)</td>
-        <td>Reviews, vivas and project expos are spoken, one team after another. Feedback and marks depend on remembering who said what.</td></tr>
-    <tr><td>Next: people who run or speak at seminars, workshops and research expos</td><td>Not counted yet: we found no figure we would trust</td>
-        <td>Questions, contacts and promises from the floor leave no record with a name on it.</td></tr>
-    <tr><td>Next: anyone whose work is a day of conversations</td><td>Interviewers, site supervisors, groups that meet: 94.4 lakh self-help groups alone</td>
-        <td>Decisions and tasks live in one person’s memory, or in nobody’s.</td></tr>
-  </table>
-  <div class="grid g3">
-    <div class="card stat"><b>958M</b><span>active internet users in India (IAMAI–Kantar, 2025)</span></div>
-    <div class="card stat"><b>14%</b><span>of Wispr Flow installs came from India, its second-largest market (TechCrunch, May 2026)</span></div>
-    <div class="card dark"><b>What that says.</b> India already talks to its devices. What is missing is the record of a day of conversations, with a name on every voice, in the languages they were spoken in.</div>
+  <div class="grid g3" style="margin-bottom:18px">
+    <div class="card dark"><h2>First: the mentor, judge or teacher</h2><p style="margin:0">Reviews student projects team after team: reviews, vivas, hackathons, project expos.</p></div>
+    <div class="card fill"><h2>Next: the speaker or organiser</h2><p style="margin:0">Runs a seminar or a workshop, and takes questions and promises from the floor.</p></div>
+    <div class="card fill"><h2>Next: the person at a stall</h2><p style="margin:0">Presents or visits at a research expo or a demo day: dozens of short conversations.</p></div>
   </div>
-  <div class="foot"><span>Market size, a vendor estimate to treat with caution: India speech and voice recognition $366M (2025) to $954M (2030), MarketsandMarkets.</span><span>3</span></div>
+  <p class="big"><b>What they have in common.</b> Their day is a run of in-person conversations with people they have only just met.
+    Each name is said once, out loud. Their eyes and hands are on the person in front of them, not on a keyboard.
+    And the talk is in Hindi, Telugu and English, mixed mid-sentence.</p>
+  <p class="big" style="margin-top:14px"><b>Not our user:</b> someone on a video call with a calendar invite. Tools for that already exist.</p>
+  <span class="num">2</span>
 </section>
 
-<!-- 4. What it does -->
-<section class="slide">
-  <p class="kicker">The product, as built today</p>
-  <h1>Press record. Every voice gets a name. Ask the whole day anything.</h1>
-  <div class="grid" style="grid-template-columns: 1fr 560px; gap: 22px; align-items: start">
+<!-- 3. The pain -->
+<section class="slide roomy">
+  <p class="kicker">Problem and market opportunity</p>
+  <h1>The pain: by evening, nobody can say who said what.</h1>
+  <div class="grid g2" style="gap:18px; margin-bottom:16px">
+    <div class="card fill">
+      <h2>How often it happens</h2>
+      <ul>
+        <li>On every review day, at every seminar, at every expo.</li>
+        <li>A name is said once, out loud, and then it is gone.</li>
+        <li>One event alone: 1,360 teams met over 1,300 mentors at the Smart India Hackathon 2025 finale.</li>
+      </ul>
+    </div>
+    <div class="card fill">
+      <h2>What it costs them</h2>
+      <ul>
+        <li>Feedback and marks written for the wrong person.</li>
+        <li>A promise (“I’ll send the fix by Friday”) that nobody follows up.</li>
+        <li>The same questions asked again at the next meeting.</li>
+        <li>An evening spent rebuilding the day from memory.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card dark big"><b>Today is the example.</b> Every mentor in this hall meets team after team, hears each name once, and has to remember who said what by the end of the day.</div>
+  <span class="src">Smart India Hackathon 2025: Ministry of Education and press reports, Dec 2025.</span><span class="num">3</span>
+</section>
+
+<!-- 4. Evidence and market size -->
+<section class="slide roomy">
+  <p class="kicker">Problem and market opportunity</p>
+  <h1>Evidence from real recordings, and how big the market is.</h1>
+  <div class="grid g2" style="gap:18px">
     <div>
-      <div class="steps one">
-        <div class="step"><b>Record</b>Say “Note, start”, and “Note, stop” when done, or tap. Hands-free works on every screen.</div>
-        <div class="step"><b>Voices told apart without the internet</b>On our own computer, not in a cloud. Measured with 2 to 8 people.</div>
-        <div class="step"><b>Names with no naming step</b>“My name is Ravi”, or the answer to “What’s your name?”, puts that name on that voice.</div>
-        <div class="step"><b>People you have met before</b>A voice saved with “I agree” is recognised next time. “Tell me who this is” says in your ear who they are and what you talked about.</div>
-        <div class="step"><b>Who said what, who promised what</b>A play button on every line, a summary, and promises with owner and date, all on one page.</div>
-        <div class="step"><b>Ask out loud, hear the proof</b>“Who said the demo was ready?” The answer, the line, and the original clip, across all your conversations.</div>
+      <h2>Evidence</h2>
+      <div class="stats6" style="margin-bottom:10px">
+        <div class="card stat"><b>8 people</b><span>named from their own words in one hour of a real public hearing</span></div>
+        <div class="card stat"><b>30</b><span>real Hindi and Telugu conversations used to tune and check it</span></div>
+        <div class="card stat"><b>2.9%</b><span>of speech given the wrong name in a quiet room</span></div>
+        <div class="card stat"><b>7.8%</b><span>in a simulated noisy hall</span></div>
       </div>
-      <p class="small" style="margin:8px 0 0"><b>Why voice wins:</b> the day is already spoken, and your eyes are on the person, not a keyboard. Prompts in 9 languages; buttons stay as a backup.</p>
+      <p class="small"><b>From real users:</b> today’s demo, with the mentors in this hall, is its first real use. Until today the evidence is real recordings.</p>
     </div>
     <div>
-      <img class="shot" src="img/sample.png" alt="The WhoSaid conversation page for a three-person Hindi conversation">
-      <p class="cap">A real three-person Hindi conversation (Indic DiarBench, CC BY 4.0) as the app shows it: three voices told apart, a summary, and a question answered with a button that plays the line. The voices are still “Speaker 1 to 3” because nobody in this recording says a name.</p>
+      <h2>Market size</h2>
+      <div class="stats6">
+        <div class="card dark stat"><b>15.98 lakh</b><span>teachers in higher education: our first market</span></div>
+        <div class="card stat"><b>4.33 crore</b><span>students they teach and review, at 45,473 colleges</span></div>
+        <div class="card stat"><b>68,766</b><span>student teams entered one national hackathon in 2025</span></div>
+        <div class="card stat"><b>958M</b><span>active internet users in India</span></div>
+      </div>
     </div>
   </div>
-  <div class="foot"><span>Screenshot of the app as built, 13 Dec 2026</span><span>4</span></div>
+  <span class="src">AISHE 2021-22 (Ministry of Education) · Smart India Hackathon 2025 · IAMAI–Kantar 2025 · Indic DiarBench (CC BY 4.0) · Vermont Public Service Board hearing, 2015 (archive.org, CC BY-NC-SA 3.0) · docs/benchmark.md</span><span class="num">4</span>
 </section>
 
-<!-- 5. Competitive edge -->
+<!-- 5. Today and competitors -->
 <section class="slide">
-  <p class="kicker">2 · Competitive edge</p>
-  <h1>Meeting tools need a call and a calendar. A day in person has neither.</h1>
+  <p class="kicker">Competitive edge and adoption potential</p>
+  <h1>Today: memory, notes, or a recorder. The tools that exist are built for calls.</h1>
   <table class="tight">
-    <tr><th>Product</th><th>In person, no call needed</th><th>Indian languages, mixed</th><th>Real names, remembered next time</th><th style="width:150px">Run by voice</th></tr>
-    <tr><td>Today: memory, notes, a recorder app</td><td>Yes</td><td>As spoken</td><td class="no">No names; replay it all to find a line</td><td class="no">No</td></tr>
+    <tr><th>How it is done today</th><th>In person, no call needed</th><th>Indian languages, mixed</th><th>Real names, remembered next time</th><th style="width:150px">Run by voice</th></tr>
+    <tr><td>Memory, notes, a recorder app</td><td>Yes</td><td>As spoken</td><td class="no">No names; replay it all to find a line</td><td class="no">No</td></tr>
     <tr><td>WhoSaid</td><td class="yes">Yes, in a browser</td><td class="yes">Yes; Hindi, Telugu and English also with no internet</td><td class="yes">Yes: a name said once, or a saved voice</td><td class="yes">Yes</td></tr>
     <tr><td>Wispr Flow Notetaker</td><td>Yes, on Mac and Windows</td><td>21 languages; Telugu not listed</td><td>Names from the calendar, your dictionary and names said aloud. No voiceprints, by design</td><td class="no">No</td></tr>
     <tr><td>Microsoft Teams Intelligent Speaker</td><td>Yes, in Teams Rooms</td><td>Hindi yes, Telugu no</td><td>Yes, enrolled voiceprints, with enterprise licences</td><td class="no">No</td></tr>
     <tr><td>Fireflies</td><td>Yes, in its own app</td><td>Hindi, Telugu, Tamil and more; mixing in beta</td><td>Not confirmed</td><td class="no">No</td></tr>
     <tr><td>Google Pixel Recorder</td><td>Yes</td><td>Hindi transcription; speaker labels in US English only</td><td class="no">No, renamed by hand each time</td><td class="no">No</td></tr>
   </table>
-  <div class="grid g2" style="margin-top:14px">
-    <div class="card dark"><b>Why switch, and why voice.</b> A mentor’s eyes are on the team, not a keyboard. Names are said once, aloud; WhoSaid takes them from there and plays the original clip with every answer.</div>
-    <div class="card"><b>Said plainly.</b> Taking a name said aloud is not new (Wispr does it), nor are enrolled voiceprints (Teams). Ours is both, in person, in mixed Indian languages, with the Wi-Fi off.</div>
-  </div>
-  <div class="foot"><span>Read from each product’s own pages, 12 Dec 2026. “Not confirmed” means we could not verify it. WhoSaid’s no-internet path runs on the computer serving the app.</span><span>5</span></div>
+  <div class="card dark big" style="margin-top:16px"><b>The gap.</b> Meeting tools take names from a call and a calendar. A day of in-person conversations has neither.</div>
+  <span class="src">Read from each product’s own pages, 12 Dec 2026.</span><span class="num">5</span>
 </section>
 
-<!-- 6. Adoption -->
+<!-- 6. Why switch, why voice, hard to copy -->
 <section class="slide">
-  <p class="kicker">2 · Adoption potential</p>
-  <h1>It spreads through the people you met that day.</h1>
-  <div class="grid g3" style="margin-bottom:14px">
-    <div class="card"><h2>Distribution: every share is an invitation</h2><p style="margin:0">A team gets its own lines, its promises and the clip as a WhatsApp message or voice note. They see their names on what they said, and hear the proof.</p></div>
-    <div class="card"><h2>Data: it gets better with use</h2><p style="margin:0">Each voice saved with consent is recognised in every later conversation. A mentor’s people, promises and past conversations are what a newcomer starts without.</p></div>
-    <div class="card"><h2>Trust: it asks, it never guesses</h2><p style="margin:0">A weak match is asked as “Priya?”. Every answer plays the person’s own words. A voice is saved only after “I agree”. It still works with the Wi-Fi off.</p></div>
-  </div>
-  <div class="grid g2" style="gap:16px">
-    <div class="card fill">
-      <h2>Proof that voice records get adopted in India</h2>
+  <p class="kicker">Competitive edge and adoption potential</p>
+  <h1>Why they would switch, why voice, and why it is hard to copy.</h1>
+  <div class="grid g2" style="gap:18px; margin-bottom:16px">
+    <div class="card">
+      <h2>Why switch</h2>
       <ul>
-        <li>SabhaSaar (gram sabha minutes): 1,11,486 gram panchayats by Jan 2026 (PIB).</li>
-        <li>Adalat AI (courtrooms): about 6,000 courtrooms in 11 states (Semafor, Oct 2026).</li>
-        <li>Both serve one institution each. The everyday conversations around them are open, and that is where we start.</li>
+        <li>A name on every voice with nothing to set up: no calendar, no typing.</li>
+        <li>The whole day can be asked: “Who said the demo was ready?”</li>
+        <li>Every answer plays that person’s own voice, so it settles the question.</li>
       </ul>
     </div>
     <div class="card">
-      <h2>A realistic first year <span class="muted" style="font-weight:400">(goals, not results)</span></h2>
+      <h2>Why voice is better here</h2>
       <ul>
-        <li>Start where we already are: one college’s project reviews, and one expo day.</li>
-        <li>Goal: 40% of the people who try it record again within two weeks.</li>
-        <li>If that holds: about 10 colleges and events, roughly 1,000 regular users. Hundreds, not lakhs.</li>
-        <li>Who pays: free for one person; a fee for the organiser (a college, an event, an incubator).</li>
+        <li>The day is already spoken, and names are said aloud anyway.</li>
+        <li>Eyes and hands are on the person, not on a keyboard.</li>
+        <li>Mixed Hindi, Telugu and English is kept exactly as spoken.</li>
       </ul>
     </div>
   </div>
-  <div class="foot"><span>WhoSaid</span><span>6</span></div>
-</section>
-
-<!-- 7. Technical depth: pipeline + fallbacks -->
-<section class="slide">
-  <p class="kicker">3 · Technical depth</p>
-  <h1>Our own voice pipeline, and a fallback for every other step.</h1>
-  <div class="flow" style="margin-bottom:14px">
-    <div class="own"><b>1 Hear</b>Silero VAD finds speech; a room check rates the noise.</div>
-    <div class="own"><b>2 Voiceprints</b>ERes2NetV2 on 1.5 s windows, chosen from 6 models we compared.</div>
-    <div class="own"><b>3 Group</b>Our clustering: one rule for quiet rooms, another for noisy ones.</div>
-    <div class="own"><b>4 Overlap</b>Marks where two people talk at once.</div>
-    <div class="own"><b>5 Names</b>A saved voice (0.75 names, 0.65 asks “Priya?”), or a name the person says.</div>
-    <div><b>6 Words</b>Sarvam, per turn.</div>
-    <div><b>7 Meaning</b>Summary, promises, answers.</div>
+  <h2>What makes it hard to copy</h2>
+  <div class="grid g3">
+    <div class="card fill"><h2>Distribution</h2><p style="margin:0">Each team you met gets its own lines and promises on WhatsApp, with the clip. Every share shows the product to new people.</p></div>
+    <div class="card fill"><h2>Data</h2><p style="margin:0">Every voice saved with consent, and every past conversation, makes the next one better. A newcomer starts with none of it.</p></div>
+    <div class="card fill"><h2>Trust</h2><p style="margin:0">It asks “Priya?” when unsure and never guesses. A voice is saved only after “I agree”. It works with the Wi-Fi off.</p></div>
   </div>
-  <table class="tight">
-    <tr><th>Step</th><th>First choice</th><th>If that fails</th><th>Last fallback, on this computer</th></tr>
-    <tr><td>Voices and names</td><td colspan="3">Always on this computer. No key, no internet, CPU only, several times faster than real time.</td></tr>
-    <tr><td>Words</td><td>Sarvam speech-to-text</td><td>Retries, then a rule for giving up</td><td>IndicConformer (Hindi, Telugu), Parakeet (English); unsure lines left empty</td></tr>
-    <tr><td>English</td><td>Claude</td><td>Sarvam translate</td><td>IndicTrans2, marked on the page, redone later</td></tr>
-    <tr><td>Summary, promises</td><td>Claude</td><td>Sarvam language model</td><td>Our rules: counts and people’s own words, never paraphrased</td></tr>
-    <tr><td>Answers</td><td>Claude</td><td>Sarvam language model</td><td>Keyword search that weighs rare words and named people</td></tr>
-    <tr><td>Voice commands</td><td>Our rules: 98.9% of 565 test sentences</td><td>Language model (4 s limit)</td><td>This computer’s models and the browser; other languages heard again by Sarvam</td></tr>
-  </table>
-  <div class="card dark" style="margin-top:12px"><b>What is ours, on top of the APIs.</b> Telling voices apart, matching saved voices, taking a name from what was said, understanding spoken commands, and every last fallback. When the APIs fail (9 ways tested, from no credit to dead Wi-Fi), the words still come out.</div>
-  <div class="foot"><span>Dark boxes: built by us. Details: “How this was worked out” on every conversation, and docs/ARCHITECTURE.md.</span><span>7</span></div>
+  <span class="num">6</span>
 </section>
 
-<!-- 8. Technical depth: by voice, in their language -->
+<!-- 7. Adoption estimate -->
+<section class="slide roomy">
+  <p class="kicker">Competitive edge and adoption potential</p>
+  <h1>A realistic estimate: about 120 regular users in year one.</h1>
+  <div class="flow" style="margin-bottom:18px">
+    <div class="own" style="font-size:20px"><b style="font-size:44px">1,000</b>people reached: mentors, judges and teachers at 20 colleges and 20 hackathon or expo events</div>
+    <div style="font-size:20px"><b style="font-size:44px">300</b>try it once (30%)</div>
+    <div class="own" style="font-size:20px"><b style="font-size:44px">120</b>record again within two weeks and keep using it (40%)</div>
+  </div>
+  <div class="grid g2" style="gap:18px">
+    <div class="card fill">
+      <h2>Where the numbers come from</h2>
+      <ul>
+        <li>A college has about 27 teachers on average: 15.98 lakh teachers at 58,643 institutions.</li>
+        <li>A hackathon centre has about 22 mentors: 1,300 mentors at 60 centres.</li>
+        <li>20 × 27 + 20 × 22 is about 1,000 people.</li>
+        <li>30% trying it and 40% staying are our own targets.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>After year one</h2>
+      <ul>
+        <li><b>Year three: 16,000 regular users</b>, which is 1% of India’s higher-education teachers.</li>
+        <li>Each regular user shares with the teams they meet, so every user reaches dozens of students a month.</li>
+        <li><b>Who pays:</b> free for one person; a yearly fee for the organiser (a college, an event, an incubator).</li>
+      </ul>
+    </div>
+  </div>
+  <span class="src">AISHE 2021-22 (1,168 universities, 45,473 colleges, 12,002 stand-alone institutions) · Smart India Hackathon 2025.</span><span class="num">7</span>
+</section>
+
+<!-- 8. How it works -->
 <section class="slide">
-  <p class="kicker">3 · Technical depth · By voice, in their language</p>
-  <h1>The whole task by voice, in the languages people actually mix.</h1>
-  <div class="grid" style="grid-template-columns: 1.25fr 1fr; gap: 20px">
+  <p class="kicker">Technical depth and relevance</p>
+  <h1>How it works, and what we built ourselves on top of the APIs.</h1>
+  <div class="flow" style="margin-bottom:14px">
+    <div class="own"><b>1 Hear</b>Finds speech; rates the room’s noise.</div>
+    <div class="own"><b>2 Voiceprints</b>One for every 1.5 seconds; the model chosen from 6 we compared.</div>
+    <div class="own"><b>3 Group</b>Our own clustering tells the voices apart.</div>
+    <div class="own"><b>4 Names</b>A name the person says, or a saved voice (asks “Priya?” if unsure).</div>
+    <div><b>5 Words</b>Sarvam speech-to-text, per turn.</div>
+    <div><b>6 Meaning</b>Claude: summary, promises, answers.</div>
+  </div>
+  <div class="grid g2" style="gap:18px">
+    <div class="card dark">
+      <h2>Built by us</h2>
+      <ul>
+        <li>Telling voices apart and matching saved voices, on our own computer, with no internet.</li>
+        <li>Taking a name from what a person says, and checking it against their own line.</li>
+        <li>Understanding spoken commands: our rules handle 98.9% of 565 test sentences with no model.</li>
+        <li>A second way for every step: when the APIs fail, words, English and a summary are made on the same computer.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>From the APIs</h2>
+      <ul>
+        <li>Sarvam: speech-to-text in Indian languages, translation, the spoken voice.</li>
+        <li>Claude: the summary, the promises with owner and date, and the answers.</li>
+      </ul>
+      <p class="small muted" style="margin:10px 0 0">Not a chatbot: the model only ever sees a transcript that our pipeline has already split by voice and named, and every answer points back to a line and its audio.</p>
+    </div>
+  </div>
+  <span class="num">8</span>
+</section>
+
+<!-- 9. By voice, in their language -->
+<section class="slide">
+  <p class="kicker">Technical depth and relevance</p>
+  <h1>The main task by voice, end to end, in the languages people mix.</h1>
+  <div class="grid" style="grid-template-columns: 1.3fr 1fr; gap: 20px">
     <div>
       <table class="tight">
         <tr><th style="width:250px">What is said</th><th>What WhoSaid does</th></tr>
-        <tr><td>“Note, start”</td><td>Starts recording. It is shown on screen the whole time.</td></tr>
+        <tr><td>“Note, start”</td><td>Starts recording.</td></tr>
         <tr><td>“What’s your name?” “Ravi.”</td><td>That voice is Ravi from then on. Nobody types anything.</td></tr>
-        <tr><td>Someone you met before says their name</td><td>In your ear: who they are, what you talked about, what they promised.</td></tr>
+        <tr><td>Someone you met before says their name</td><td>In your ear, one line: who they are and what matters from last time.</td></tr>
         <tr><td>“Note, stop”</td><td>“I found 4 voices. I know Ravi and Meera. 2 are new.” It plays a clip and asks “Who is this?”</td></tr>
-        <tr><td>“Ye Ananya hai”</td><td>Spells it back, names every line of that voice, and asks before saving the voice.</td></tr>
+        <tr><td>“Ye Ananya hai”</td><td>Names every line of that voice, and asks before saving the voice.</td></tr>
         <tr><td>“Who said the demo was ready?”</td><td>The answer, and that person’s own voice saying it.</td></tr>
-        <tr><td>“Go to promises”</td><td>Who promised what, and by when. Yours first, then everyone else’s.</td></tr>
+        <tr><td>“Go to promises”</td><td>Who promised what, and by when.</td></tr>
       </table>
-      <p class="small muted" style="margin-top:8px">The starting word is “Note”: of nine words we tried through the app’s own hearing, it was the one written correctly every time (24 of 24 clips, with and without the internet).</p>
     </div>
     <div>
-      <div class="card fill" style="margin-bottom:10px"><h2>In their language</h2>
-        <ul style="font-size:16.5px">
-          <li>Hindi, Telugu and English: voices, names, words, English and a summary, also with no internet.</li>
-          <li>Mixed mid-sentence (Hinglish, Tenglish): kept exactly as spoken.</li>
-          <li>Six more Indian languages for the words, through Sarvam. Prompts in 9 languages.</li>
-        </ul>
+      <div class="card dark" style="margin-bottom:12px"><h2>Why voice suits this user</h2>
+        <p style="margin:0">They are standing, talking and looking at a person. The names they need are being said aloud already. Voice is the only input that does not interrupt the conversation.</p>
       </div>
-      <div class="stats6">
-        <div class="card stat"><b>2.9%</b><span>of speech given the wrong name in a quiet room</span></div>
-        <div class="card stat"><b>7.8%</b><span>in a simulated noisy hall; 35.0% before the noise work</span></div>
-        <div class="card stat"><b>107 of 110</b><span>test conversations: the voice that said a name got it, and nobody else did</span></div>
-        <div class="card stat"><b>4 to 15 s</b><span>for 30 s of Hindi to come out with words when Sarvam fails</span></div>
+      <div class="card fill"><h2>In their language</h2>
+        <ul style="font-size:17px">
+          <li>Hindi, Telugu and English, also with no internet.</li>
+          <li>Hinglish and Tenglish, mixed mid-sentence, kept exactly as spoken.</li>
+          <li>Six more Indian languages through Sarvam.</li>
+          <li>The app speaks and listens in 9 languages.</li>
+        </ul>
       </div>
     </div>
   </div>
-  <div class="foot"><span>Measured on real Hindi and Telugu recordings, small samples: docs/benchmark.md. The rule behind every choice: a wrong name is worse than an empty one.</span><span>8</span></div>
+  <span class="num">9</span>
 </section>
 
-<!-- 9. Risks -->
+<!-- 10. Risks -->
 <section class="slide">
-  <p class="kicker">4 · Risks and challenges</p>
-  <h1>What could go wrong, what we do today, and what is not built yet.</h1>
+  <p class="kicker">Risks and challenges</p>
+  <h1>The key risks, the fallback for each, and what we don’t know yet.</h1>
   <table class="tight">
-    <tr><th>Risk</th><th>Today</th><th style="width:400px">Still open</th></tr>
-    <tr><td>A wrong name on a voice</td><td>Weak matches are asked, not assumed. A spoken name must be in that person’s own line, and one tap undoes it.</td><td>Similar voices, short turns. Two people with one name are one person today.</td></tr>
-    <tr><td>Noisy halls, people talking at once</td><td>A room check switches to a noisy-room rule. Saving a voice in the same room raised automatic naming from 5% to 35%.</td><td>The best commercial system scores 16% error on Indic DiarBench. Halls stay hard.</td></tr>
-    <tr><td>A whole day, not one short talk</td><td>Each conversation is its own recording, up to 30 minutes. People, Promises and Ask work across all of them.</td><td>No single summary of the day yet. An hour-long recording is not measured.</td></tr>
-    <tr><td>A voiceprint is personal data</td><td>Saved only after “I agree”: 192 numbers, never the audio. A spoken name is kept as a name only.</td><td>Accounts, encryption at rest. DPDP consent duties from May 2027.</td></tr>
-    <tr><td>Recording people who don’t know</td><td>Shown on screen the whole time; announced aloud when spoken replies are on.</td><td>A spoken notice others can hear at the start.</td></tr>
-    <tr><td>Sarvam, and API cost</td><td>Words, translation, summary and commands fall back to our own computer. Sarvam’s words cost about ₹30 per recorded hour.</td><td>Rougher words offline. Cost at scale is not measured.</td></tr>
-    <tr><td>A bigger player adds this</td><td>Teams has voiceprints for offices; Wispr takes spoken names on a laptop. Ours: in person, mixed Indian languages, no internet.</td><td>We still have to show that people come back.</td></tr>
+    <tr><th>Risk</th><th>Our fallback</th></tr>
+    <tr><td>Accuracy: a wrong name on a voice</td><td>An unsure match is asked (“Priya?”), never assumed. A name taken from speech must be in that person’s own line, and one tap undoes it. Every line plays its own audio.</td></tr>
+    <tr><td>Accuracy: noisy halls</td><td>A room check switches to a noisy-room rule (wrong names in a simulated hall fell from 35% to 7.8%). Saving a voice in the same room helps most.</td></tr>
+    <tr><td>Accuracy: long recordings</td><td>A day is recorded as many short conversations; People, Promises and Ask work across all of them.</td></tr>
+    <tr><td>Consent: a voiceprint is personal data</td><td>Saved only after the person says “I agree”: 192 numbers, never the audio. A spoken name is kept as a name only. Deleting a person erases them everywhere.</td></tr>
+    <tr><td>Consent: recording people who don’t know</td><td>Recording is shown on screen the whole time and announced aloud.</td></tr>
+    <tr><td>API cost and dependence</td><td>Voices and names cost nothing per use. Sarvam’s words cost about ₹30 per recorded hour. If an API fails, words, English and the summary are made on our own computer.</td></tr>
+    <tr><td>A bigger player copies it</td><td>Teams has voiceprints for offices; Wispr takes spoken names on a laptop. Ours is both, in person, in mixed Indian languages, with no internet needed.</td></tr>
   </table>
-  <div class="card fill" style="margin-top:10px; padding:10px 18px"><b>What we don’t know yet.</b> Whether a mentor uses it a second time; how it holds up in a real hall; whether naming from a spoken name, built today and tried on test conversations, holds on real recordings; what an organiser will pay. We have not interviewed users yet.</div>
-  <div class="foot"><span>WhoSaid</span><span>9</span></div>
-</section>
-
-<!-- 10. Close -->
-<section class="slide">
-  <p class="kicker">In one page</p>
-  <h1>WhoSaid turns “who said that?” into something you can check.</h1>
-  <div class="grid g4" style="margin-bottom:16px">
-    <div class="card dark"><h2>Problem and market</h2><p style="margin:0">A day of spoken conversations with no record of who said what. First user: mentors and teachers who review student projects.</p></div>
-    <div class="card dark"><h2>Edge and adoption</h2><p style="margin:0">Names from the voices themselves, in person, with no call and no calendar. Shared with the people you met.</p></div>
-    <div class="card dark"><h2>Technical depth</h2><p style="margin:0">Our own voice pipeline under the APIs. The whole task works by voice, and the core still works with no internet.</p></div>
-    <div class="card dark"><h2>Risks</h2><p style="margin:0">Wrong names, noisy halls, consent. Each has a rule in the product and an honest gap.</p></div>
-  </div>
-  <div class="card" style="margin-bottom:14px"><b>Try it now:</b> start a recording, ask someone their name, stop, and ask out loud who said what. Then turn the Wi-Fi off and do it again.</div>
-  <div class="sources">Sources: Ministry of Education, AISHE 2021-22 (PIB, Jan 2024: 15.98 lakh teachers, 4.33 crore students, 45,473 colleges) ·
-    Ministry of Education and press reports, Dec 2025 (Smart India Hackathon 2025: 68,766 teams entered; 1,360 teams, over 1,300 mentors and 60 centres at the finale) ·
-    IAMAI–Kantar Internet in India 2025 (958M users) · PIB via YourStory, Nov 2026 (94.4 lakh self-help groups) ·
-    TechCrunch, 9 May 2026 (Wispr Flow in India) · wisprflow.ai/notetaker · Microsoft Learn, Teams Rooms voice recognition, Sep 2026 · Fireflies and Google help pages ·
-    PIB, 29 Jan 2026 (SabhaSaar) · Semafor, 26 Oct 2026 (Adalat AI) · Indic DiarBench paper, arXiv 2607.23808 (16.0% best commercial error) · DPDP Rules 2025 (PIB) ·
-    Sarvam AI pricing page, Dec 2026 (speech-to-text ₹0.49 a minute) · MarketsandMarkets India speech and voice recognition (vendor estimate) · Our own numbers: docs/benchmark.md and docs/ARCHITECTURE.md.</div>
-  <div class="foot" style="display:none"></div>
+  <div class="card fill" style="margin-top:12px; padding:10px 18px"><b>What we don’t know yet.</b> Whether a mentor comes back to it after the first day. How it holds up in a real, loud hall. Whether one recording can run for an hour: one came out as 2 voices, so today a long day is recorded in pieces. What an organiser will pay.</div>
+  <span class="src">Sarvam AI pricing, Dec 2026 · docs/benchmark.md</span><span class="num">10</span>
 </section>
 
 </body>

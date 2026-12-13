@@ -100,6 +100,8 @@ LATER_COLUMNS = [
     # The line in which this voice gave its own name ("My name is Ravi"), when that is how it was named
     # (app/intros.py); NULL for every other voice
     ("speakers", "intro_line_id", "INTEGER"),
+    # One short line about the person from their last conversation, for "Tell me who this is" (app/whois.py; JSON)
+    ("people", "gist", "TEXT"),
 ]
 
 # Full-text search over every line and its translation. Vowel signs (Unicode category M) count as part of a
