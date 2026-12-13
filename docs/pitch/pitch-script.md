@@ -38,8 +38,8 @@ and then it is gone. It costs feedback written for the wrong person, promises no
 rebuilding the day from memory. Today is the example: every mentor in this hall meets team after team.
 
 **4. Evidence and market.** On one hour of a real public hearing, WhoSaid named eight people from their own
-words. It was tuned on 30 real Hindi and Telugu conversations. Today's demo with you is its first real use. The
-first market is India's 16 lakh teachers in higher education, who review 4.3 crore students.
+words. It was tuned on 30 real Hindi and Telugu conversations. That is evidence it works; I have no evidence from
+users yet, and today's demo with you is its first real use. The first market is India's 16 lakh teachers in higher education, who review 4.3 crore students.
 
 **5. Today and competitors.** Today people use memory, notes or a recorder, which gives one long file with no
 names. Wispr's Notetaker, Teams and Fireflies are built for calls. **Meeting tools take names from a call and a
@@ -83,12 +83,13 @@ video call: tools for that already exist.
 **3. The pain.** It happens on every review day, at every seminar, at every expo. A name is said once, out loud,
 and then it is gone. It costs feedback written for the wrong person, promises nobody follows up, and an evening
 rebuilding the day from memory.
-**+** At one hackathon finale last year, 1,360 teams met over 1,300 mentors. Today is the example: every mentor
-in this hall meets team after team.
+**+** One hackathon finale last year had 1,360 teams and over 1,300 mentors, at 60 centres. Today is the example:
+every mentor in this hall meets team after team.
 
 **4. Evidence and market.** On one hour of a real public hearing, WhoSaid named eight people from their own
 words. It was tuned on 30 real Hindi and Telugu conversations, and it gives the wrong name to 2.9% of speech in
-a quiet room. Today's demo with you is its first real use.
+a quiet room. That is evidence it works; I have no evidence from users yet, and today's demo with you is its
+first real use.
 **+** The first market is India's 16 lakh teachers in higher education, who review 4.3 crore students at 45,000
 colleges. One national hackathon alone had 68,766 student teams.
 
