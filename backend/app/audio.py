@@ -54,12 +54,35 @@ def duration(path: Path) -> float:
     return info.frames / info.samplerate
 
 
+def peaks(path: Path, buckets: int = 600) -> list[float]:
+    """Loudest sample per slice, square-rooted so quiet speech still shows, scaled to 0..1."""
+    x = np.abs(load(path))
+    if len(x) == 0:
+        return []
+    n = min(buckets, len(x))
+    edges = np.linspace(0, len(x), n + 1).astype(int)
+    p = np.array([x[a:b].max() if b > a else 0.0 for a, b in zip(edges[:-1], edges[1:])])
+    p = np.sqrt(p / (p.max() or 1.0))
+    return [round(float(v), 3) for v in p]
+
+
 def clip_wav(path: Path, start: float, end: float, pad: float = 0.1) -> bytes:
     info = sf.info(str(path))
     s = max(0, int((start - pad) * info.samplerate))
     e = min(info.frames, int((end + pad) * info.samplerate))
     data, sr = sf.read(str(path), start=s, stop=max(e, s + 1), dtype="int16")
     return to_bytes(data, sr)
+
+
+def clip_mp3(path: Path, start: float, end: float, pad: float = 0.25) -> bytes | None:
+    """The same cut as an MP3, which WhatsApp and phones play as audio. None when ffmpeg can't make it."""
+    if not shutil.which("ffmpeg"):
+        return None
+    s = max(0.0, start - pad)
+    res = subprocess.run(["ffmpeg", "-nostdin", "-loglevel", "error", "-ss", f"{s:.3f}", "-t", f"{end + pad - s:.3f}",
+                          "-i", str(path), "-vn", "-ac", "1", "-codec:a", "libmp3lame", "-b:a", "64k", "-f", "mp3", "pipe:1"],
+                         capture_output=True, timeout=60)
+    return res.stdout if res.returncode == 0 and res.stdout else None
 
 
 def to_bytes(samples: np.ndarray, sr: int = SR) -> bytes:

@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WhoSaid build depth map</title>
+<meta name="claude:search" content="A block diagram of how the WhoSaid voice app processes a recorded conversation: six processing steps, what each step saves, and eight ordered fallback ladders from internet services down to models on the same computer. It opens with a plain-words explanation of logic, data and fallbacks and ends with a glossary. A reader follows the flow, then reads each ladder left to right and the database tables below. Architecture map, system diagram, fallback chart.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one wide flow figure, then ladders that read left to right (best service first, plain words last), then the tables. */
+:root {
+  --bg: #f5f5f6;
+  --surface: #ffffff;
+  --band: #ececee;
+  --text: #0d0e12;
+  --muted: #5d5f68;
+  --border: rgba(13, 14, 18, 0.16);
+  --net: #1d4ed8;      --net-bg: #e9f0ff;     /* an internet service, needs a key */
+  --local: #065f46;    --local-bg: #e4f6ec;   /* runs on this computer */
+  --say: #7a4b06;      --say-bg: #fff3d2;     /* the app says plainly what is missing */
+  --web: #4a4c55;      --web-bg: #ebebee;     /* the browser */
+  --display: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --body: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0b0c0e; --surface: #15161a; --band: #1c1d22; --text: #f1f1f3; --muted: #a3a5ae;
+    --border: rgba(255, 255, 255, 0.17);
+    --net: #9bbcff; --net-bg: #15223f;
+    --local: #7fe0b4; --local-bg: #0f2a20;
+    --say: #f3cf7a; --say-bg: #33270c;
+    --web: #c5c7cf; --web-bg: #23242a;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0b0c0e; --surface: #15161a; --band: #1c1d22; --text: #f1f1f3; --muted: #a3a5ae;
+  --border: rgba(255, 255, 255, 0.17);
+  --net: #9bbcff; --net-bg: #15223f;
+  --local: #7fe0b4; --local-bg: #0f2a20;
+  --say: #f3cf7a; --say-bg: #33270c;
+  --web: #c5c7cf; --web-bg: #23242a;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 var(--body); }
+main { max-width: 1360px; margin: 0 auto; padding: 36px 20px 72px; display: flex; flex-direction: column; gap: 44px; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; letter-spacing: -0.01em; }
+h1 { font-size: 34px; line-height: 1.12; font-weight: 700; }
+h2 { font-size: 22px; line-height: 1.2; font-weight: 650; }
+h3 { font-size: 16px; line-height: 1.25; font-weight: 650; }
+p { margin: 0; }
+code, .mono { font-family: var(--mono); font-size: 0.86em; }
+.lede { max-width: 68ch; color: var(--muted); font-size: 16px; }
+.lede strong { color: var(--text); font-weight: 600; }
+header.top { display: flex; flex-direction: column; gap: 14px; }
+.eyebrow { font: 500 12px/1 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 10px; list-style: none; padding: 0; margin: 4px 0 0; }
+.chip { display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px; border-radius: 999px; font-size: 13px; font-weight: 500; border: 1px solid; }
+.chip i { width: 9px; height: 9px; border-radius: 50%; background: currentColor; display: block; }
+.c-net { color: var(--net); background: var(--net-bg); border-color: var(--net); }
+.c-local { color: var(--local); background: var(--local-bg); border-color: var(--local); }
+.c-say { color: var(--say); background: var(--say-bg); border-color: var(--say); }
+.c-web { color: var(--web); background: var(--web-bg); border-color: var(--web); }
+section { display: flex; flex-direction: column; gap: 16px; }
+.sechead { display: flex; flex-direction: column; gap: 6px; }
+.sechead p { color: var(--muted); max-width: 72ch; }
+
+/* figure 1 */
+figure { margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.scroll { overflow-x: auto; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); padding: 10px; }
+.scroll svg { display: block; width: 100%; min-width: 1080px; height: auto; font-family: var(--body); }
+figcaption { color: var(--muted); font-size: 14px; max-width: 86ch; }
+.band { fill: var(--band); stroke: none; }
+.band-net { fill: var(--net-bg); }
+.band-store { fill: var(--local-bg); }
+.box { fill: var(--surface); stroke: var(--text); stroke-width: 1.3; }
+.box-net { fill: var(--surface); stroke: var(--net); stroke-width: 1.5; }
+.box-web { fill: var(--surface); stroke: var(--web); stroke-width: 1.2; }
+.cell { fill: var(--surface); stroke: var(--local); stroke-width: 1.1; }
+.bl { fill: var(--muted); font: 600 11.5px var(--mono); letter-spacing: 0.05em; }
+.t { fill: var(--text); font-size: 14.5px; font-weight: 650; }
+.tn { fill: var(--net); font-size: 14.5px; font-weight: 650; }
+.f { fill: var(--muted); font: 400 11px var(--mono); }
+.l { fill: var(--text); font-size: 13px; }
+.o { fill: var(--local); font: 500 11.5px var(--mono); }
+.cb { fill: var(--text); font: 500 12px var(--mono); }
+.cl { fill: var(--muted); font-size: 12px; }
+.al { fill: var(--muted); font-size: 12px; }
+.aln { fill: var(--net); font-size: 12px; font-weight: 500; }
+.ar { stroke: var(--text); stroke-width: 1.5; fill: none; }
+.arn { stroke: var(--net); stroke-width: 1.5; fill: none; stroke-dasharray: 5 4; }
+.ars { stroke: var(--local); stroke-width: 1.5; fill: none; }
+.ah { fill: var(--text); } .ahn { fill: var(--net); } .ahs { fill: var(--local); }
+
+/* figure 2: ladders */
+.ladders { display: flex; flex-direction: column; gap: 14px; }
+.ladder { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.lhead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; }
+.lhead .n { font: 500 12px var(--mono); color: var(--muted); }
+.lhead code { color: var(--muted); }
+.steps { list-style: none; margin: 0; padding: 0; display: flex; align-items: stretch; }
+.step { flex: 1 1 0; min-width: 0; border: 1.5px solid; border-radius: 10px; padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 5px; }
+.step .where { font: 500 11px var(--mono); letter-spacing: 0.05em; text-transform: uppercase; display: flex; align-items: center; gap: 7px; }
+.step .where b { display: inline-grid; place-items: center; width: 19px; height: 19px; border-radius: 50%; background: currentColor; }
+.step .where b span { color: var(--surface); font: 600 11px var(--mono); }
+.step strong { font-weight: 650; font-size: 15px; color: var(--text); line-height: 1.25; }
+.step p { font-size: 13.5px; line-height: 1.42; color: var(--text); }
+.step.net { border-color: var(--net); background: var(--net-bg); } .step.net .where { color: var(--net); }
+.step.local { border-color: var(--local); background: var(--local-bg); } .step.local .where { color: var(--local); }
+.step.say { border-color: var(--say); background: var(--say-bg); } .step.say .where { color: var(--say); }
+.step.web { border-color: var(--web); background: var(--web-bg); } .step.web .where { color: var(--web); }
+.drop { flex: 0 0 128px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 7px; padding: 0 8px; text-align: center; font-size: 12px; line-height: 1.3; color: var(--muted); }
+.drop .line { position: relative; width: 100%; height: 2px; background: var(--text); }
+.drop .line::after { content: ""; position: absolute; right: -1px; top: -4px; border-left: 8px solid var(--text); border-top: 5px solid transparent; border-bottom: 5px solid transparent; }
+.note { font-size: 13.5px; color: var(--muted); max-width: 96ch; }
+.note b { color: var(--text); font-weight: 600; }
+
+/* nets and tables */
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 12px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.card p { font-size: 13.5px; color: var(--muted); line-height: 1.45; }
+.card p b { color: var(--text); font-weight: 600; }
+.tbl { border-top: 3px solid var(--local); }
+.tbl h3 { font: 500 14px var(--mono); }
+.tbl ul { list-style: none; margin: 2px 0 0; padding: 0; display: flex; flex-direction: column; gap: 3px; font: 400 12.5px/1.4 var(--mono); color: var(--text); overflow-wrap: anywhere; }
+.tbl ul li.ref { color: var(--local); }
+.tbl .why { font: 400 13px/1.45 var(--body); color: var(--muted); margin-top: 4px; }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 12px; }
+.list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 7px; font-size: 13.5px; }
+.list li { display: flex; justify-content: space-between; gap: 16px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+.list li:last-child { border-bottom: 0; padding-bottom: 0; }
+.list span:last-child { color: var(--muted); font-family: var(--mono); font-size: 12.5px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+footer { color: var(--muted); font-size: 13px; }
+
+/* the criterion in plain words, and the glossary */
+.three { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 12px; }
+.pillar { background: var(--surface); border: 1px solid var(--border); border-top: 3px solid var(--text); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.pillar .kicker { font: 500 12px/1 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.pillar h3 { font-size: 19px; }
+.pillar .means { font-size: 14.5px; color: var(--text); }
+.pillar ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 9px; }
+.pillar li { font-size: 13.5px; line-height: 1.45; color: var(--muted); padding-left: 14px; position: relative; }
+.pillar li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 6px; height: 6px; border-radius: 50%; background: var(--text); }
+.pillar li b { color: var(--text); font-weight: 600; }
+.pillar .say { font-size: 13.5px; line-height: 1.45; border-left: 3px solid var(--say); background: var(--say-bg); color: var(--text); padding: 9px 11px; border-radius: 0 8px 8px 0; margin-top: auto; }
+.pillar .say b { color: var(--say); font-weight: 600; }
+.quote { border-left: 3px solid var(--text); padding: 2px 0 2px 14px; max-width: 72ch; font-size: 16px; }
+.quote span { display: block; font-size: 13px; color: var(--muted); margin-top: 4px; }
+.short { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.short th, .short td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+.short th { font: 500 11.5px var(--mono); letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+.short td:first-child { font-weight: 600; white-space: nowrap; }
+.short .n { color: var(--net); } .short .h { color: var(--local); } .short .y { color: var(--say); }
+.tablewrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 6px 8px; }
+.terms { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 0 28px; margin: 0; }
+.terms div { padding: 10px 0; border-bottom: 1px solid var(--border); }
+.terms dt { font-weight: 600; font-size: 14px; }
+.terms dd { margin: 3px 0 0; font-size: 13.5px; line-height: 1.45; color: var(--muted); }
+
+@media (max-width: 860px) {
+  h1 { font-size: 27px; }
+  .steps { flex-direction: column; }
+  .drop { flex: 0 0 auto; flex-direction: column-reverse; padding: 6px 0; }
+  .drop .line { width: 2px; height: 20px; }
+  .drop .line::after { right: -4px; top: auto; bottom: -1px; border-top: 8px solid var(--text); border-left: 5px solid transparent; border-right: 5px solid transparent; border-bottom: 0; }
+}
+</style>
+</head>
+<body>
+<main>
+
+<header class="top">
+  <span class="eyebrow">WhoSaid · build depth · 13 Dec 2026</span>
+  <h1>What WhoSaid does under the APIs</h1>
+  <p class="lede">One phone records a conversation; WhoSaid separates the voices, names them, writes the words and answers questions with the original clip. <strong>Separating and naming voices is our own pipeline and never uses the internet.</strong> Every step that does use a service has a fallback on the same computer, and the last step of every ladder is to say plainly what is missing. It never guesses a word or a name. The plain-words version comes first; the diagrams follow.</p>
+  <ul class="legend" aria-label="Colour key">
+    <li class="chip c-local"><i></i>Runs on this computer</li>
+    <li class="chip c-net"><i></i>Internet service, needs a key</li>
+    <li class="chip c-web"><i></i>The browser</li>
+    <li class="chip c-say"><i></i>Says plainly what is missing</li>
+  </ul>
+</header>
+
+<section>
+  <div class="sechead">
+    <h2>Build depth in plain words</h2>
+    <p class="quote">“The logic, data and fallbacks you built beyond the APIs”<span>Evaluation round 1, by mentors, 50 of 100 points. Below is what each of the three words means for WhoSaid.</span></p>
+  </div>
+  <div class="three">
+
+    <div class="pillar">
+      <span class="kicker">Part 1</span>
+      <h3>Logic: the thinking we wrote ourselves</h3>
+      <p class="means">An API gives back words or a sentence. Everything that decides <em>who</em> spoke, <em>when to trust</em> a result and <em>what to do next</em> is our code.</p>
+      <ul>
+        <li><b>Telling voices apart.</b> No service does this for us. The audio is cut into 1.5 second pieces, each piece is turned into a voiceprint, and pieces that sound alike are grouped into one person.</li>
+        <li><b>Putting names on voices.</b> Each group is compared with the saved voices. A strong match gets the name, a weak one gets “Priya?”, anything else is Speaker 1, 2…</li>
+        <li><b>Checking the room.</b> The app measures how noisy the room is and changes how it groups voices when it is loud.</li>
+        <li><b>Knowing when a service has failed.</b> It tells apart no internet, a Wi-Fi sign-in page, no credit and a wrong key, and stops waiting.</li>
+        <li><b>Understanding commands by rules.</b> 33 kinds of command in nine languages are understood with no AI model, 98.8% of 519 test sentences.</li>
+        <li><b>A summary without AI.</b> Promises are found by their wording (“I will…”) and dated only when one clear day is named.</li>
+        <li><b>Consent.</b> A voice is saved only after a clear “I agree”.</li>
+      </ul>
+      <p class="say"><b>In one line:</b> Sarvam and Claude only write words and sentences. Who said it, whether to trust it and what happens next is ours.</p>
+    </div>
+
+    <div class="pillar">
+      <span class="kicker">Part 2</span>
+      <h3>Data: what we measured and what we keep</h3>
+      <p class="means">Two kinds: the data we used to make decisions, and the data the app stores for each conversation.</p>
+      <ul>
+        <li><b>Real recordings to choose the model.</b> Six voiceprint models were compared on 20 real Hindi and Telugu conversations. The winner, ERes2NetV2, was the best at recognising a registered voice: 8.7% error against 10.9% for the next best.</li>
+        <li><b>Numbers chosen by testing.</b> The three thresholds (0.75 to name, 0.65 to ask, 0.35 to group) came from those recordings, and were confirmed on 10 more that were never used for tuning.</li>
+        <li><b>Noisy copies.</b> Every test recording also has copies with background noise, babble and a simulated hall, so we know how it behaves in a loud room.</li>
+        <li><b>Test sentences and clips.</b> 519 written commands and 67 recorded clips are kept as tests that can be run again after a change.</li>
+        <li><b>What is stored.</b> For each person: a name, up to 5 voiceprints (192 numbers each) and the day they agreed. For each line: who, when, the words, the language, the English and how sure the app is.</li>
+        <li><b>How each answer was reached.</b> Every conversation keeps its own record: match scores, thresholds used, timings, and what ran here or on the internet.</li>
+      </ul>
+      <p class="say"><b>In one line:</b> every number in the app was picked on real Indian recordings, and every conversation stores how its result was worked out.</p>
+    </div>
+
+    <div class="pillar">
+      <span class="kicker">Part 3</span>
+      <h3>Fallbacks: what happens when something fails</h3>
+      <p class="means">A fallback is the next thing the app tries when the first choice does not work. Each feature has an order, and the last step is always an honest message.</p>
+      <ul>
+        <li><b>Best first.</b> With a key and internet, the service does the job (Sarvam for speech, Claude or Sarvam for language).</li>
+        <li><b>Then this computer.</b> Smaller models inside the app write the words, translate to English and build the summary. Rougher, but it works with no key and no internet.</li>
+        <li><b>Then say so.</b> If the app is still unsure, the line stays empty or it says “I couldn’t find that”. It never guesses a word or a name.</li>
+        <li><b>Marked and repaired.</b> Anything a fallback wrote is flagged in the database, shown with a note on the page, and rewritten by the better step when it comes back.</li>
+        <li><b>Tested by breaking it.</b> A fake Sarvam plays each failure. With the key out of credit, 30 seconds of Hindi is still ready with words in 4.4 seconds.</li>
+      </ul>
+      <p class="say"><b>In one line:</b> with no key and no internet, a quiet-room conversation in Hindi, Telugu or English still gets voices, names, words, English and a summary.</p>
+    </div>
+
+  </div>
+
+  <div class="tablewrap">
+    <table class="short">
+      <thead><tr><th>Feature</th><th>Tried first</th><th>Then</th><th>Then</th><th>Last</th></tr></thead>
+      <tbody>
+        <tr><td>Who is speaking</td><td class="h">Our own pipeline on this computer</td><td>no fallback needed: it never uses the internet</td><td></td><td></td></tr>
+        <tr><td>Whose voice it is</td><td class="h">Saved voice, strong match</td><td class="h">“Priya?” to confirm</td><td>Speaker N, named by voice</td><td class="y">Keyboard, or Skip</td></tr>
+        <tr><td>Words of a recording</td><td class="n">Sarvam</td><td class="h">Hindi, Telugu, English models here</td><td></td><td class="y">Line stays empty, says why</td></tr>
+        <tr><td>English view</td><td class="n">Claude</td><td class="n">Sarvam Mayura</td><td class="h">IndicTrans2 here</td><td class="y">Original words stay</td></tr>
+        <tr><td>Summary, promises</td><td class="n">Claude, or Sarvam’s model</td><td class="h">Rules here, quotes only</td><td></td><td></td></tr>
+        <tr><td>Answer to a question</td><td class="h">Search here finds the lines</td><td class="n">Claude or Sarvam answers from them</td><td class="h">Best lines quoted</td><td class="y">“I couldn’t find that”</td></tr>
+        <tr><td>Hearing a command</td><td class="n">Sarvam</td><td class="h">Three small models here</td><td>The browser’s recogniser</td><td class="y">“Try again, or type”</td></tr>
+        <tr><td>Understanding it</td><td class="h">Rules here</td><td class="n">Claude or Sarvam’s model</td><td></td><td class="y">“Sorry, I didn’t understand that”</td></tr>
+        <tr><td>Speaking a reply</td><td class="n">Sarvam Bulbul v4</td><td class="n">Bulbul v3</td><td></td><td class="y">Text on screen only</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Blue is an internet service, green runs on this computer, amber is the honest last step. The detailed version of each row is in section 2.</p>
+</section>
+
+<section>
+  <div class="sechead">
+    <h2>1. One recording, from the microphone to the database</h2>
+    <p>Read left to right. The green line at the bottom of each step is what it hands to the next one; the row underneath is what it saves.</p>
+  </div>
+  <figure>
+    <div class="scroll">
+      <svg viewBox="0 0 1320 684" role="img" aria-label="A recording passes through six steps on this computer: guard, decode, separate voices, name voices, write the words, understand. Only step 5 sends audio and only step 6 sends text to internet services. Each step saves its result in SQLite or as an audio file.">
+        <defs>
+          <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="ah"/></marker>
+          <marker id="ahn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="ahn"/></marker>
+          <marker id="ahs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="ahs"/></marker>
+        </defs>
+
+        <!-- top bands -->
+        <rect class="band" x="14" y="14" width="856" height="136" rx="10"/>
+        <text class="bl" x="30" y="37">BROWSER · REACT · ANY PHONE OR LAPTOP</text>
+        <rect class="band band-net" x="878" y="14" width="428" height="136" rx="10"/>
+        <text class="bl" x="894" y="37">INTERNET · OPTIONAL · NEEDS A KEY</text>
+
+        <rect class="box-web" x="30" y="50" width="190" height="84" rx="8"/>
+        <text class="t" x="44" y="75">Microphone</text>
+        <text class="l" x="44" y="97">MediaRecorder</text>
+        <text class="l" x="44" y="115">webm/opus or mp4</text>
+
+        <rect class="box-web" x="244" y="50" width="190" height="84" rx="8"/>
+        <text class="t" x="258" y="75">Voice bar</text>
+        <text class="l" x="258" y="97">commands, names,</text>
+        <text class="l" x="258" y="115">questions (ladders 5, 6)</text>
+
+        <rect class="box-web" x="458" y="50" width="404" height="84" rx="8"/>
+        <text class="t" x="472" y="75">Screens: Processing → Name speakers → Results</text>
+        <text class="l" x="472" y="97">asks GET /api/recordings/{id} until it is ready,</text>
+        <text class="l" x="472" y="115">then shows named lines, clips and the summary</text>
+
+        <rect class="box-net" x="886" y="50" width="190" height="84" rx="8"/>
+        <text class="tn" x="900" y="75">Sarvam saaras:v4</text>
+        <text class="l" x="900" y="97">speech to words,</text>
+        <text class="l" x="900" y="115">22 Indian languages</text>
+
+        <rect class="box-net" x="1100" y="50" width="190" height="84" rx="8"/>
+        <text class="tn" x="1114" y="75">Claude or Sarvam LLM</text>
+        <text class="l" x="1114" y="97">summary and answers;</text>
+        <text class="l" x="1114" y="115">Mayura for translation</text>
+
+        <!-- this computer -->
+        <rect class="band" x="14" y="194" width="1292" height="246" rx="10"/>
+        <text class="bl" x="30" y="217">THIS COMPUTER · ONE DOCKER CONTAINER · FASTAPI · CPU ONLY · MODELS INSIDE THE IMAGE</text>
+
+        <rect class="box" x="30" y="230" width="190" height="196" rx="8"/>
+        <text class="t" x="44" y="255">1 · Guard</text>
+        <text class="f" x="44" y="273">guard.py</text>
+        <text class="l" x="44" y="298">audio and video types only</text>
+        <text class="l" x="44" y="316">50 MB, 30 minutes at most</text>
+        <text class="l" x="44" y="334">20 uploads an hour each</text>
+        <text class="l" x="44" y="352">2 jobs run, 10 wait in line</text>
+        <text class="o" x="44" y="408">→ file, random name</text>
+
+        <rect class="box" x="244" y="230" width="190" height="196" rx="8"/>
+        <text class="t" x="258" y="255">2 · Decode</text>
+        <text class="f" x="258" y="273">audio.py</text>
+        <text class="l" x="258" y="298">locked-down ffmpeg</text>
+        <text class="l" x="258" y="316">any phone format in</text>
+        <text class="l" x="258" y="334">stops at the time limit</text>
+        <text class="o" x="258" y="408">→ 16 kHz mono WAV</text>
+
+        <rect class="box" x="458" y="230" width="190" height="196" rx="8"/>
+        <text class="t" x="472" y="255">3 · Separate voices</text>
+        <text class="f" x="472" y="273">voice.py · overlap.py</text>
+        <text class="l" x="472" y="298">Silero VAD, 1.5 s windows</text>
+        <text class="l" x="472" y="316">ERes2NetV2 voiceprints</text>
+        <text class="l" x="472" y="334">room check at 14 dB SNR</text>
+        <text class="l" x="472" y="352">cluster at 0.35; capped</text>
+        <text class="l" x="472" y="370">Ward in a noisy room</text>
+        <text class="l" x="472" y="388">two at once: seg-3.0</text>
+        <text class="o" x="472" y="408">→ turns + centroids</text>
+
+        <rect class="box" x="672" y="230" width="190" height="196" rx="8"/>
+        <text class="t" x="686" y="255">4 · Name voices</text>
+        <text class="f" x="686" y="273">voice.match_speakers</text>
+        <text class="l" x="686" y="298">cosine vs saved prints</text>
+        <text class="l" x="686" y="316">0.75 and up: named</text>
+        <text class="l" x="686" y="334">0.65 to 0.75: “Priya?”</text>
+        <text class="l" x="686" y="352">below: Speaker 1, 2…</text>
+        <text class="l" x="686" y="370">named by voice after;</text>
+        <text class="l" x="686" y="388">saved only on “I agree”</text>
+        <text class="o" x="686" y="408">→ turns with names</text>
+
+        <rect class="box" x="886" y="230" width="190" height="196" rx="8"/>
+        <text class="t" x="900" y="255">5 · Write the words</text>
+        <text class="f" x="900" y="273">pipeline.py · localstt.py</text>
+        <text class="l" x="900" y="298">turns of 25 s at most</text>
+        <text class="l" x="900" y="316">Sarvam, 4 turns at once,</text>
+        <text class="l" x="900" y="334">retries, then gives up</text>
+        <text class="l" x="900" y="352">then the models here:</text>
+        <text class="l" x="900" y="370">Hindi, Telugu, English</text>
+        <text class="l" x="900" y="388">unsure line stays empty</text>
+        <text class="o" x="900" y="408">→ lines with words</text>
+
+        <rect class="box" x="1100" y="230" width="190" height="196" rx="8"/>
+        <text class="t" x="1114" y="255">6 · Understand</text>
+        <text class="f" x="1114" y="273">insights.py · memory.py</text>
+        <text class="l" x="1114" y="298">summary per person</text>
+        <text class="l" x="1114" y="316">promises with dates</text>
+        <text class="l" x="1114" y="334">answers with the clip</text>
+        <text class="l" x="1114" y="352">English view</text>
+        <text class="l" x="1114" y="370">search: SQLite FTS5</text>
+        <text class="l" x="1114" y="388">calendar link, .ics</text>
+        <text class="o" x="1114" y="408">→ summary, promises</text>
+
+        <line class="ar" x1="221" y1="328" x2="242" y2="328" marker-end="url(#ah)"/>
+        <line class="ar" x1="435" y1="328" x2="456" y2="328" marker-end="url(#ah)"/>
+        <line class="ar" x1="649" y1="328" x2="670" y2="328" marker-end="url(#ah)"/>
+        <line class="ar" x1="863" y1="328" x2="884" y2="328" marker-end="url(#ah)"/>
+        <line class="ar" x1="1077" y1="328" x2="1098" y2="328" marker-end="url(#ah)"/>
+
+        <!-- arrows between top row and the computer -->
+        <line class="ar" x1="125" y1="134" x2="125" y2="192" marker-end="url(#ah)"/>
+        <text class="al" x="134" y="177">POST /api/recordings</text>
+        <line class="ar" x1="660" y1="194" x2="660" y2="136" marker-end="url(#ah)"/>
+        <text class="al" x="669" y="177">stage, then voices and lines</text>
+        <line class="arn" x1="981" y1="228" x2="981" y2="136" marker-end="url(#ahn)" marker-start="url(#ahn)"/>
+        <text class="aln" x="990" y="177">one turn’s audio, ≤ 25 s</text>
+        <line class="arn" x1="1195" y1="228" x2="1195" y2="136" marker-end="url(#ahn)" marker-start="url(#ahn)"/>
+        <text class="aln" x="1204" y="177">text lines only</text>
+
+        <!-- storage -->
+        <rect class="band band-store" x="14" y="484" width="1292" height="186" rx="10"/>
+        <text class="bl" x="30" y="507">STORAGE · WHAT EACH STEP SAVES</text>
+        <text class="bl" x="30" y="657">DOCKER VOLUME whosaid-data → /data · SQLITE IN WAL MODE (whosaid.db) + AUDIO FILES · NOTHING IS STORED ANYWHERE ELSE</text>
+
+        <line class="ars" x1="339" y1="426" x2="339" y2="518" marker-end="url(#ahs)"/>
+        <line class="ars" x1="553" y1="426" x2="553" y2="518" marker-end="url(#ahs)"/>
+        <line class="ars" x1="767" y1="426" x2="767" y2="518" marker-end="url(#ahs)"/>
+        <line class="ars" x1="981" y1="426" x2="981" y2="518" marker-end="url(#ahs)"/>
+        <line class="ars" x1="1195" y1="426" x2="1195" y2="518" marker-end="url(#ahs)"/>
+        <text class="al" x="348" y="466">writes</text>
+        <text class="al" x="562" y="466">writes</text>
+        <text class="al" x="776" y="466">writes</text>
+        <text class="al" x="990" y="466">writes</text>
+        <text class="al" x="1204" y="466">writes</text>
+
+        <rect class="cell" x="30" y="520" width="190" height="116" rx="8"/>
+        <text class="cb" x="44" y="543">nothing saved</text>
+        <text class="cl" x="44" y="561">limits and the job queue</text>
+        <text class="cl" x="44" y="578">live in memory</text>
+
+        <rect class="cell" x="244" y="520" width="190" height="116" rx="8"/>
+        <text class="cb" x="258" y="543">/data/audio/</text>
+        <text class="cl" x="258" y="561">one WAV a conversation</text>
+        <text class="cl" x="258" y="578">+ its waveform cache;</text>
+        <text class="cl" x="258" y="595">deleted with it</text>
+
+        <rect class="cell" x="458" y="520" width="190" height="116" rx="8"/>
+        <text class="cb" x="472" y="543">speakers</text>
+        <text class="cl" x="472" y="560">centroid, best clip, colour</text>
+        <text class="cb" x="472" y="579">segments</text>
+        <text class="cl" x="472" y="596">times, confidence, overlaps</text>
+        <text class="cb" x="472" y="615">recordings</text>
+        <text class="cl" x="472" y="630">snr_db, noisy, diag</text>
+
+        <rect class="cell" x="672" y="520" width="190" height="116" rx="8"/>
+        <text class="cb" x="686" y="543">speakers</text>
+        <text class="cl" x="686" y="560">person, match score, status</text>
+        <text class="cb" x="686" y="579">people</text>
+        <text class="cl" x="686" y="596">name, up to 5 voiceprints,</text>
+        <text class="cl" x="686" y="613">consent_at, is_owner</text>
+
+        <rect class="cell" x="886" y="520" width="190" height="116" rx="8"/>
+        <text class="cb" x="900" y="543">segments</text>
+        <text class="cl" x="900" y="560">text, language</text>
+        <text class="cl" x="900" y="577">stt_failed, stt_offline</text>
+        <text class="cl" x="900" y="594">original_text (hand edits)</text>
+
+        <rect class="cell" x="1100" y="520" width="190" height="116" rx="8"/>
+        <text class="cb" x="1114" y="543">recordings.insights</text>
+        <text class="cb" x="1114" y="562">tasks</text>
+        <text class="cl" x="1114" y="579">owner, to, due_date, line</text>
+        <text class="cb" x="1114" y="598">segments.translation</text>
+        <text class="cb" x="1114" y="617">segments_fts</text>
+      </svg>
+    </div>
+    <figcaption>Steps 1 to 4 never touch the internet, and a voiceprint never leaves this computer. Step 5 sends one turn of audio at a time and step 6 sends text only; both fall back to models in the same container. On real Hindi and Telugu recordings the wrong-name rate fell from 17.0% to 3.0% in quiet rooms and from 35% to 15.7% in a simulated hall once the room check and guarded splits were added.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <div class="sechead">
+    <h2>2. The fallback ladders, in order</h2>
+    <p>Each row is tried from the left. The words on an arrow are what sends it one step to the right. Lines written by a fallback are flagged in the database and rewritten by the better step as soon as it answers.</p>
+  </div>
+  <div class="ladders">
+
+    <div class="ladder">
+      <div class="lhead"><span class="n">LADDER 1</span><h3>The words of a recording</h3><code>pipeline._transcribe_all · sarvam.py · localstt.py</code></div>
+      <ol class="steps">
+        <li class="step net"><span class="where"><b><span>1</span></b>Internet</span><strong>Sarvam saaras:v4</strong><p>Each turn is cut out and sent, 4 at once. 3 tries on 429 and 5xx, 2 when there is no reply. 5 s to connect, 25 s for an answer.</p></li>
+        <li class="drop"><span>no key · no internet · Wi-Fi sign-in page · no credit (402) · wrong key (403) · first 3 lines fail</span><span class="line"></span></li>
+        <li class="step local"><span class="where"><b><span>2</span></b>This computer</span><strong>IndicConformer + Parakeet</strong><p>Hindi, Telugu and English models. The language is picked from the models’ own confidence, so English is never written in Telugu letters. Lines flagged <code>stt_offline</code>.</p></li>
+        <li class="drop"><span>noisy room · another language · score under −0.5</span><span class="line"></span></li>
+        <li class="step say"><span class="where"><b><span>3</span></b>Says so</span><strong>The line stays empty</strong><p>Flagged <code>stt_failed</code>. The voice, the name and the audio are still there, the page says why, and Try again resends only those lines.</p></li>
+      </ol>
+      <p class="note"><b>Measured</b> with a fake Sarvam playing each failure, 30 s of Hindi: ready with words from this computer in 4.4 s when the key is out of credit, 6 to 9 s on 500 and 429, 15 s on Wi-Fi that passes no traffic.</p>
+    </div>
+
+    <div class="ladder">
+      <div class="lhead"><span class="n">LADDER 2</span><h3>The English view</h3><code>main.translate · localmt.py</code></div>
+      <ol class="steps">
+        <li class="step net"><span class="where"><b><span>1</span></b>Internet</span><strong>Claude</strong><p>60 lines in one request.</p></li>
+        <li class="drop"><span>no key · any error</span><span class="line"></span></li>
+        <li class="step net"><span class="where"><b><span>2</span></b>Internet</span><strong>Sarvam Mayura</strong><p>Line by line, 20 s each. Stops at the first failure, since the rest would fail the same way.</p></li>
+        <li class="drop"><span>no key · any error</span><span class="line"></span></li>
+        <li class="step local"><span class="where"><b><span>3</span></b>This computer</span><strong>IndicTrans2, 200M</strong><p>CTranslate2, int8, about 0.1 s a line. Lines flagged <code>translation_offline</code> with a note to check names, days and numbers.</p></li>
+        <li class="drop"><span>target is not English · model not in the image</span><span class="line"></span></li>
+        <li class="step say"><span class="where"><b><span>4</span></b>Says so</span><strong>Original words stay</strong><p>The first service error is shown as the reason.</p></li>
+      </ol>
+    </div>
+
+    <div class="ladder">
+      <div class="lhead"><span class="n">LADDER 3</span><h3>The summary and the promises</h3><code>insights.generate · localinsights.py</code></div>
+      <ol class="steps">
+        <li class="step net"><span class="where"><b><span>1</span></b>Internet</span><strong>Claude, or Sarvam’s model without a Claude key</strong><p>Structured JSON. The reply must hold an overview or people, or it counts as a failure.</p></li>
+        <li class="drop"><span>no key · no internet · no credit · not a summary</span><span class="line"></span></li>
+        <li class="step local"><span class="where"><b><span>2</span></b>This computer</span><strong>Rules, no language model</strong><p>Who spoke and for how long, each person’s two weightiest lines quoted, promises found by their wording (“I will”, “करूंगा”, “చేస్తాను”), a date only when one clear day is named. Marked on the page.</p></li>
+      </ol>
+      <p class="note"><b>Guard:</b> a failed retry never replaces a model-written summary with the rougher one. Counts and quotes only, so step 2 cannot invent anything.</p>
+    </div>
+
+    <div class="ladder">
+      <div class="lhead"><span class="n">LADDER 4</span><h3>Answering a question</h3><code>insights.ask · memory.ask · segments_fts</code></div>
+      <ol class="steps">
+        <li class="step local"><span class="where"><b><span>1</span></b>This computer</span><strong>Search first</strong><p>SQLite FTS5 with a tokenizer that keeps Indian words whole picks up to 40 lines across every conversation.</p></li>
+        <li class="drop"><span>lines found</span><span class="line"></span></li>
+        <li class="step net"><span class="where"><b><span>2</span></b>Internet</span><strong>Claude or Sarvam’s model</strong><p>Must cite line ids; ids that are not among the lines are dropped. The clip plays as proof.</p></li>
+        <li class="drop"><span>no key · the model fails</span><span class="line"></span></li>
+        <li class="step local"><span class="where"><b><span>3</span></b>This computer</span><strong>The best lines, quoted</strong><p>Keyword scoring; who said it, in which conversation, with the clip.</p></li>
+        <li class="drop"><span>nothing matches</span><span class="line"></span></li>
+        <li class="step say"><span class="where"><b><span>4</span></b>Says so</span><strong>“I couldn’t find that”</strong><p>No answer is made up.</p></li>
+      </ol>
+    </div>
+
+    <div class="ladder">
+      <div class="lhead"><span class="n">LADDER 5</span><h3>Hearing a spoken command, name or question</h3><code>speech.js hear · /api/stt · localstt.hear_short</code></div>
+      <ol class="steps">
+        <li class="step net"><span class="where"><b><span>1</span></b>Internet</span><strong>Sarvam, two readings at once</strong><p>Code-mixed and English, 8 s, one try: saying it again is quicker than a retry.</p></li>
+        <li class="drop"><span>no key · any error, 402 included</span><span class="line"></span></li>
+        <li class="step local"><span class="where"><b><span>2</span></b>This computer</span><strong>Three small models</strong><p>0.15 to 0.4 s when warm. English is judged on its own score so “yes” does not come back as “येस”.</p></li>
+        <li class="drop"><span>the server cannot hear</span><span class="line"></span></li>
+        <li class="step web"><span class="where"><b><span>3</span></b>Browser</span><strong>The browser’s recogniser</strong><p>Its words also ride along with steps 1 and 2 as one more reading of the same clip.</p></li>
+        <li class="drop"><span>no words at all</span><span class="line"></span></li>
+        <li class="step say"><span class="where"><b><span>4</span></b>Says so</span><strong>“Try again, or type”</strong><p>After two misses on a name the keyboard opens.</p></li>
+      </ol>
+    </div>
+
+    <div class="ladder">
+      <div class="lhead"><span class="n">LADDER 6</span><h3>Understanding what was meant</h3><code>nlu.py · /api/understand</code></div>
+      <ol class="steps">
+        <li class="step local"><span class="where"><b><span>1</span></b>This computer</span><strong>Rules first</strong><p>33 intents in nine languages, romanised forms and English in Indian letters. 98.8% of 519 test sentences with no model. Reads every reading of the clip.</p></li>
+        <li class="drop"><span>the rules cannot decide</span><span class="line"></span></li>
+        <li class="step net"><span class="where"><b><span>2</span></b>Internet</span><strong>Claude or Sarvam’s model</strong><p>4 s, one retry. The reply is checked: the intent must be on the list, and a name must be in what was heard or it is dropped.</p></li>
+        <li class="drop"><span>no key · timeout · unusable reply</span><span class="line"></span></li>
+        <li class="step say"><span class="where"><b><span>3</span></b>Says so</span><strong>“Sorry, I didn’t understand that”</strong><p>With what works on this screen. Nothing is searched just because nothing matched.</p></li>
+      </ol>
+      <p class="note">This ladder runs the other way round: our own code answers first and the model only gets what the rules cannot decide.</p>
+    </div>
+
+    <div class="ladder">
+      <div class="lhead"><span class="n">LADDER 7</span><h3>Putting a name on a voice</h3><code>voice.match_speakers · NameSpeakers.jsx</code></div>
+      <ol class="steps">
+        <li class="step local"><span class="where"><b><span>1</span></b>This computer</span><strong>Registered voice</strong><p>Cosine 0.75 or more against a saved print: named automatically.</p></li>
+        <li class="drop"><span>0.65 to 0.75</span><span class="line"></span></li>
+        <li class="step local"><span class="where"><b><span>2</span></b>This computer</span><strong>“Priya?”</strong><p>Shown with a question mark and confirmed or rejected by the user.</p></li>
+        <li class="drop"><span>under 0.65 · rejected</span><span class="line"></span></li>
+        <li class="step web"><span class="where"><b><span>3</span></b>By voice</span><strong>Speaker 1, 2…</strong><p>The clearest 3 to 8 s clip plays, “Who is this?”, the name is said in any language and read back.</p></li>
+        <li class="drop"><span>two misses</span><span class="line"></span></li>
+        <li class="step say"><span class="where"><b><span>4</span></b>Says so</span><strong>Keyboard, or Skip</strong><p>Skip keeps the Speaker label. A wrong name is worse than none.</p></li>
+      </ol>
+      <p class="note"><b>Consent:</b> a voice is saved only on a clear “I agree”; a murmur or a lone “haan” is not consent. A saved voice is never changed by a different-sounding voice given the same name (under 0.50).</p>
+    </div>
+
+    <div class="ladder">
+      <div class="lhead"><span class="n">LADDER 8</span><h3>Speaking a reply aloud</h3><code>speech.js say · /api/tts · share.py</code></div>
+      <ol class="steps">
+        <li class="step net"><span class="where"><b><span>1</span></b>Internet</span><strong>Sarvam Bulbul v4</strong><p>A conversational voice per language. Each MP3 is cached in <code>/data/tts</code> by a hash of the text, so a repeated prompt costs nothing.</p></li>
+        <li class="drop"><span>voice refused (400) · language without one</span><span class="line"></span></li>
+        <li class="step net"><span class="where"><b><span>2</span></b>Internet</span><strong>Bulbul v3, voice “priya”</strong><p>Covers Tamil, Malayalam and Odia too.</p></li>
+        <li class="drop"><span>no key · Sarvam not answering</span><span class="line"></span></li>
+        <li class="step say"><span class="where"><b><span>3</span></b>On screen</span><strong>Text only</strong><p>Everything spoken is always shown as well, so nothing is lost.</p></li>
+      </ol>
+    </div>
+
+  </div>
+</section>
+
+<section>
+  <div class="sechead">
+    <h2>3. Safety nets that are not ladders</h2>
+  </div>
+  <div class="grid">
+    <div class="card"><h3>Noisy room</h3><p>Under <b>14 dB</b> SNR the clustering switches to capped Ward, voices with under 5% of the speech are dropped as background, overlap notes go off and no words are written locally.</p></div>
+    <div class="card"><h3>Registering a voice</h3><p>A clip under <b>5 dB</b> or with under 2 s of speech is refused: “Too noisy to remember this voice. Move closer and try again.” Only the voiceprint is kept, never the clip.</p></div>
+    <div class="card"><h3>Tiny voices</h3><p>A cluster under <b>1 s</b> or 3% of the speech never becomes a speaker. A second voice is accepted only if it holds 15% of the speech.</p></div>
+    <div class="card"><h3>Sarvam goes down</h3><p>One dead connection marks it down for <b>10 s</b>, so other calls fail at once and do not each wait. Its state is checked every 2 minutes and Home says why.</p></div>
+    <div class="card"><h3>Restart in the middle</h3><p>Rows still processing are <b>queued again</b> on start. Processing a row twice never duplicates: it first clears that row’s partial results.</p></div>
+    <div class="card"><h3>Strangers and cost</h3><p>Each paid or heavy endpoint has a per-visitor hourly limit; demos never spend credit; 2 jobs run and 10 wait.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="sechead">
+    <h2>4. The data</h2>
+    <p>One SQLite file in WAL mode plus audio files, both in the Docker volume. Green lines are links between tables.</p>
+  </div>
+  <div class="grid">
+    <div class="card tbl"><h3>people</h3><ul><li>name</li><li>voiceprints: up to 5 × 192 numbers</li><li>consent_at</li><li>is_owner (“you”)</li></ul><p class="why">The registration print is never rotated out. Deleting a person erases every print, including the centroids in old conversations.</p></div>
+    <div class="card tbl"><h3>recordings</h3><ul><li>title, duration, audio_path</li><li>status, stage, error</li><li>snr_db, noisy</li><li>insights (JSON)</li><li>diag (JSON)</li></ul><p class="why"><code>diag</code> is how it was worked out: window counts, thresholds used, each match score, timings, what ran here and what on the internet.</p></div>
+    <div class="card tbl"><h3>speakers</h3><ul><li class="ref">→ recordings, → people</li><li>label, status, colour</li><li>match_score, suggested person</li><li>voiceprint (centroid)</li><li>clip_start, clip_end</li></ul><p class="why">Status is one of known, maybe, unknown, named, skipped.</p></div>
+    <div class="card tbl"><h3>segments</h3><ul><li class="ref">→ recordings, → speakers</li><li>start, end, confidence</li><li>text, language, translation</li><li>overlaps (who spoke over it)</li><li>original_text, original_translation</li><li>stt_failed, stt_offline, translation_offline</li></ul><p class="why">One row per turn. The three flags are what lets a better step redo a fallback’s work later.</p></div>
+    <div class="card tbl"><h3>tasks</h3><ul><li class="ref">→ speakers (owner, to), → segments (line)</li><li>text, due (the words said)</li><li>due_date, due_time</li><li>repeats, repeat_until</li><li>done, done_at</li></ul><p class="why">A date is stored only when the words name one clear day. Ticks survive a rewritten summary.</p></div>
+    <div class="card tbl"><h3>segments_fts</h3><ul><li class="ref">→ segments</li><li>text, translation</li><li>FTS5, kept in step by triggers</li></ul><p class="why">Tokenizer counts vowel signs as letters, so Hindi and Telugu words are not split.</p></div>
+  </div>
+  <div class="two">
+    <div class="card">
+      <h3>Models inside the image, read-only</h3>
+      <ul class="list">
+        <li><span>Silero VAD: finds speech</span><span>0.6 MB</span></li>
+        <li><span>3D-Speaker ERes2NetV2: voiceprints</span><span>71 MB</span></li>
+        <li><span>pyannote segmentation-3.0: two at once</span><span>6 MB</span></li>
+        <li><span>IndicConformer: Hindi, Telugu words</span><span>2 × 138 MB</span></li>
+        <li><span>Parakeet CTC 110M: English words</span><span>132 MB</span></li>
+        <li><span>IndicTrans2 200M: into English</span><span>856 MB</span></li>
+      </ul>
+      <p>All ONNX or CTranslate2 on CPU. ERes2NetV2 was picked from six voiceprint models on 20 real Hindi and Telugu recordings.</p>
+    </div>
+    <div class="card">
+      <h3>What leaves this computer, and only with a key</h3>
+      <ul class="list">
+        <li><span>One turn of audio, to write its words</span><span>Sarvam</span></li>
+        <li><span>A short command clip</span><span>Sarvam</span></li>
+        <li><span>Text lines, for summary, answers, English</span><span>Claude · Sarvam</span></li>
+        <li><span>The text of a spoken reply</span><span>Sarvam</span></li>
+      </ul>
+      <p><b>Never sent:</b> voiceprints, the people list, the whole recording. With no key and no internet, a quiet-room Hindi, Telugu or English conversation still gets voices, names, words, English and a summary.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sechead">
+    <h2>5. The terms, in plain words</h2>
+    <p>Every technical word used on this page, as you would explain it to someone who has not seen the code.</p>
+  </div>
+  <dl class="terms">
+    <div><dt>API</dt><dd>A service on the internet that another company runs. We send it something and it sends back a result. Here: Sarvam and Claude.</dd></div>
+    <div><dt>Fallback</dt><dd>The next thing to try when the first choice fails.</dd></div>
+    <div><dt>Speaker separation (diarization)</dt><dd>Working out which parts of a recording belong to which person, before anyone has a name.</dd></div>
+    <div><dt>Voiceprint</dt><dd>192 numbers that describe how a voice sounds, like a fingerprint for a voice. The audio cannot be rebuilt from it.</dd></div>
+    <div><dt>Centroid</dt><dd>The average voiceprint of one person in one conversation.</dd></div>
+    <div><dt>Cosine score</dt><dd>How alike two voiceprints are, from 0 to 1. Above 0.75 we call it the same person.</dd></div>
+    <div><dt>Threshold</dt><dd>The score at which the app changes its decision, such as 0.75 to name and 0.65 to ask.</dd></div>
+    <div><dt>Clustering</dt><dd>Grouping the pieces of audio that sound alike, so each group is one person.</dd></div>
+    <div><dt>VAD (voice activity detection)</dt><dd>Finding the parts of the audio where somebody is talking and skipping the silence.</dd></div>
+    <div><dt>SNR (signal-to-noise ratio)</dt><dd>How much louder the speech is than the room, in decibels. Under 14 dB the app treats the room as noisy.</dd></div>
+    <div><dt>Turn, or line</dt><dd>One stretch of speech by one person, 25 seconds at most. One row in the transcript.</dd></div>
+    <div><dt>Overlap</dt><dd>Two people talking at the same moment.</dd></div>
+    <div><dt>STT (speech-to-text)</dt><dd>Turning audio into written words.</dd></div>
+    <div><dt>LLM (language model)</dt><dd>An AI that reads and writes text. Here: Claude, or Sarvam’s sarvam-105b.</dd></div>
+    <div><dt>Confidence</dt><dd>How sure a model is about what it wrote. Below a limit the app shows nothing instead of a guess.</dd></div>
+    <div><dt>Code-mixed</dt><dd>Two languages in one sentence, such as Hindi with English words.</dd></div>
+    <div><dt>Intent</dt><dd>What a spoken command means, such as start, stop, “this is Ramesh”, or a question.</dd></div>
+    <div><dt>SQLite</dt><dd>A database that lives in one file on this computer. No separate database server.</dd></div>
+    <div><dt>FTS5</dt><dd>SQLite’s built-in text search, used to find lines across every conversation.</dd></div>
+    <div><dt>Flag</dt><dd>A yes or no mark on a line, such as “these words were written offline”, so it can be redone later.</dd></div>
+    <div><dt>Docker container and volume</dt><dd>The container is the box the whole app runs in. The volume is its disk, which survives a restart.</dd></div>
+    <div><dt>ONNX, CTranslate2</dt><dd>Formats that let AI models run on an ordinary laptop processor, with no graphics card.</dd></div>
+    <div><dt>Rate limit</dt><dd>A cap on how many times one visitor can use a costly feature in an hour.</dd></div>
+    <div><dt>Benchmark</dt><dd>A fixed set of recordings with known answers, used to measure how often the app is right.</dd></div>
+  </dl>
+</section>
+
+<footer>Source: <code>docs/ARCHITECTURE.md</code> and the code in <code>backend/app</code>, as built on 13 Dec 2026. Measurements are in <code>docs/benchmark.md</code>.</footer>
+
+</main>
+</body>
+</html>

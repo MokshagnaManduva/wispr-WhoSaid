@@ -1,0 +1,966 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WhoSaid v2: six design directions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Geist:wght@400..700&family=Hanken+Grotesk:wght@400..800&family=Instrument+Sans:wdth,wght@75..100,400..700&family=Newsreader:opsz,wght@6..72,400..600&family=Noto+Sans+Devanagari:wght@400..700&family=Noto+Sans+Telugu:wght@400..700&display=swap" rel="stylesheet">
+<style>
+/* ───────────────────────── Gallery chrome (deliberately plain so the directions stand out) ───────────────────────── */
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color: #1d1d1f; background: #ececee; }
+.g-head { padding: 28px 32px 8px; max-width: 1500px; margin: 0 auto; }
+.g-head h1 { font-size: 26px; margin: 0 0 6px; letter-spacing: -0.01em; }
+.g-head p { margin: 0; color: #55555c; max-width: 900px; }
+.g-bar { position: sticky; top: 0; z-index: 50; background: rgba(236,236,238,.92); backdrop-filter: blur(8px);
+  border-bottom: 1px solid #d9d9de; }
+.g-bar-in { max-width: 1500px; margin: 0 auto; padding: 10px 32px; display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+.g-group { display: inline-flex; background: #fff; border: 1px solid #d4d4da; border-radius: 10px; padding: 3px; gap: 2px; flex-wrap: wrap; }
+.g-group button { border: 0; background: none; font: inherit; font-size: 13.5px; padding: 6px 11px; border-radius: 7px; cursor: pointer; color: #333; }
+.g-group button:hover { background: #f0f0f3; }
+.g-group button.on { background: #1d1d1f; color: #fff; }
+.g-group button:focus-visible, .app :focus-visible { outline: 2px solid #3d7bff; outline-offset: 2px; }
+.g-label { font-size: 12.5px; color: #6a6a72; margin-right: -10px; }
+.g-main { max-width: 1500px; margin: 0 auto; padding: 22px 32px 60px; }
+.g-stage { display: flex; gap: 28px; align-items: flex-start; flex-wrap: wrap; }
+.frame { background: #fff; border-radius: 14px; box-shadow: 0 1px 0 #d0d0d6, 0 12px 32px rgba(30,30,40,.10); overflow: hidden; flex: none; }
+.frame.phone { border-radius: 34px; border: 9px solid #1d1d1f; }
+.frame-cap { font-size: 12.5px; color: #6a6a72; margin: 0 0 8px; }
+.scaler { transform-origin: 0 0; }
+.screen { overflow: auto; container-type: inline-size; position: relative; }
+.g-notes { margin-top: 28px; display: grid; grid-template-columns: 1.1fr 1fr 1fr; gap: 22px; background: #fff; border-radius: 14px;
+  padding: 22px 24px; border: 1px solid #dcdce1; }
+.g-notes h2 { margin: 0 0 4px; font-size: 22px; }
+.g-notes h3 { margin: 0 0 8px; font-size: 14px; color: #55555c; font-weight: 600; }
+.g-notes p, .g-notes li { font-size: 14px; color: #2b2b30; }
+.g-notes ul { padding-left: 18px; margin: 6px 0; }
+.sw { display: flex; flex-wrap: wrap; gap: 8px; }
+.sw span { display: inline-flex; flex-direction: column; font-size: 11.5px; color: #55555c; gap: 4px; }
+.sw i { width: 54px; height: 34px; border-radius: 8px; border: 1px solid rgba(0,0,0,.08); display: block; }
+.g-notes a { color: #1f5cd6; }
+.g-compare { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 26px; }
+.g-compare h4 { margin: 0 0 8px; font-size: 15px; }
+.g-compare h4 small { color: #6a6a72; font-weight: 400; }
+@media (max-width: 900px) { .g-notes { grid-template-columns: 1fr; } .g-head, .g-main, .g-bar-in { padding-left: 16px; padding-right: 16px; } }
+
+/* ───────────────────────── Shared app structure (every direction restyles this) ───────────────────────── */
+.app {
+  --s0: #2f6feb; --s1: #d6409f; --s2: #12a594; --s3: #f5a524;
+  --r: 14px; --r-s: 9px; --pad: 28px;
+  font-family: var(--f-ui), "Noto Sans Devanagari", "Noto Sans Telugu", system-ui, sans-serif;
+  background: var(--bg); color: var(--ink); min-height: 100%; font-size: 15px; line-height: 1.5;
+  display: grid; grid-template-columns: 228px minmax(0, 1fr); position: relative;
+  font-variant-numeric: tabular-nums;
+}
+.app * { box-sizing: border-box; }
+.app button { font: inherit; color: inherit; cursor: pointer; }
+.app h1, .app h2, .app h3 { font-family: var(--f-display), "Noto Sans Devanagari", sans-serif; margin: 0; line-height: 1.15; }
+.app h1 { font-size: 30px; letter-spacing: -0.015em; }
+.app h2 { font-size: 17px; }
+.app p { margin: 0; }
+.app .muted { color: var(--muted); }
+.app .i { flex: none; display: block; }
+.nav { display: flex; flex-direction: column; gap: 4px; padding: 20px 14px; border-right: 1px solid var(--line); background: var(--nav-bg, transparent); }
+.brand { display: flex; align-items: center; gap: 9px; font-family: var(--f-display); font-weight: 700; font-size: 19px; padding: 4px 8px 16px; }
+.brand .mk { width: 26px; height: 26px; border-radius: 50%; background: conic-gradient(var(--s0) 0 33%, var(--s1) 0 66%, var(--s2) 0); }
+.nav a { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: var(--r-s); color: var(--muted); text-decoration: none; font-size: 14.5px; }
+.nav a:hover { background: var(--hover); color: var(--ink); }
+.nav a.on { background: var(--hover); color: var(--ink); font-weight: 600; }
+.nav .rec { margin: 0 0 14px; display: flex; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: var(--r-s);
+  background: var(--accent); color: var(--accent-ink); padding: 11px; font-weight: 600; }
+.nav .grow { flex: 1; }
+.main { padding: var(--pad); min-width: 0; }
+.btn { display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--line); background: var(--panel); border-radius: var(--r-s);
+  padding: 8px 13px; font-size: 14px; white-space: nowrap; }
+.btn:hover { border-color: var(--muted); }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+.av { width: var(--sz, 30px); height: var(--sz, 30px); border-radius: 50%; background: var(--c); color: #fff; display: inline-grid; place-items: center;
+  font-size: calc(var(--sz, 30px) * .38); font-weight: 700; flex: none; }
+.stack { display: inline-flex; }
+.app[data-theme="dark"] .av { color: #141019; }
+.stack .av { --sz: 24px; border: 2px solid var(--panel); margin-left: -7px; }
+.stack .av:first-child { margin-left: 0; }
+.chip { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; padding: 3px 10px 3px 4px; font-size: 13px;
+  border: 1px solid color-mix(in srgb, var(--c, var(--muted)) 35%, transparent); background: color-mix(in srgb, var(--c, var(--muted)) 9%, transparent); }
+.chip .av { --sz: 20px; }
+.chip.off { opacity: .38; }
+.block { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 18px; }
+.block > h2 { margin-bottom: 12px; }
+mark { background: var(--hl); color: inherit; border-radius: 3px; padding: 0 2px; }
+
+/* Home */
+.home-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; margin-bottom: 22px; }
+.home-top p { margin-top: 6px; }
+.home-actions { display: flex; gap: 10px; }
+.home-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 18px; align-items: start; }
+.home-side { display: grid; gap: 18px; }
+.conv-item { display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; padding: 12px 6px; border-top: 1px solid var(--line); }
+.conv-item:first-of-type { border-top: 0; }
+.conv-item b { display: block; font-weight: 600; }
+.conv-item small { color: var(--muted); font-size: 13px; }
+.conv-item:hover { background: var(--hover); border-radius: var(--r-s); }
+.people-row { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* Tasks (promises) */
+.tasks { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.task { display: grid; grid-template-columns: auto 1fr; gap: 10px; padding: 8px 4px; align-items: start; }
+.task .box { width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--c, var(--muted)); background: none; padding: 0; margin-top: 2px; display: grid; place-items: center; }
+.task.done .box { background: var(--c, var(--muted)); }
+.task.done .box::after { content: ""; width: 8px; height: 5px; border: 2px solid #fff; border-top: 0; border-right: 0; transform: rotate(-45deg) translate(1px, -1px); }
+.task.done .t-text { text-decoration: line-through; color: var(--muted); }
+.task .t-meta { font-size: 13px; color: var(--muted); display: flex; gap: 8px; flex-wrap: wrap; margin-top: 2px; }
+.task .who { color: var(--c); font-weight: 600; }
+
+/* Recording */
+.recording { display: grid; place-items: center; text-align: center; min-height: 640px; gap: 22px; padding: 30px 0; }
+.rec-time { font-family: var(--f-display); font-size: 64px; font-weight: 600; letter-spacing: -0.02em; }
+.rec-state { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); }
+.rec-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--rec); animation: blink 1.2s infinite; }
+@keyframes blink { 50% { opacity: .25; } }
+.meter { display: flex; gap: 4px; align-items: center; height: 70px; }
+.meter i { width: 5px; border-radius: 3px; background: var(--ink); opacity: .8; height: 20%; animation: lvl 1.1s ease-in-out infinite; }
+@keyframes lvl { 50% { height: var(--h); } }
+.captions { max-width: 560px; display: grid; gap: 6px; }
+.captions p { color: var(--muted); font-size: 15px; }
+.captions p:last-child { color: var(--ink); font-size: 18px; }
+.app .stop { display: inline-flex; align-items: center; gap: 10px; border: 0; border-radius: 999px; background: var(--rec); color: #fff; padding: 16px 30px; font-size: 17px; font-weight: 600; }
+.hint { font-size: 13.5px; color: var(--muted); }
+
+/* Conversation */
+.conv-head { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; flex-wrap: wrap; margin-bottom: 18px; }
+.conv-head p { margin-top: 6px; color: var(--muted); font-size: 14px; }
+.conv-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.player { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 14px 16px; margin-bottom: 18px; }
+.pl-row { display: flex; align-items: center; gap: 12px; }
+.app .pl-play { width: 42px; height: 42px; border-radius: 50%; border: 0; background: var(--ink); color: var(--bg); display: grid; place-items: center; flex: none; }
+.pl-time { font-size: 13.5px; color: var(--muted); min-width: 92px; }
+.speed { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 2px; margin-left: auto; }
+.speed button { border: 0; background: none; border-radius: 999px; padding: 3px 9px; font-size: 12.5px; color: var(--muted); }
+.speed button.on { background: var(--hover); color: var(--ink); font-weight: 600; }
+.wave { position: relative; height: 56px; margin-top: 12px; display: flex; align-items: center; gap: 2px; cursor: pointer; }
+.wave b { flex: 1; border-radius: 2px; background: var(--bc); opacity: .9; min-height: 2px; }
+.turns { position: relative; height: 8px; margin-top: 6px; border-radius: 4px; background: var(--hover); overflow: hidden; }
+.turns i { position: absolute; top: 0; bottom: 0; background: var(--c); border-radius: 2px; }
+.turns i.ov { top: auto; height: 3px; background: repeating-linear-gradient(90deg, var(--c) 0 3px, transparent 3px 5px); }
+.head { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--ink); left: 0; pointer-events: none; }
+.legend { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.legend .chip { cursor: pointer; }
+.legend .stat { color: var(--muted); font-size: 12px; }
+.conv-body { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 22px; align-items: start; }
+.transcript { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.line { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; padding: 10px; border-radius: var(--r-s); transition: background .2s; }
+.line .who { font-weight: 650; color: var(--c); }
+.line .ltime { display: none; }
+.line .when { font-size: 12.5px; color: var(--muted); margin-left: 8px; }
+.line .orig { font-size: 15.5px; }
+.line .tr { font-size: 13.5px; color: var(--muted); margin-top: 3px; }
+.line .pbtn { width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--line); background: none; display: grid; place-items: center; color: var(--muted); }
+.line.active { background: color-mix(in srgb, var(--c) 10%, transparent); }
+.line.hidden { display: none; }
+.ovchip { display: inline-flex; align-items: center; gap: 5px; margin-top: 6px; font-size: 12.5px; padding: 2px 9px; border-radius: 999px;
+  border: 1px dashed color-mix(in srgb, var(--c) 60%, transparent); color: var(--c); background: none; }
+.side { display: grid; gap: 16px; }
+.ask-row { display: flex; gap: 8px; }
+.ask-row input { flex: 1; min-width: 0; font: inherit; font-size: 14px; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: var(--r-s); padding: 8px 11px; }
+.app .mic { width: 38px; height: 38px; border-radius: 50%; border: 0; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; flex: none; }
+.answer { margin-top: 12px; padding: 12px; border-radius: var(--r-s); background: var(--hover); font-size: 14px; }
+.answer .q { color: var(--muted); font-size: 13px; margin-bottom: 4px; }
+.answer .btn { margin-top: 10px; padding: 5px 10px; font-size: 13px; }
+.talk { display: grid; gap: 8px; }
+.talk div { display: grid; grid-template-columns: 70px 1fr 38px; gap: 10px; align-items: center; font-size: 13.5px; }
+.talk .bar { height: 8px; border-radius: 4px; background: var(--hover); overflow: hidden; }
+.talk .bar i { display: block; height: 100%; background: var(--c); }
+.talk-extra { font-size: 12.5px; color: var(--muted); margin-top: 8px; }
+.summary p { font-size: 14px; }
+.summary ul { margin: 8px 0 0; padding-left: 18px; font-size: 14px; }
+
+/* Person */
+.p-hero { display: grid; grid-template-columns: auto 1fr auto; gap: 22px; align-items: center; margin-bottom: 20px; }
+.p-hero .av { --sz: 88px; }
+.p-hero p { margin-top: 6px; color: var(--muted); }
+.p-stats { display: flex; gap: 26px; }
+.p-stats b { display: block; font-size: 24px; font-family: var(--f-display); }
+.p-stats span { color: var(--muted); font-size: 13px; }
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 16px; }
+.tabs button { border: 0; background: none; padding: 9px 12px; color: var(--muted); border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.tabs button.on { color: var(--ink); border-color: var(--ink); font-weight: 600; }
+.p-grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 22px; align-items: start; }
+.said { display: grid; gap: 16px; }
+.said-day h3 { font-size: 14px; font-family: var(--f-ui); font-weight: 600; margin-bottom: 6px; display: flex; justify-content: space-between; }
+.said-day ul { margin: 0; padding-left: 18px; font-size: 14.5px; }
+.quote { margin-top: 8px; padding: 10px 12px; border-left: 3px solid var(--c); background: var(--hover); border-radius: 0 var(--r-s) var(--r-s) 0; font-size: 14px; }
+.voiceprint { display: block; }
+
+/* Search + tasks */
+.find-top { display: grid; gap: 12px; margin-bottom: 18px; }
+.searchbox { display: flex; align-items: center; gap: 10px; border: 1px solid var(--line); background: var(--panel); border-radius: var(--r); padding: 12px 14px; font-size: 17px; }
+.searchbox span { flex: 1; }
+.kbd { font-size: 12px; color: var(--muted); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; }
+.filters { display: flex; gap: 8px; flex-wrap: wrap; }
+.find-grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 22px; align-items: start; }
+.result { padding: 12px 4px; border-top: 1px solid var(--line); display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: start; }
+.result:first-of-type { border-top: 0; }
+.result small { color: var(--muted); font-size: 12.5px; display: block; margin-bottom: 2px; }
+.bigask { margin-bottom: 16px; }
+.bigask .answer { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+
+/* Share */
+.share-wrap { position: relative; }
+.share-dim { filter: blur(2px); opacity: .35; pointer-events: none; }
+.sheet { position: absolute; left: 50%; top: 40px; transform: translateX(-50%); width: min(760px, 92%); background: var(--sheet, var(--panel)); color: var(--ink);
+  border: 1px solid var(--line); border-radius: calc(var(--r) + 6px); padding: 22px; box-shadow: 0 20px 60px rgba(0,0,0,.25); }
+.sheet-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 14px; }
+.opts { display: grid; gap: 8px; }
+.opt { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: center; text-align: left; border: 1px solid var(--line); background: var(--bg); border-radius: var(--r-s); padding: 11px 12px; }
+.opt:hover { border-color: var(--muted); }
+.opt b { display: block; font-weight: 600; font-size: 14.5px; }
+.opt small { color: var(--muted); font-size: 12.5px; }
+.opt .oi { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: var(--hover); }
+.minutes { border: 1px solid var(--line); border-radius: var(--r-s); padding: 16px; background: var(--bg); font-size: 13px; max-height: 330px; overflow: hidden; position: relative; }
+.minutes h3 { font-size: 16px; margin-bottom: 2px; }
+.minutes h4 { margin: 10px 0 3px; font-size: 13px; }
+.minutes ul { margin: 0; padding-left: 16px; }
+.minutes::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 60px; background: linear-gradient(transparent, var(--bg)); }
+
+/* Phone width (applies to every direction): container query on the screen */
+@container (max-width: 720px) {
+  .app { grid-template-columns: minmax(0, 1fr) !important; grid-template-rows: 1fr auto !important; padding: 0 !important; }
+  .app .nav { order: 3; position: sticky; bottom: 0; flex-direction: row; justify-content: space-around; align-items: center; padding: 8px 6px 14px;
+    border-right: 0; border-top: 1px solid var(--line); background: var(--bg); z-index: 5; gap: 0; }
+  .app .nav .brand, .app .nav .grow, .app .nav .lbl { display: none; }
+  .app .nav a { flex-direction: column; gap: 2px; font-size: 11px; padding: 6px 8px; }
+  .app .nav .rec { order: 2 !important; margin: -26px 0 0 !important; width: 52px; height: 52px; border-radius: 50% !important; padding: 0 !important; box-shadow: 0 6px 18px rgba(0,0,0,.25); }
+  .app .nav .grow { display: none !important; }
+  .app .nav .rec { flex: none !important; }
+  .wave b:nth-child(3n), .wave b:nth-child(3n+1) { display: none; }
+  .d-tags .player .wave { height: 34px; }
+  .app .nav .brand { display: none !important; }
+  .app .nav .rec span { display: none; }
+  .app .nav a:nth-of-type(n+3) { order: 3; }
+  .app .main { padding: 18px 16px 24px; }
+  .app h1 { font-size: 24px; }
+  .home-grid, .conv-body, .p-grid, .find-grid, .sheet-grid { grid-template-columns: minmax(0, 1fr) !important; }
+  .home-actions .btn:not(.primary) { display: none; }
+  .p-hero { grid-template-columns: auto 1fr; }
+  .p-hero .p-stats { grid-column: 1 / -1; }
+  .p-hero .av { --sz: 64px; }
+  .speed { display: none; }
+  .conv-actions .btn span { display: none; }
+  .sheet { top: auto; bottom: 0; transform: none; left: 0; width: 100%; border-radius: 22px 22px 0 0; position: fixed; z-index: 9; }
+  .d-dusk .nav .rec { background: radial-gradient(circle at 42% 38%, #fffaf0, #f2a65a 55%, #b36ad1) !important; border: 0 !important; }
+  .d-dusk .nav .rec::before { display: none; }
+  .minutes { display: none; }
+  .recording { min-height: 560px; }
+  .rec-time { font-size: 52px; }
+}
+
+/* ═════════════ 1. NAME TAGS (after SPOT) ═════════════ */
+.d-tags { --f-ui: "Bricolage Grotesque"; --f-display: "Bricolage Grotesque";
+  --bg: #ffffff; --panel: #f4f3f8; --ink: #17141f; --muted: #686377; --line: #e6e3ee; --hover: #ebe9f2;
+  --accent: #ff5a1f; --accent-ink: #fff; --rec: #ff3d2e; --hl: #ffe08a;
+  --s0: #3d6bff; --s1: #e2338a; --s2: #0f9f6c; --s3: #e8920b; --r: 22px; --r-s: 14px; }
+.d-tags[data-theme="dark"] { --bg: #18151f; --panel: #221e2c; --ink: #f6f4fb; --muted: #aaa4b8; --line: #343041; --hover: #2c2838;
+  --accent: #ff6a33; --s0: #7f9dff; --s1: #ff6fb1; --s2: #3fd59c; --s3: #ffc14f; --hl: #6b4f0c; }
+.d-tags { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+.d-tags .nav { flex-direction: row; align-items: center; border-right: 0; padding: 14px 24px; gap: 6px; }
+.d-tags .nav .brand { padding: 0 14px 0 0; font-weight: 800; }
+.d-tags .nav .grow { display: block; }
+.d-tags .nav a { border-radius: 999px; padding: 7px 14px; }
+.d-tags .nav .rec { order: 9; margin: 0; border-radius: 999px; padding: 10px 20px; }
+.d-tags h1 { font-size: 40px; font-weight: 800; letter-spacing: -0.03em; }
+.d-tags .btn { border-radius: 999px; }
+.d-tags .block { border: 0; }
+.d-tags .main { max-width: 1180px; width: 100%; margin: 0 auto; }
+.d-tags .player { border: 0; border-radius: 34px; padding: 10px 22px 12px 10px; display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; column-gap: 14px; align-items: center; }
+.d-tags .player .pl-row { display: contents; }
+.d-tags .player .pl-play { grid-column: 1; grid-row: 1; } .d-tags .player .pl-time { grid-column: 2; grid-row: 1; }
+.d-tags .player .wave { grid-column: 3; grid-row: 1; margin: 0; height: 40px; }
+.d-tags .player .speed { grid-column: 4; grid-row: 1; margin: 0; }
+.d-tags .player .turns { display: none; }
+.d-tags .player .legend { grid-column: 1 / -1; margin-top: 10px; padding-left: 6px; }
+.d-tags .wave b { border-radius: 3px; }
+.d-tags .transcript { gap: 26px; padding-top: 14px; }
+.d-tags .line { position: relative; background: color-mix(in srgb, var(--c) 9%, var(--panel)); border-radius: 22px 22px 22px 6px;
+  padding: 18px 16px 12px; grid-template-columns: minmax(0, 1fr) auto; max-width: 86%; }
+.d-tags .line[data-side="r"] { margin-left: auto; border-radius: 22px 22px 6px 22px; }
+.d-tags .line > .av { display: none; }
+.d-tags .line .who { position: absolute; top: -13px; left: 14px; background: var(--c); color: #fff; padding: 2px 11px 3px; border-radius: 4px 999px 999px 999px; font-size: 13px; }
+.d-tags[data-theme="dark"] .line .who { color: #17141f; }
+.d-tags .line[data-side="r"] .who { left: auto; right: 14px; border-radius: 999px 4px 999px 999px; }
+.d-tags .line .when { position: absolute; top: -11px; left: auto; right: 16px; font-size: 12px; }
+.d-tags .line[data-side="r"] .when { right: auto; left: 16px; }
+.d-tags .line.active { outline: 2px solid var(--c); }
+.d-tags .ovchip { border-style: solid; }
+.d-tags .p-hero .av { border-radius: 4px 999px 999px 999px; }
+.d-tags .searchbox, .d-tags .ask-row input { border-radius: 999px; }
+.d-tags .rec-time { font-weight: 800; font-size: 88px; letter-spacing: -0.04em; }
+.d-tags .sheet { border-radius: 30px; }
+
+/* ═════════════ 2. TAPE (after FinalFinal) ═════════════ */
+.d-tape { --f-ui: "Archivo"; --f-display: "Archivo";
+  --bg: #eef2ff; --panel: #ffffff; --ink: #0a1e6e; --muted: #5162a3; --line: #ccd5f4; --hover: #e2e8fd;
+  --accent: #0a1e6e; --accent-ink: #fff; --rec: #ef3b24; --hl: #ffd86b;
+  --s0: #1f73e0; --s1: #d9480f; --s2: #08876a; --s3: #8f3fd1; --r: 6px; --r-s: 4px; }
+.d-tape[data-theme="dark"] { --bg: #0b2380; --panel: #0e2b97; --ink: #f2f5ff; --muted: #a9bbff; --line: #2b4bbb; --hover: #15339f;
+  --accent: #f2f5ff; --accent-ink: #0b2380; --s0: #8ec5ff; --s1: #ffae84; --s2: #7ff0c4; --s3: #e2b8ff; --hl: #4d5bd1; }
+.d-tape::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .13; mix-blend-mode: multiply; z-index: 0;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+.d-tape[data-theme="dark"]::before { mix-blend-mode: screen; opacity: .09; }
+.d-tape > * { position: relative; z-index: 1; }
+.d-tape h1, .d-tape h2 { font-stretch: 62%; font-weight: 850; letter-spacing: -0.01em; }
+.d-tape h1 { font-size: 64px; line-height: .95; }
+.d-tape h2 { font-size: 22px; }
+.d-tape .brand { font-stretch: 62%; font-weight: 900; font-size: 30px; }
+.d-tape .brand .mk { display: none; }
+.d-tape .nav .rec { border-radius: 999px; }
+.d-tape .block, .d-tape .player { border-width: 1.5px; border-color: var(--ink); background: transparent; }
+.d-tape .btn { border-color: var(--ink); background: transparent; border-radius: 999px; }
+.d-tape .btn.primary { background: var(--ink); color: var(--bg); }
+.d-tape .player { border: 0; padding: 0; }
+.d-tape .pl-time { font-stretch: 62%; font-weight: 850; font-size: 72px; color: var(--ink); line-height: 1; min-width: 0; letter-spacing: -0.02em; }
+.d-tape .pl-time small { font-size: 28px; color: var(--muted); }
+.d-tape .pl-play { width: 64px; height: 64px; background: var(--ink); color: var(--bg); }
+.d-tape .wave { height: 150px; gap: 3px; }
+.d-tape .wave b { border-radius: 0; }
+.d-tape .turns { height: 4px; }
+.d-tape .conv-body { grid-template-columns: minmax(0, 1fr) 300px; }
+.d-tape .line { grid-template-columns: 74px minmax(0, 1fr) auto; padding: 12px 0; border-radius: 0; border-top: 1px solid var(--line); opacity: .5; }
+.d-tape .line > .av { display: none; }
+.d-tape .line .ltime { display: block; font-stretch: 62%; font-weight: 800; font-size: 22px; line-height: 1.3; }
+.d-tape .line .when { display: none; }
+.d-tape .line .orig { font-size: 22px; line-height: 1.35; font-weight: 500; }
+.d-tape .line.active, .d-tape .line:hover { opacity: 1; background: none; }
+.d-tape .line.active .orig { font-weight: 650; }
+.d-tape .chip { border-radius: 999px; background: transparent; }
+.d-tape .rec-time { font-stretch: 62%; font-weight: 900; font-size: 160px; line-height: .9; }
+.d-tape .meter i { background: var(--ink); width: 7px; border-radius: 0; }
+.d-tape .stop { background: var(--rec); }
+.d-tape .sheet { border: 1.5px solid var(--ink); background: var(--bg); border-radius: 8px; }
+.d-tape .p-stats b { font-stretch: 62%; font-weight: 850; font-size: 44px; }
+
+/* ═════════════ 3. PLANNER (after Woday, with Tirus's "who promised what") ═════════════ */
+.d-plan { --f-ui: "Geist"; --f-display: "Geist";
+  --bg: #e9e9ec; --panel: #ffffff; --ink: #19191b; --muted: #74747b; --line: #ececef; --hover: #f2f2f4;
+  --accent: #f0392f; --accent-ink: #fff; --rec: #f0392f; --hl: #fff1a8; --nav-bg: #f7f7f8;
+  --s0: #2f6feb; --s1: #c2348f; --s2: #0f9688; --s3: #e39a0e; --r: 16px; --r-s: 9px; }
+.d-plan[data-theme="dark"] { --bg: #000000; --panel: #1d1d20; --ink: #f4f4f5; --muted: #9d9da6; --line: #2c2c31; --hover: #29292e; --nav-bg: #151517;
+  --s0: #6e9dff; --s1: #f07bc5; --s2: #3ccfbd; --s3: #ffc44d; --hl: #5c4c0c; }
+.d-plan { padding: 14px; grid-template-columns: 228px minmax(0, 1fr) 300px; gap: 0; }
+.d-plan .nav { border: 0; background: var(--nav-bg); border-radius: 22px 0 0 22px; }
+.d-plan .main { background: var(--panel); }
+.d-plan .promises-col { display: block; background: var(--panel); border-left: 1px solid var(--line); border-radius: 0 22px 22px 0; padding: 24px 18px; }
+.d-plan .promises-col h2 { margin-bottom: 4px; }
+.d-plan .block { border: 0; padding: 0; background: none; }
+.d-plan h1 { font-size: 30px; font-weight: 650; }
+.d-plan .datestrip { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin: 4px 0 22px; text-align: center; }
+.d-plan .datestrip div { padding: 8px 0; border-radius: 12px; font-size: 13px; color: var(--muted); }
+.d-plan .datestrip b { display: block; font-size: 18px; color: var(--ink); }
+.d-plan .datestrip .on { border: 1.5px solid var(--accent); color: var(--accent); }
+.d-plan .datestrip .on b { color: var(--accent); }
+.d-plan .datestrip i { display: block; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); margin: 3px auto 0; }
+.d-plan .goodline { background: var(--hover); border-radius: 12px; padding: 10px 14px; margin-bottom: 18px; font-size: 14.5px; }
+.d-plan .goodline .chip { margin: 0 2px; }
+.d-plan .player { background: var(--hover); border: 0; }
+.d-plan .conv-body, .d-plan .p-grid, .d-plan .find-grid { grid-template-columns: 1fr; }
+.d-plan .conv-body .side, .d-plan .p-grid > .side { order: -1; grid-template-columns: 1fr 1fr; }
+.d-plan .side .side-promises, .d-plan .side .side-talk, .d-plan .find-grid > .side { display: none; }
+.d-plan .home-grid { grid-template-columns: 1fr; }
+.d-plan .home-grid .home-side .promises-block { display: none; }
+.app:not(.d-plan) .promises-col, .app:not(.d-plan) .datestrip, .app:not(.d-plan) .goodline { display: none; }
+@container (max-width: 720px) {
+  .d-plan { padding: 0; }
+  .d-plan .nav, .d-plan .main { border-radius: 0; }
+  .d-plan .promises-col { display: none; }
+  .d-plan .conv-body .side, .d-plan .p-grid > .side { grid-template-columns: 1fr; }
+  .d-plan .side .side-promises, .d-plan .home-grid .home-side .promises-block { display: block; }
+  .d-plan .datestrip { grid-template-columns: repeat(5, 1fr); }
+  .d-plan .datestrip div:nth-child(n+6) { display: none; }
+}
+
+/* ═════════════ 4. LANES (after Copy Haste) ═════════════ */
+.d-lanes { --f-ui: "Hanken Grotesk"; --f-display: "Hanken Grotesk";
+  --bg: #f3f4f7; --panel: rgba(255,255,255,.75); --ink: #14161c; --muted: #646a78; --line: rgba(20,22,28,.1); --hover: rgba(20,22,28,.05);
+  --accent: #14161c; --accent-ink: #fff; --rec: #ff4d3d; --hl: #ffe27a;
+  --s0: #2563eb; --s1: #db2777; --s2: #059669; --s3: #d97706; --r: 16px; --r-s: 10px;
+  background: radial-gradient(55% 40% at 15% 0%, rgba(90,120,255,.22), transparent 70%), radial-gradient(45% 35% at 85% 0%, rgba(255,140,70,.2), transparent 70%), #f3f4f7; }
+.d-lanes[data-theme="dark"] { --bg: #15171d; --panel: rgba(255,255,255,.045); --ink: #eef0f5; --muted: #9aa1b2; --line: rgba(255,255,255,.09); --hover: rgba(255,255,255,.06);
+  --accent: #eef0f5; --accent-ink: #14161c; --s0: #7aa2ff; --s1: #ff7ab8; --s2: #4fe0ac; --s3: #ffc35a; --hl: #5a4a10;
+  background: radial-gradient(55% 40% at 15% 0%, rgba(90,110,255,.35), transparent 70%), radial-gradient(45% 35% at 85% 0%, rgba(255,120,60,.25), transparent 70%), #15171d; }
+.d-lanes { grid-template-columns: 68px minmax(0, 1fr); }
+.d-lanes .nav { padding: 16px 10px; align-items: center; }
+.d-lanes .nav .brand { padding: 0 0 14px; }
+.d-lanes .nav .brand span, .d-lanes .nav .lbl { display: none; }
+@container (min-width: 721px) { .d-lanes .nav a span { display: none; } }
+.d-lanes .nav a { padding: 10px; justify-content: center; }
+.d-lanes .nav .rec { width: 44px; height: 44px; border-radius: 12px; padding: 0; }
+.d-lanes .nav .rec span { display: none; }
+.d-lanes .block, .d-lanes .player, .d-lanes .searchbox, .d-lanes .sheet { backdrop-filter: blur(14px); }
+.d-lanes .cmd { display: flex; align-items: center; gap: 10px; border: 1px solid var(--line); background: var(--panel); border-radius: 12px; padding: 9px 14px; color: var(--muted);
+  margin: 0 auto 22px; max-width: 620px; font-size: 14.5px; }
+.d-lanes .cmd span { flex: 1; }
+.app:not(.d-lanes) .cmd { display: none; }
+.d-lanes h1 { font-weight: 750; letter-spacing: -0.025em; }
+.d-lanes .conv-body { grid-template-columns: 1fr; }
+.d-lanes .conv-body .side { order: -1; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.d-lanes .conv-body .side .side-promises { order: 3; } .d-lanes .conv-body .side .side-talk { order: 4; } .d-lanes .conv-body .side .summary { order: 2; }
+.d-lanes .transcript { display: grid; grid-template-columns: 54px repeat(var(--n), minmax(0, 1fr)); gap: 6px 12px; }
+.d-lanes .lane-h { display: flex; align-items: center; gap: 8px; padding: 0 4px 10px; border-bottom: 2px solid var(--c); font-weight: 650; grid-row: 1; }
+.d-lanes .lane-h small { color: var(--muted); font-weight: 400; margin-left: auto; }
+.d-lanes .line { grid-column: calc(var(--lane) + 2); grid-template-columns: minmax(0, 1fr) auto; background: var(--panel); border: 1px solid var(--line); padding: 10px 12px; }
+.d-lanes .line > .av, .d-lanes .line .who { display: none; }
+.d-lanes .line .when { margin: 0; display: block; font-size: 12px; }
+.d-lanes .line.active { border-color: var(--c); background: color-mix(in srgb, var(--c) 12%, var(--panel)); }
+.d-lanes .gut { grid-column: 1; font-size: 12.5px; color: var(--muted); padding-top: 12px; }
+.app:not(.d-lanes) .lane-h, .app:not(.d-lanes) .gut { display: none; }
+@container (max-width: 720px) {
+  .d-lanes .transcript { grid-template-columns: 1fr; }
+  .d-lanes .lane-h, .d-lanes .gut { display: none; }
+  .d-lanes .line { grid-column: 1 !important; grid-row: auto !important; border-left: 4px solid var(--c); }
+  .d-lanes .line .who { display: inline; }
+  .d-lanes .conv-body .side { grid-template-columns: 1fr !important; }
+}
+
+/* ═════════════ 5. HALDI (after IDENTIA) ═════════════ */
+.d-haldi { --f-ui: "Instrument Sans"; --f-display: "Instrument Sans";
+  --bg: #ffffff; --panel: #fdf2f5; --ink: #251019; --muted: #7c5e6a; --line: #f0dbe2; --hover: #fae6ec;
+  --accent: #d2186b; --accent-ink: #fff; --rec: #e8432e; --hl: #ffd34d;
+  --grad: linear-gradient(130deg, #f7b500 0%, #ee5a24 48%, #d2186b 100%);
+  --s0: #1e5fd0; --s1: #c4166a; --s2: #0b8566; --s3: #d76d00; --r: 18px; --r-s: 10px; }
+.d-haldi[data-theme="dark"] { --bg: #24101a; --panel: #321824; --ink: #fff1f5; --muted: #d6b1c0; --line: #4b2637; --hover: #3d1e2c;
+  --accent: #ff4f95; --s0: #79a8ff; --s1: #ff6fae; --s2: #49d6a8; --s3: #ffad4d; --hl: #6d4a0a; }
+.d-haldi { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+.d-haldi .nav { flex-direction: row; align-items: center; border-right: 0; border-bottom: 1px solid var(--line); padding: 12px 24px; gap: 4px; }
+.d-haldi .nav .brand { padding: 0 16px 0 0; }
+.d-haldi .nav .brand .mk { background: var(--grad); border-radius: 7px; transform: skewX(-12deg); }
+.d-haldi .nav .grow { display: block; }
+.d-haldi .nav .rec { order: 9; margin: 0; padding: 9px 18px; border-radius: 10px; }
+.d-haldi h1 { font-stretch: 85%; font-weight: 650; font-size: 38px; letter-spacing: -0.02em; }
+.d-haldi .tag { display: inline-block; font-size: 12px; padding: 3px 13px; border: 0; background: color-mix(in srgb, currentColor 16%, transparent); font-weight: 600; clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%); border-radius: 0; }
+.app:not(.d-haldi) .tag { border: 0; padding: 0; }
+.d-haldi .panels { display: grid; grid-template-columns: 1.35fr 1fr 1fr; gap: 8px; height: 230px; margin-bottom: 22px; }
+.d-haldi .panels > div { background: var(--grad); background-size: 300% 100%; color: #fff; padding: 22px; display: flex; flex-direction: column; justify-content: space-between; }
+.d-haldi .panels > div:nth-child(1) { clip-path: polygon(0 0, 100% 0, 88% 100%, 0 100%); border-radius: 18px 0 0 18px; background-position: 0 0; }
+.d-haldi .panels > div:nth-child(2) { clip-path: polygon(12% 0, 100% 0, 90% 100%, 0 100%); margin-left: -60px; background-position: 50% 0; }
+.d-haldi .panels > div:nth-child(3) { clip-path: polygon(10% 0, 100% 0, 100% 100%, 0 100%); margin-left: -60px; border-radius: 0 18px 18px 0; background-position: 100% 0; }
+.d-haldi .panels b { font-size: 26px; font-stretch: 85%; line-height: 1.1; }
+.d-haldi .panels .tag { align-self: flex-start; }
+.d-haldi .panels > div:nth-child(n+2) { padding-left: 84px; }
+.d-haldi .panels .btn { background: #fff; color: #251019; border: 0; align-self: flex-start; }
+.app:not(.d-haldi) .panels, .app:not(.d-haldi) .voiceprint { display: none; }
+.d-haldi .p-hero { background: var(--grad); color: #fff; border-radius: 22px; padding: 26px; grid-template-columns: auto 1fr auto; }
+.d-haldi .p-hero .av { display: none; }
+.d-haldi .p-hero p, .d-haldi .p-hero .p-stats span { color: rgba(255,255,255,.85); }
+.d-haldi .p-hero h1 { font-size: 46px; }
+.d-haldi .p-hero .tag { margin: 10px 6px 0 0; }
+.d-haldi .player, .d-haldi .block { background: var(--panel); border: 0; }
+.d-haldi .line .when { font-size: 11.5px; }
+.d-haldi .turns { height: 12px; border-radius: 0; }
+.d-haldi .turns i { border-radius: 0; clip-path: polygon(3px 0, 100% 0, calc(100% - 3px) 100%, 0 100%); }
+.d-haldi .stop { background: var(--grad); }
+.d-haldi .rec-time { font-stretch: 85%; font-size: 84px; }
+@container (max-width: 720px) {
+  .d-haldi .panels { grid-template-columns: 1fr; height: auto; }
+  .d-haldi .panels > div { clip-path: none !important; margin: 0 !important; border-radius: 16px !important; min-height: 120px; }
+  .d-haldi .panels > div:nth-child(n+2) { display: none; }
+  .d-haldi .p-hero { grid-template-columns: 1fr; }
+}
+
+/* ═════════════ 6. DUSK (after Gnista) ═════════════ */
+.d-dusk { --f-ui: "Newsreader"; --f-display: "Newsreader";
+  --bg: #f7f1fa; --panel: rgba(255,255,255,.6); --ink: #2a2040; --muted: #6e6187; --line: rgba(42,32,64,.12); --hover: rgba(42,32,64,.06);
+  --accent: #2a2040; --accent-ink: #fff; --rec: #c4472f; --hl: #ffe1b0;
+  --s0: #3456c8; --s1: #b3307a; --s2: #217f63; --s3: #b8650c; --r: 20px; --r-s: 12px;
+  background: radial-gradient(70% 55% at 0% 100%, rgba(255,190,130,.45), transparent 65%), radial-gradient(60% 55% at 100% 85%, rgba(170,140,240,.4), transparent 65%), #f7f1fa;
+  font-size: 16.5px; }
+.d-dusk[data-theme="dark"] { --bg: #1d1529; --panel: rgba(255,255,255,.05); --ink: #f4eef8; --muted: #bcb0cf; --line: rgba(255,255,255,.12); --hover: rgba(255,255,255,.07);
+  --accent: #f4eef8; --accent-ink: #1d1529; --s0: #9db2ff; --s1: #ff9ccc; --s2: #7fe0bd; --s3: #ffc684; --hl: #6a4a1c;
+  background: radial-gradient(70% 55% at 0% 100%, rgba(201,138,75,.5), transparent 65%), radial-gradient(60% 55% at 100% 85%, rgba(110,70,190,.55), transparent 65%), #1d1529; }
+.d-dusk { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+.d-dusk .nav { flex-direction: row; align-items: center; border: 0; padding: 18px 28px; gap: 2px; }
+.d-dusk .nav .brand { font-weight: 500; font-size: 24px; padding: 0 20px 0 0; }
+.d-dusk .nav .brand .mk { display: none; }
+.d-dusk .nav .grow { display: block; }
+.d-dusk .nav .rec { order: 9; margin: 0; border-radius: 999px; padding: 8px 18px; background: none; color: var(--ink); border: 1px solid var(--line); }
+.d-dusk .nav .rec::before { content: ""; width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #fff6e3, #f2a65a 55%, rgba(242,166,90,0) 72%); box-shadow: 0 0 12px #f2a65a; }
+.d-dusk .nav .rec .i { display: none; }
+.d-dusk .main { max-width: 760px; width: 100%; margin: 0 auto; }
+.d-dusk h1 { font-weight: 450; font-size: 44px; letter-spacing: -0.02em; }
+.d-dusk h2 { font-weight: 500; font-size: 20px; }
+.d-dusk .home-grid, .d-dusk .conv-body, .d-dusk .p-grid, .d-dusk .find-grid { grid-template-columns: 1fr; }
+.d-dusk .block, .d-dusk .player { backdrop-filter: blur(10px); }
+.d-dusk .btn { border-radius: 999px; background: var(--panel); }
+.d-dusk .btn.primary { background: var(--accent); color: var(--accent-ink); }
+.d-dusk .line { grid-template-columns: minmax(0, 1fr) auto; padding: 14px 6px; border-radius: 0; border-top: 1px solid var(--line); }
+.d-dusk .line > .av { display: none; }
+.d-dusk .line .who { font-family: "Hanken Grotesk"; font-size: 13px; font-weight: 600; }
+.d-dusk .line .orig { font-size: 20px; line-height: 1.45; }
+.d-dusk .line .tr { font-style: italic; font-size: 15px; }
+.d-dusk .orb { width: var(--o, 120px); height: var(--o, 120px); border-radius: 50%; border: 0; padding: 0;
+  background: radial-gradient(circle at 42% 38%, #fffaf0 0%, #ffd9a6 22%, #f2a65a 46%, rgba(190,110,200,.35) 66%, rgba(190,110,200,0) 72%);
+  box-shadow: 0 0 60px rgba(242,166,90,.45); animation: breathe 3.2s ease-in-out infinite; }
+@keyframes breathe { 50% { transform: scale(1.06); box-shadow: 0 0 90px rgba(242,166,90,.6); } }
+.app:not(.d-dusk) .orb { display: none; }
+.d-dusk .mic { background: radial-gradient(circle at 42% 38%, #fffaf0, #f2a65a 55%, #b36ad1); color: #2a2040; }
+.d-dusk .meter { display: none; }
+.d-dusk .recording .orb { --o: 260px; }
+.d-dusk .rec-time { font-weight: 400; font-size: 56px; }
+.d-dusk .stop { background: none; color: var(--ink); border: 1px solid var(--line); }
+.d-dusk .home-orb { display: flex; flex-direction: column; align-items: center; gap: 14px; margin: 10px 0 30px; text-align: center; }
+.app:not(.d-dusk) .home-orb { display: none; }
+.d-dusk .home-top .home-actions { display: none; }
+.d-dusk .sheet { backdrop-filter: blur(20px); background: color-mix(in srgb, var(--bg) 70%, transparent); }
+.d-dusk[data-theme="dark"] .sheet { background: rgba(29,21,41,.85); }
+
+@media (prefers-reduced-motion: reduce) { .app *, .app *::before { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+
+<header class="g-head">
+  <h1>WhoSaid v2: six design directions</h1>
+  <p>Each direction shows the same six screens with real content from the clinic-visit demo, including the new
+  features planned for v2: a player with a speaker timeline, person pages, search across conversations, a task list and
+  sharing. Every direction starts from an Awwwards-listed site (credited below the preview). Pick one, or mix parts:
+  "Tape's player with Planner's layout" is a fine answer. Things to try: press ▶ in the player, tap the timeline, tap a
+  speaker to filter, tick a task.</p>
+</header>
+
+<nav class="g-bar" aria-label="Gallery controls">
+  <div class="g-bar-in">
+    <span class="g-label">Direction</span><div class="g-group" id="dirs"></div>
+    <span class="g-label">Screen</span><div class="g-group" id="screens"></div>
+    <span class="g-label">Width</span><div class="g-group" id="widths"></div>
+    <span class="g-label">Theme</span><div class="g-group" id="themes"></div>
+  </div>
+</nav>
+
+<main class="g-main">
+  <div id="stage"></div>
+  <section id="notes"></section>
+</main>
+
+<script>
+// ───────────────────────── Content (real demo data) ─────────────────────────
+const PEOPLE = [
+  { id: 0, name: 'Rahul', init: 'R', side: 'l' },
+  { id: 1, name: 'Dr Rao', init: 'DR', side: 'r', registered: true },
+  { id: 2, name: 'Sunita', init: 'S', side: 'l' },
+];
+const DUR = 51.3;
+const LINES = [
+  [0, 0.6, 6.74, 'Doctor sahab, mummy ki sugar kal se zyada aa rahi hai. Morning mein two hundred ten thi.', "Doctor, Mom's sugar has been high since yesterday. It was 210 this morning."],
+  [1, 7.34, 11.62, 'मैं रिपोर्ट देख लेती हूँ। दवाई अभी दिन में कितनी बार ले रही हैं?', 'Let me look at the report. How many times a day is she taking the medicine now?'],
+  [2, 12.22, 16.12, 'Subah ek tablet leti hoon. Raat ko kabhi kabhi bhool jaati hoon.', 'I take one tablet in the morning. Sometimes I forget at night.'],
+  [1, 16.72, 22.48, 'ठीक है। अब से दिन में दो टैबलेट, एक सुबह नाश्ते के बाद और एक रात को खाने के बाद।', 'Okay. From now on, two tablets a day: one after breakfast and one after dinner.'],
+  [0, 23.08, 27.0, 'Okay, two tablets a day. Aur khaane mein kya change karna hai?', 'Okay, two tablets a day. And what should change in her food?'],
+  [1, 27.6, 34.57, 'मीठा बिल्कुल बंद, चावल कम, और रोज़ बीस मिनट चलना है। दो हफ्ते बाद फिर से शुगर टेस्ट करवाइए।', 'No sweets at all, less rice, and a 20-minute walk every day. Get the sugar test done again after two weeks.'],
+  [2, 35.17, 39.16, 'Theek hai doctor, main roz walk karungi. Rahul, tum test book kar dena.', 'Okay doctor, I will walk every day. Rahul, you book the test.', [0, 37.9, 39.0]],
+  [0, 39.76, 45.33, 'Haan, main Saturday ka test book kar dunga, aur report aapko WhatsApp kar dunga.', 'Yes, I will book the test for Saturday and WhatsApp you the report.'],
+  [1, 45.93, 51.27, 'बढ़िया। अगर चक्कर आए या शुगर तीन सौ से ऊपर जाए, तो तुरंत फ़ोन कीजिए।', 'Great. If she feels dizzy or the sugar goes above 300, call immediately.'],
+];
+const CONVS = [
+  { t: 'Clinic visit with Dr Rao', when: 'Today, 6:10 pm', len: '0:51', lang: 'Hindi and English', ppl: [['R', 0], ['DR', 1], ['S', 2]] },
+  { t: 'Talking about Premchand', when: 'Yesterday', len: '1:15', lang: 'Hindi', ppl: [['A', 0], ['M', 2], ['S3', 3]] },
+  { t: 'Group discussion on equality', when: '3 Dec', len: '3:22', lang: 'Telugu', ppl: [['K', 0], ['L', 1], ['V', 2], ['S4', 3]] },
+  { t: 'Friends on AI tools', when: '1 Dec', len: '1:00', lang: 'Hindi', ppl: [['N', 1], ['P', 3]] },
+  { t: 'Clinic visit, first follow-up', when: '28 Nov', len: '2:40', lang: 'Hindi', ppl: [['R', 0], ['DR', 1], ['S', 2]] },
+];
+const TASKS = [
+  { who: 0, text: 'Book the sugar test and WhatsApp the report to Dr Rao', due: 'Saturday', from: 'Clinic visit, today' },
+  { who: 2, text: 'Walk for 20 minutes', due: 'Every day', from: 'Clinic visit, today' },
+  { who: 2, text: 'Take the second tablet after dinner', due: 'Every night', from: 'Clinic visit, today' },
+  { who: 1, text: 'Send the new prescription on WhatsApp', due: '', from: 'First follow-up, 28 Nov', done: true },
+];
+
+// ───────────────────────── Directions ─────────────────────────
+const DIRS = [
+  { id: 'tags', name: 'Name tags', ref: 'SPOT', refSlug: 'spot-the-internet-together', refUrl: 'https://www.getspot.live',
+    idea: 'Every voice wears a coloured name tag, like the name cursors in SPOT. The transcript reads as a chat between named people, so who said what is obvious at a glance, even for someone who reads slowly.',
+    memorable: 'The hanging name tags on each line; the registered doctor sits on the right like "the other side" of a chat.',
+    type: 'Bricolage Grotesque for everything: warm, a bit quirky, heavy at large sizes.',
+    layout: 'Top bar, one wide column. Pill-shaped player. Chat bubbles with tags.',
+    best: 'Families and first-time users. Feels friendly and obvious.', risk: 'Long meetings make a very long chat; less dense than a list.',
+    pal: [['Paper', '#ffffff'], ['Ink', '#17141f'], ['Record', '#ff5a1f'], ['Blue', '#3d6bff'], ['Pink', '#e2338a'], ['Green', '#0f9f6c']] },
+  { id: 'tape', name: 'Tape', ref: 'FinalFinal', refSlug: 'finalfinal', refUrl: 'https://finalfinal-beta.vercel.app/',
+    idea: 'Audio comes first. A big waveform painted in speaker colours leads every conversation, and the transcript follows along like karaoke: the line being played lights up and the rest fades.',
+    memorable: 'The full-width speaker-coloured waveform and the giant condensed time readout.',
+    type: 'Archivo: condensed and heavy for titles and numbers, normal width for reading.',
+    layout: 'Sidebar, waveform hero, transcript as a lyric sheet with times in the margin.',
+    best: 'Showing off live in a demo: playback is the star.', risk: 'Dark blue mode is bold; long Telugu lines get big at this size.',
+    pal: [['Ice', '#eef2ff'], ['Ultramarine', '#0a1e6e'], ['Night blue', '#0b2380'], ['Record', '#ef3b24'], ['Sky', '#8ec5ff'], ['Peach', '#ffae84']] },
+  { id: 'plan', name: 'Planner', ref: 'Woday + Tirus', refSlug: 'woday', refUrl: 'https://woday.app',
+    idea: 'A calm daily planner. Conversations sit on a date strip, and a column on the right always shows "who promised what" (the phrase Tirus uses), so tasks from every conversation stay in view.',
+    memorable: 'The always-visible promises column with round checkboxes and coloured owners.',
+    type: 'Geist: neutral, precise, very readable at small sizes.',
+    layout: 'Rounded app window: sidebar, main pane, promises column.',
+    best: 'Everyday use and follow-ups: clinics, teams, families tracking tasks.', risk: 'Closest to a familiar productivity app; least surprising.',
+    pal: [['Window', '#ffffff'], ['Frame', '#e9e9ec'], ['Ink', '#19191b'], ['Today red', '#f0392f'], ['Blue', '#2f6feb'], ['Teal', '#0f9688']] },
+  { id: 'lanes', name: 'Lanes', ref: 'Copy Haste', refSlug: 'copy-haste', refUrl: 'https://copyhaste.app/',
+    idea: 'Each person gets a column, the way Copy Haste sorts the clipboard into columns. Reading across shows the back-and-forth; reading down shows everything one person said. Search sits at the top of every screen.',
+    memorable: 'Speaker swimlanes: separation made visible.',
+    type: 'Hanken Grotesk: compact and technical without being cold.',
+    layout: 'Icon rail, command bar, swimlane transcript (falls back to a list on phones).',
+    best: 'Meetings with 3-6 people; judges immediately see the separation.', risk: 'Lanes get narrow past 5 people; phones lose the lanes.',
+    pal: [['Graphite', '#15171d'], ['Mist', '#f3f4f7'], ['Aurora blue', '#5a78ff'], ['Aurora amber', '#ff8c46'], ['Blue', '#2563eb'], ['Pink', '#db2777']] },
+  { id: 'haldi', name: 'Haldi', ref: 'IDENTIA', refSlug: 'identia', refUrl: 'http://identia.com',
+    idea: 'Identity is the product: each person has an identity card with their voiceprint drawn as a ring. Colours come from haldi, sindoor and rani pink, cut into angled panels like IDENTIA\'s.',
+    memorable: 'The person page: a gradient identity card with a voiceprint ring.',
+    type: 'Instrument Sans, slightly condensed for headings; small angled tags for times and match scores.',
+    layout: 'Top bar, angled gradient panels on Home, identity hero on person pages.',
+    best: 'Telling the "your voice is your name tag" story; distinctly Indian.', risk: 'Gradients need restraint on dense screens.',
+    pal: [['Haldi', '#f7b500'], ['Sindoor', '#ee5a24'], ['Rani', '#d2186b'], ['Ink', '#251019'], ['Blush', '#fdf2f5'], ['Plum (dark)', '#24101a']] },
+  { id: 'dusk', name: 'Dusk', ref: 'Gnista', refSlug: 'gnista', refUrl: 'https://www.gnista.sh/',
+    idea: 'Voice-first and quiet. A glowing orb is the one control that matters: tap it to record or ask. Transcripts read like a printed play script in a serif face.',
+    memorable: 'The orb: recording, listening and asking all use it.',
+    type: 'Newsreader serif throughout, with small sans speaker names.',
+    layout: 'Minimal top bar, one centred column, orb in the middle of Home and Recording.',
+    best: 'People who don\'t read or type much: one big thing to tap.', risk: 'Less information on screen at once; serif Devanagari falls back to Noto Sans.',
+    pal: [['Dusk', '#1d1529'], ['Dawn', '#f7f1fa'], ['Amber glow', '#f2a65a'], ['Lilac', '#aa8cf0'], ['Ink', '#2a2040'], ['Rose', '#b3307a']] },
+];
+const SCREENS = [['home', 'Home'], ['record', 'Recording'], ['conv', 'Conversation'], ['person', 'Person'], ['find', 'Search and tasks'], ['share', 'Share']];
+
+// ───────────────────────── Icons ─────────────────────────
+const I = {
+  home: '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+  list: '<path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/>',
+  people: '<circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M16 4.5a4 4 0 0 1 0 7.5M22 21c0-3-1.8-5-4.5-5.6"/>',
+  check: '<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',
+  mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+  play: '<path d="M7 4.5l12 7.5-12 7.5z" fill="currentColor" stroke="none"/>',
+  pause: '<path d="M7 4h4v16H7zM13 4h4v16h-4z" fill="currentColor" stroke="none"/>',
+  share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/>',
+  upload: '<path d="M12 16V4M6 10l6-6 6 6M4 20h16"/>',
+  doc: '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h6"/>',
+  chat: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12z"/>',
+  copy: '<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>',
+  wave: '<path d="M3 12h2M7 8v8M11 5v14M15 9v6M19 11v2"/>',
+  stop: '<rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor" stroke="none"/>',
+  gear: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.8 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.8-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0-1.2-2.8H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 2.8-1.2V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.8 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.8H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1.1z"/>',
+};
+const ic = (n, s = 18) => `<svg class="i" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n]}</svg>`;
+
+// ───────────────────────── Helpers ─────────────────────────
+const sc = (i) => `var(--s${i % 4})`;
+const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+const av = (init, i, sz) => `<span class="av" style="--c:${sc(i)};${sz ? `--sz:${sz}px` : ''}">${init}</span>`;
+const person = (i) => PEOPLE[i];
+const chipP = (i, extra = '') => `<span class="chip" style="--c:${sc(i)}" ${extra}>${av(person(i).init, i)}${person(i).name}</span>`;
+function rng(seed) { let s = seed; return () => (s = (s * 16807) % 2147483647) / 2147483647; }
+const talk = PEOPLE.map((p) => LINES.filter((l) => l[0] === p.id).reduce((a, l) => a + l[2] - l[1], 0));
+const talkTotal = talk.reduce((a, b) => a + b, 0);
+
+function waveBars(n) {
+  const r = rng(11);
+  let out = '';
+  for (let k = 0; k < n; k++) {
+    const t = (k + 0.5) / n * DUR;
+    const ln = LINES.find((l) => t >= l[1] && t <= l[2]);
+    const h = ln ? 18 + r() * 70 + (r() > 0.85 ? 12 : 0) : 4 + r() * 5;
+    out += `<b style="height:${Math.min(100, h)}%;--bc:${ln ? sc(ln[0]) : 'var(--line)'}"></b>`;
+  }
+  return out;
+}
+
+// ───────────────────────── Screen templates ─────────────────────────
+function nav(screen) {
+  const on = (s) => (screen === s ? 'on' : '');
+  return `<nav class="nav">
+    <div class="brand"><span class="mk"></span><span>WhoSaid</span></div>
+    <button class="rec">${ic('mic')}<span>Record</span></button>
+    <a class="${on('home')}" href="#">${ic('home')}<span>Home</span></a>
+    <a class="${on('conv') || on('share')}" href="#">${ic('list')}<span>Conversations</span></a>
+    <a class="${on('person')}" href="#">${ic('people')}<span>People</span></a>
+    <a class="${on('find')}" href="#">${ic('search')}<span>Search</span></a>
+    <span class="grow"></span>
+    <a href="#">${ic('gear')}<span class="lbl">Settings</span></a>
+  </nav>`;
+}
+
+function cmd() { return `<div class="cmd">${ic('search', 16)}<span>Search everything anyone said</span><span class="kbd">⌘K</span></div>`; }
+
+function taskList(items = TASKS) {
+  return `<ul class="tasks">${items.map((t) => `
+    <li class="task ${t.done ? 'done' : ''}" style="--c:${sc(t.who)}">
+      <button class="box" aria-label="Mark done"></button>
+      <div><div class="t-text">${t.text}</div>
+      <div class="t-meta"><span class="who">${person(t.who).name}</span>${t.due ? `<span>${t.due}</span>` : ''}<span>${t.from}</span></div></div>
+    </li>`).join('')}</ul>`;
+}
+
+function promisesCol() {
+  return `<aside class="promises-col"><h2>Who promised what</h2><p class="muted" style="font-size:13px;margin-bottom:10px">From every conversation</p>${taskList()}</aside>`;
+}
+
+function home() {
+  const convs = CONVS.map((c) => `<div class="conv-item">
+      <span class="stack">${c.ppl.map(([n, i]) => av(n.replace(/\d/g, ''), i)).join('')}</span>
+      <div><b>${c.t}</b><small>${c.when}, ${c.len} long, ${c.lang}</small></div>
+      <span class="tag muted" style="font-size:12px">${c.ppl.length} people</span></div>`).join('');
+  return `${cmd()}
+  <div class="home-orb"><button class="orb" aria-label="Start recording"></button><p class="muted">Tap to record. Put the phone in the middle and talk normally.</p></div>
+  <div class="home-top">
+    <div><h1>Good evening, Rahul</h1><p class="muted">3 promises are still open. Your last conversation was today.</p></div>
+    <div class="home-actions"><button class="btn">${ic('upload', 16)}Upload audio</button><button class="btn primary">${ic('mic', 16)}Start recording</button></div>
+  </div>
+  <div class="panels">
+    <div><span class="tag">Today, 6:10 pm</span><b>Clinic visit with Dr Rao</b><button class="btn">${ic('play', 14)}Open</button></div>
+    <div><span class="tag">Open promises</span><b>3 to do</b><span>Rahul has 1, Sunita has 2</span></div>
+    <div><span class="tag">Voices you know</span><b>Dr Rao</b><span>Recognised in 3 conversations</span></div>
+  </div>
+  <div class="datestrip">${[['Sun', 29], ['Mon', 30], ['Tue', 1, 1], ['Wed', 2], ['Thu', 3, 1], ['Fri', 4, 1], ['Sat', 5, 1, 1]].map(([d, n, dot, on]) => `<div class="${on ? 'on' : ''}">${d}<b>${n}</b>${dot ? '<i></i>' : ''}</div>`).join('')}</div>
+  <div class="goodline">Today you recorded <span class="chip" style="--c:${sc(1)}">${av('DR', 1)}Dr Rao</span> and 2 others. One new task for <span class="chip" style="--c:${sc(0)}">${av('R', 0)}Rahul</span>.</div>
+  <div class="home-grid">
+    <section class="block"><h2>Conversations</h2>${convs}</section>
+    <div class="home-side">
+      <section class="block promises-block"><h2>Promises</h2>${taskList(TASKS.slice(0, 3))}</section>
+      <section class="block"><h2>People</h2><div class="people-row">${PEOPLE.map((p) => chipP(p.id)).join('')}<span class="chip">${av('+', 3)}Add a person</span></div></section>
+    </div>
+  </div>`;
+}
+
+function recording() {
+  const bars = Array.from({ length: 28 }, (_, k) => `<i style="--h:${20 + ((k * 37) % 70)}%;animation-delay:${(k % 7) * 0.12}s"></i>`).join('');
+  return `<section class="recording">
+    <div class="rec-state"><span class="rec-dot"></span>Recording</div>
+    <button class="orb" aria-label="Recording level"></button>
+    <div class="rec-time">2:14</div>
+    <div class="meter">${bars}</div>
+    <div class="captions">
+      <p>Okay, two tablets a day. Aur khaane mein kya change karna hai?</p>
+      <p>मीठा बिल्कुल बंद, चावल कम, और रोज़ बीस मिनट चलना है।</p>
+    </div>
+    <button class="stop">${ic('stop', 16)}Stop and find the voices</button>
+    <p class="hint">Or say "WhoSaid, stop". Captions here come from your browser; names are added after you stop.</p>
+  </section>`;
+}
+
+function player() {
+  return `<div class="player">
+    <div class="pl-row">
+      <button class="pl-play" data-act="play" aria-label="Play">${ic('play', 18)}</button>
+      <span class="pl-time"><span class="cur">0:00</span> <small>/ ${fmt(DUR)}</small></span>
+      <div class="speed" role="group" aria-label="Playback speed">${['1×', '1.25×', '1.5×', '2×'].map((s, i) => `<button class="${i ? '' : 'on'}" data-act="speed" data-v="${[1, 1.25, 1.5, 2][i]}">${s}</button>`).join('')}</div>
+    </div>
+    <div class="wave" data-act="seek">${waveBars(110)}<span class="head"></span></div>
+    <div class="turns" data-act="seek">${LINES.map((l) => `<i style="--c:${sc(l[0])};left:${l[1] / DUR * 100}%;width:${(l[2] - l[1]) / DUR * 100}%"></i>`).join('')}
+      ${LINES.filter((l) => l[5]).map((l) => `<i class="ov" style="--c:${sc(l[5][0])};left:${l[5][1] / DUR * 100}%;width:${(l[5][2] - l[5][1]) / DUR * 100}%"></i>`).join('')}<span class="head"></span></div>
+    <div class="legend">${PEOPLE.map((p) => `<button class="chip" style="--c:${sc(p.id)}" data-act="filter" data-p="${p.id}">${av(p.init, p.id)}${p.name}<span class="stat">${Math.round(talk[p.id] / talkTotal * 100)}%</span></button>`).join('')}</div>
+  </div>`;
+}
+
+function transcript() {
+  const lanes = PEOPLE.map((p, i) => `<div class="lane-h" style="--c:${sc(p.id)};grid-column:${i + 2}">${av(p.init, p.id, 24)}${p.name}<small>${Math.round(talk[p.id] / talkTotal * 100)}%</small></div>`).join('');
+  const rows = LINES.map((l, k) => {
+    const p = person(l[0]);
+    const ov = l[5] ? `<button class="ovchip" style="--c:${sc(l[5][0])}">${ic('play', 10)}${person(l[5][0]).name} talking at the same time, ${fmt(l[5][1])}</button>` : '';
+    return `<span class="gut" style="grid-row:${k + 2}">${fmt(l[1])}</span>
+    <li class="line" data-i="${k}" data-p="${l[0]}" data-side="${p.side}" style="--c:${sc(l[0])};--lane:${l[0]};grid-row:${k + 2}">
+      ${av(p.init, l[0])}<span class="ltime">${fmt(l[1])}</span>
+      <div class="body"><div><span class="who">${p.name}</span><span class="when">${fmt(l[1])}</span></div>
+        <p class="orig">${l[3]}</p><p class="tr">${l[4]}</p>${ov}</div>
+      <button class="pbtn" aria-label="Play this line">${ic('play', 12)}</button>
+    </li>`;
+  }).join('');
+  return `<ol class="transcript" style="--n:${PEOPLE.length}">${lanes}${rows}</ol>`;
+}
+
+function sidePanel() {
+  return `<aside class="side">
+    <section class="block"><h2>Ask about this conversation</h2>
+      <div class="ask-row"><button class="mic" aria-label="Ask by voice">${ic('mic', 18)}</button><input value="Doctor ne kitni tablets boli?" aria-label="Question"></div>
+      <div class="answer"><div class="q">You asked in Hindi</div>Dr Rao ने दिन में दो टैबलेट बोलीं: एक नाश्ते के बाद, एक रात को खाने के बाद।
+        <br><button class="btn">${ic('play', 12)}Play Dr Rao at 0:16</button></div></section>
+    <section class="block side-talk"><h2>Who spoke</h2><div class="talk">${PEOPLE.map((p) => `<div style="--c:${sc(p.id)}"><span>${p.name}</span><span class="bar"><i style="width:${talk[p.id] / talkTotal * 100}%"></i></span><span class="muted">${Math.round(talk[p.id] / talkTotal * 100)}%</span></div>`).join('')}</div>
+      <p class="talk-extra">Dr Rao spoke longest at once (7 s). Rahul talked over Sunita once.</p></section>
+    <section class="block summary"><h2>Summary</h2><p>A follow-up visit about Sunita's high blood sugar. Dr Rao increased the dose and set a food and walking plan.</p>
+      <ul><li>Two tablets a day, after breakfast and dinner</li><li>No sweets, less rice, a 20-minute walk daily</li><li>Repeat the sugar test in two weeks</li></ul></section>
+    <section class="block side-promises"><h2>Promises</h2>${taskList(TASKS.slice(0, 3))}</section>
+  </aside>`;
+}
+
+function conversation() {
+  return `${cmd()}<div class="conv-head"><div><h1>Clinic visit with Dr Rao</h1><p>Today at 6:10 pm. 51 seconds, Hindi and English. 3 people, Dr Rao recognised by voice.</p></div>
+    <div class="conv-actions"><button class="btn">${ic('people', 16)}<span>Edit names</span></button><button class="btn">${ic('doc', 16)}<span>Minutes</span></button><button class="btn primary">${ic('share', 16)}<span>Share</span></button></div></div>
+    ${player()}
+    <div class="conv-body">${transcript()}${sidePanel()}</div>`;
+}
+
+function voiceprintSvg() {
+  const r = rng(5); let s = '';
+  for (let k = 0; k < 96; k++) {
+    const a = k / 96 * Math.PI * 2, len = 14 + r() * 30;
+    const x1 = 70 + Math.cos(a) * 34, y1 = 70 + Math.sin(a) * 34, x2 = 70 + Math.cos(a) * (34 + len * .9), y2 = 70 + Math.sin(a) * (34 + len * .9);
+    s += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"/>`;
+  }
+  return `<svg class="voiceprint" width="140" height="140" viewBox="0 0 140 140" stroke="#fff" stroke-width="1.6" stroke-linecap="round" aria-label="Dr Rao's voiceprint">${s}<text x="70" y="77" text-anchor="middle" fill="#fff" stroke="none" font-size="22" font-weight="700">DR</text></svg>`;
+}
+
+function personScreen() {
+  return `${cmd()}<div class="p-hero" style="--c:${sc(1)}">
+      ${voiceprintSvg()}${av('DR', 1)}
+      <div><h1>Dr Rao</h1><p>Registered voice, saved on 21 Nov with 3 samples. Recognised automatically in 3 conversations.</p>
+        <span class="tag">Last match 0.91</span><span class="tag">Hindi and English</span></div>
+      <div class="p-stats"><div><b>3</b><span>conversations</span></div><div><b>6 min</b><span>talking</span></div><div><b>1</b><span>promise</span></div></div>
+    </div>
+    <div class="tabs" role="tablist"><button class="on">What Dr Rao said</button><button>Conversations</button><button>Promises</button></div>
+    <div class="p-grid">
+      <div class="said">
+        <div class="said-day"><h3>Today, clinic visit <span class="muted">0:51</span></h3>
+          <ul><li>Two tablets a day: after breakfast and after dinner</li><li>No sweets, less rice, a 20-minute walk every day</li><li>Call at once if dizzy or sugar goes above 300</li></ul>
+          <div class="quote" style="--c:${sc(1)}">“मीठा बिल्कुल बंद, चावल कम, और रोज़ बीस मिनट चलना है।”<br><span class="muted">0:27, play</span></div></div>
+        <div class="said-day"><h3>28 Nov, first follow-up <span class="muted">2:40</span></h3>
+          <ul><li>Started one tablet in the morning</li><li>Asked for a fasting sugar test before breakfast</li></ul></div>
+        <div class="said-day"><h3>21 Nov, first visit <span class="muted">4:05</span></h3>
+          <ul><li>Sugar 240 after food: diagnosed type 2 diabetes</li><li>Asked the family to keep a daily reading</li></ul></div>
+      </div>
+      <aside class="side">
+        <section class="block"><h2>Ask about Dr Rao</h2><div class="ask-row"><button class="mic" aria-label="Ask by voice">${ic('mic', 18)}</button><input value="What did Dr Rao say about rice?" aria-label="Question"></div>
+          <div class="answer">“Less rice”: said today at 0:27, and on 28 Nov she asked for half a plate.</div></section>
+        <section class="block side-promises"><h2>Promises</h2>${taskList([TASKS[3]])}</section>
+      </aside>
+    </div>`;
+}
+
+function find() {
+  const res = [
+    [1, 'Clinic visit with Dr Rao, today', '0:27', 'मीठा बिल्कुल बंद, चावल कम, और रोज़ बीस मिनट चलना है। दो हफ्ते बाद फिर से शुगर <mark>टेस्ट</mark> करवाइए।', 'Get the sugar <mark>test</mark> done again after two weeks.'],
+    [0, 'Clinic visit with Dr Rao, today', '0:39', 'Haan, main Saturday ka <mark>test</mark> book kar dunga, aur report aapko WhatsApp kar dunga.', ''],
+    [2, 'Clinic visit with Dr Rao, today', '0:35', 'Rahul, tum <mark>test</mark> book kar dena.', ''],
+    [1, 'Clinic visit, first follow-up, 28 Nov', '1:12', 'Fasting <mark>test</mark> subah naashte se pehle karwana hai.', 'Do the fasting <mark>test</mark> in the morning before breakfast.'],
+  ];
+  return `<div class="find-top">
+      <div class="searchbox">${ic('search', 20)}<span>test</span><span class="kbd">4 lines in 2 conversations</span></div>
+      <div class="filters"><span class="chip">Anyone</span>${PEOPLE.map((p) => chipP(p.id)).join('')}<span class="chip">Any time</span></div>
+    </div>
+    <div class="find-grid">
+      <div>
+        <section class="block bigask"><h2>Ask across all conversations</h2>
+          <div class="ask-row"><button class="mic" aria-label="Ask by voice">${ic('mic', 18)}</button><input value="When is the next sugar test?" aria-label="Question"></div>
+          <div class="answer">On Saturday. Rahul said he will book it and WhatsApp the report to Dr Rao (today, 0:39). Dr Rao asked for it after two weeks (today, 0:27).
+          <br><button class="btn">${ic('play', 12)}Play Rahul at 0:39</button></div></section>
+        <section class="block">${res.map(([p, conv, t, txt, tr]) => `<div class="result" style="--c:${sc(p)}">${av(person(p).init, p)}
+          <div><small>${person(p).name} in ${conv}, ${t}</small><div>${txt}</div>${tr ? `<div class="muted" style="font-size:13.5px">${tr}</div>` : ''}</div>
+          <button class="btn" style="padding:5px 9px">${ic('play', 12)}</button></div>`).join('')}</section>
+      </div>
+      <aside class="side"><section class="block"><h2>Promises from every conversation</h2>${taskList()}</section></aside>
+    </div>`;
+}
+
+function share() {
+  return `<div class="share-wrap"><div class="share-dim">${conversation()}</div>
+    <div class="sheet" role="dialog" aria-label="Share this conversation">
+      <h2>Share this conversation</h2><p class="muted" style="font-size:14px">Nothing is sent until you choose an option and confirm.</p>
+      <div class="sheet-grid">
+        <div class="opts">
+          <button class="opt"><span class="oi">${ic('chat')}</span><span><b>WhatsApp message</b><small>Summary, decisions and tasks as text</small></span></button>
+          <button class="opt"><span class="oi">${ic('wave')}</span><span><b>Audio summary, 0:40</b><small>Spoken in Hindi, for people who don't read</small></span></button>
+          <button class="opt"><span class="oi">${ic('doc')}</span><span><b>Meeting minutes (PDF)</b><small>People, summary, tasks and the full transcript</small></span></button>
+          <button class="opt"><span class="oi">${ic('copy')}</span><span><b>Copy as text</b><small>Paste anywhere</small></span></button>
+        </div>
+        <div class="minutes"><h3>Clinic visit with Dr Rao</h3><span class="muted">5 Dec 2026, 6:10 pm. Rahul, Dr Rao, Sunita.</span>
+          <h4>Summary</h4><p>A follow-up visit about Sunita's high blood sugar. Dr Rao increased the dose and set a food and walking plan.</p>
+          <h4>Decisions</h4><ul><li>Two tablets a day, after breakfast and dinner</li><li>Repeat the sugar test after two weeks</li></ul>
+          <h4>Tasks</h4><ul><li>Rahul: book the sugar test, WhatsApp the report (Saturday)</li><li>Sunita: walk 20 minutes (every day)</li></ul>
+          <h4>Transcript</h4><p>0:00 Rahul: Doctor sahab, mummy ki sugar kal se zyada aa rahi hai…</p></div>
+      </div>
+    </div></div>`;
+}
+
+const RENDER = { home, record: recording, conv: conversation, person: personScreen, find, share };
+function app(dir, screen, theme) {
+  return `<div class="app d-${dir}" data-theme="${theme}">${nav(screen)}<main class="main">${RENDER[screen]()}</main>${promisesCol()}</div>`;
+}
+
+// ───────────────────────── Gallery state ─────────────────────────
+const S = { dir: 'tags', screen: 'conv', width: 'both', theme: 'light' };
+try { Object.assign(S, JSON.parse(localStorage.getItem('whosaid-v2-gallery') || '{}')); } catch {}
+const LAPTOP = [1280, 820], PHONE = [390, 800];
+
+function frame(kind, dir, scale) {
+  const [w, h] = kind === 'phone' ? PHONE : LAPTOP;
+  return `<div><p class="frame-cap">${kind === 'phone' ? 'Phone, 390 px' : 'Laptop, 1280 px'}</p>
+    <div class="frame ${kind}" style="width:${w * scale + (kind === 'phone' ? 18 : 0)}px;height:${h * scale + (kind === 'phone' ? 18 : 0)}px">
+      <div class="scaler" style="transform:scale(${scale});width:${w}px;height:${h}px"><div class="screen" style="width:${w}px;height:${h}px">${app(dir, S.screen, S.theme)}</div></div>
+    </div></div>`;
+}
+
+function render() {
+  localStorage.setItem('whosaid-v2-gallery', JSON.stringify(S));
+  const btns = (el, items, key) => { document.getElementById(el).innerHTML = items.map(([v, l]) => `<button class="${S[key] === v ? 'on' : ''}" data-k="${key}" data-v="${v}">${l}</button>`).join(''); };
+  btns('dirs', [...DIRS.map((d) => [d.id, d.name]), ['all', 'Compare all']], 'dir');
+  btns('screens', SCREENS, 'screen');
+  btns('widths', [['both', 'Both'], ['laptop', 'Laptop'], ['phone', 'Phone']], 'width');
+  btns('themes', [['light', 'Light'], ['dark', 'Dark']], 'theme');
+  const stage = document.getElementById('stage'), notes = document.getElementById('notes');
+  const avail = Math.min(document.querySelector('.g-main').clientWidth - 64, 1436);
+  if (S.dir === 'all') {
+    stage.innerHTML = `<div class="g-compare">${DIRS.map((d) => `<div><h4>${d.name} <small>after ${d.ref}</small></h4>${frame('phone', d.id, 0.62).replace('<p class="frame-cap">Phone, 390 px</p>', '')}</div>`).join('')}</div>`;
+    notes.innerHTML = '';
+  } else {
+    const both = S.width === 'both';
+    const lapScale = Math.min(1, (both ? avail - 390 * 0.82 - 50 : avail) / LAPTOP[0]);
+    stage.innerHTML = `<div class="g-stage">${S.width !== 'phone' ? frame('laptop', S.dir, lapScale) : ''}${S.width !== 'laptop' ? frame('phone', S.dir, both ? 0.82 : 1) : ''}</div>`;
+    const d = DIRS.find((x) => x.id === S.dir);
+    notes.innerHTML = `<div class="g-notes">
+      <div><h2>${d.name}</h2><p>${d.idea}</p><p><b>The one memorable thing:</b> ${d.memorable}</p>
+        <p class="muted" style="font-size:13px">Starting point: <a href="https://www.awwwards.com/sites/${d.refSlug}" target="_blank" rel="noopener">${d.ref} on Awwwards</a> (<a href="${d.refUrl}" target="_blank" rel="noopener">live site</a>).</p></div>
+      <div><h3>Palette</h3><div class="sw">${d.pal.map(([n, h]) => `<span><i style="background:${h}"></i>${n}<br>${h}</span>`).join('')}</div>
+        <h3 style="margin-top:14px">Type</h3><p>${d.type}</p></div>
+      <div><h3>Layout</h3><p>${d.layout}</p><h3>Best for</h3><p>${d.best}</p><h3>Watch out</h3><p>${d.risk}</p></div></div>`;
+  }
+  wire();
+}
+
+// ───────────────────────── Interactions inside each preview ─────────────────────────
+const players = new Map();
+function wire() {
+  players.forEach((p) => clearInterval(p.timer)); players.clear();
+  document.querySelectorAll('.app').forEach((root) => {
+    const st = { t: 0, speed: 1, timer: null };
+    players.set(root, st);
+    const update = () => {
+      root.querySelectorAll('.cur').forEach((e) => (e.textContent = fmt(st.t)));
+      root.querySelectorAll('.head').forEach((e) => (e.style.left = `${st.t / DUR * 100}%`));
+      const k = LINES.findIndex((l) => st.t >= l[1] && st.t <= l[2] + 0.5);
+      root.querySelectorAll('.line').forEach((e) => e.classList.toggle('active', Number(e.dataset.i) === k));
+    };
+    const toggle = () => {
+      const btn = root.querySelector('[data-act="play"]');
+      if (st.timer) { clearInterval(st.timer); st.timer = null; btn.innerHTML = ic('play', 18); return; }
+      btn.innerHTML = ic('pause', 18);
+      st.timer = setInterval(() => { st.t += 0.1 * st.speed; if (st.t >= DUR) { st.t = 0; toggle(); } update(); }, 100);
+    };
+    root.addEventListener('click', (e) => {
+      const el = e.target.closest('[data-act], .box, .tabs button, a');
+      if (!el) return;
+      if (el.tagName === 'A') { e.preventDefault(); return; }
+      if (el.classList.contains('box')) { el.closest('.task').classList.toggle('done'); return; }
+      if (el.closest('.tabs')) { el.parentElement.querySelectorAll('button').forEach((b) => b.classList.toggle('on', b === el)); return; }
+      const act = el.dataset.act;
+      if (act === 'play') toggle();
+      if (act === 'seek') { const r = el.getBoundingClientRect(); st.t = Math.max(0, Math.min(DUR, (e.clientX - r.left) / r.width * DUR)); update(); }
+      if (act === 'speed') { st.speed = Number(el.dataset.v); el.parentElement.querySelectorAll('button').forEach((b) => b.classList.toggle('on', b === el)); }
+      if (act === 'filter') {
+        el.classList.toggle('off');
+        const off = new Set([...root.querySelectorAll('.legend .chip.off')].map((c) => c.dataset.p));
+        root.querySelectorAll('.line').forEach((l) => l.classList.toggle('hidden', off.has(l.dataset.p)));
+      }
+    });
+    root.querySelectorAll('.line .pbtn').forEach((b) => b.addEventListener('click', () => { st.t = LINES[Number(b.closest('.line').dataset.i)][1]; update(); }));
+  });
+}
+
+document.querySelector('.g-bar').addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-k]'); if (!b) return;
+  S[b.dataset.k] = b.dataset.v; render();
+});
+let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(render, 150); });
+document.fonts?.ready.then(render);
+render();
+</script>
+</body>
+</html>

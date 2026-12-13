@@ -11,12 +11,18 @@ function srtTime(t) {
   return `${p(Math.floor(ms / 3600000))}:${p(Math.floor(ms / 60000) % 60)}:${p(Math.floor(ms / 1000) % 60)},${p(ms % 1000, 3)}`
 }
 
-function chunks(text) {
+// Long turns are cut into cues of about the same size, so the last one is never a stray word ("thi."). `lead`
+// is the room the speaker's name takes in the first cue.
+function chunks(text, lead = 0) {
   const words = text.split(/\s+/).filter(Boolean)
+  const total = lead + text.length
+  const n = Math.max(1, Math.ceil(total / MAX_CHARS))
+  const target = Math.min(MAX_CHARS, Math.ceil(total / n) + 4)
   const out = []
   let cur = ''
   for (const w of words) {
-    if (cur && (cur + ' ' + w).length > MAX_CHARS) { out.push(cur); cur = w } else cur = cur ? `${cur} ${w}` : w
+    const room = (out.length === 0 ? target - lead : target)
+    if (cur && (cur + ' ' + w).length > room && out.length < n - 1) { out.push(cur); cur = w } else cur = cur ? `${cur} ${w}` : w
   }
   if (cur) out.push(cur)
   return out
@@ -34,7 +40,7 @@ export function toSrt(segments, nameOf, pickText) {
     const text = (pickText(seg) || '').replace(/\s+/g, ' ').trim()
     if (!text) continue
     const name = nameOf(seg)
-    const parts = chunks(text)
+    const parts = chunks(text, name ? name.length + 2 : 0)
     const total = parts.reduce((a, p) => a + p.length, 0)
     let t = seg.start
     parts.forEach((p, i) => {

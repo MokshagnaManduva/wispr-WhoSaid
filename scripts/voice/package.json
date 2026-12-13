@@ -1,0 +1,7 @@
+{
+  "name": "whosaid-voice-scenarios",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node run.mjs", "e2e": "node e2e.mjs" },
+  "dependencies": { "playwright": "1.63.0" }
+}

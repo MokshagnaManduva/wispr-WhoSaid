@@ -7,11 +7,15 @@ Pipeline:
     -> agglomerative clustering of windows (cosine similarity) -> "who is the same voice?"
     -> tiny clusters (< MIN_SPEAKER_SECONDS of speech) never become new speakers
     -> windows stitched back into speaker turns (segments)
+    -> room check: in noisy rooms merge more readily and drop tiny "voices" (background talkers);
+       guarded splits when voices look blurred together (far-field, very similar voices)
+    -> overlapped speech: pyannote segmentation-3.0 marks where a second person talks at the same time
     -> each speaker's average voiceprint is compared with saved Person voiceprints
 
-Models (bundled in backend/models, both run on CPU via sherpa-onnx / onnxruntime):
+Models (bundled in backend/models, all run on CPU via sherpa-onnx / onnxruntime):
   - silero_vad.onnx                 voice activity detection (MIT)
   - speaker_embedding.onnx          3D-Speaker ERes2NetV2 voiceprint model (Apache-2.0)
+  - segmentation.onnx               pyannote segmentation-3.0, overlap detection (MIT; see overlap.py)
 
 Model and thresholds were chosen by benchmarking on 20 real Hindi/Telugu recordings from
 Indic DiarBench (see docs/benchmark.md).
@@ -40,6 +44,8 @@ class Turn:
     end: float
     cluster: int
     confidence: float = 1.0
+    # Someone else talking at the same time inside this turn: (start, end, cluster).
+    overlaps: list[tuple[float, float, int]] = field(default_factory=list)
 
 
 @dataclass
@@ -48,6 +54,10 @@ class Diarization:
     centroids: dict[int, np.ndarray]          # cluster -> unit voiceprint
     speech_seconds: dict[int, float]          # cluster -> total speech
     best_clip: dict[int, tuple[float, float]] = field(default_factory=dict)
+    snr_db: float = 99.0                      # estimated signal-to-noise ratio of the recording
+    noisy: bool = False
+    # How the answer was reached, for the "How this was worked out" panel: counts and settings, no audio.
+    info: dict = field(default_factory=dict)
 
 
 _lock = threading.Lock()
@@ -184,14 +194,144 @@ def window_prints(samples: np.ndarray) -> WindowPrints:
     return WindowPrints(regions, wins, X)
 
 
+def snr_estimate(samples: np.ndarray, regions: list[tuple[float, float]]) -> float:
+    """Rough signal-to-noise ratio (dB): the loud end of speech frames vs the quiet floor of the recording."""
+    fr = 400
+    n = len(samples) // fr
+    if n < 20:
+        return 99.0
+    e = 10 * np.log10(np.mean(samples[:n * fr].reshape(n, fr) ** 2, axis=1) + 1e-10)
+    m = np.zeros(n, dtype=bool)
+    for a, b in regions:
+        m[int(a * SR) // fr:int(b * SR) // fr + 1] = True
+    m = m[:n]
+    if m.sum() < 10:
+        return 99.0
+    return float(np.percentile(e[m], 80) - np.percentile(e, 15))
+
+
 def diarize(samples: np.ndarray, threshold: float | None = None, prints: WindowPrints | None = None,
-            with_confidence: bool = True) -> Diarization:
-    threshold = config.CLUSTER_THRESHOLD if threshold is None else threshold
+            with_confidence: bool = True, overlaps: bool = True) -> Diarization:
+    """Who spoke when. Adapts to the room (noisy rooms cluster differently), splits a single found voice into two
+    when that is clearly better, and marks overlapped speech. Settings were tuned on Indic DiarBench with added
+    noise and room echo (scripts/bench, docs/benchmark.md)."""
     wp = prints or window_prints(samples)
+    snr = snr_estimate(samples, wp.regions)
+    noisy = snr < config.NOISY_SNR_DB
+    # Noisy rooms group the windows with a capped Ward rule (see _cluster_ward_cap); its "threshold" is a merge
+    # cost, where smaller is stricter. Quiet rooms, and callers that pass a threshold, use average linkage.
+    ward = noisy and threshold is None and config.NOISY_WARD_CUT > 0
+    if threshold is None:
+        threshold = config.NOISY_WARD_CUT if ward else (config.NOISY_CLUSTER_THRESHOLD if noisy else config.CLUSTER_THRESHOLD)
+    d = _diarize_once(samples, threshold, wp, with_confidence, ward)
+    info = {"speech_regions": len(wp.regions), "speech_seconds": round(sum(e - s for s, e in wp.regions), 1),
+            "windows": len(wp.wins), "window_seconds": WIN, "method": "ward" if ward else "average",
+            "threshold": round(threshold, 3), "used_threshold": round(threshold, 3), "runs": 1, "split": None,
+            "first_voices": len(d.centroids), "dropped_background": 0, "overlap": "off", "overlap_moments": 0}
+
+    # Only one voice found? Try stricter settings; accept the first real two-voice split.
+    t, steps = threshold, 0
+    while len(d.centroids) == 1 and (steps < 4 if ward else t + 0.05 <= config.SPLIT_UP_TO + 1e-9):
+        steps += 1
+        t = t * 0.85 if ward else t + 0.05
+        d2 = _diarize_once(samples, t, wp, with_confidence, ward)
+        info["runs"] += 1
+        total = sum(d2.speech_seconds.values()) or 1.0
+        smallest = min(d2.speech_seconds.values()) if d2.centroids else 0.0
+        # A short second voice is believed only while the setting is still mild (see SPLIT_SURE_UP_TO): at the
+        # strict end one person's own turns start to fall apart, a few seconds at a time.
+        long_enough = smallest >= config.SPLIT_MIN_SECONDS or (not ward and t <= config.SPLIT_SURE_UP_TO + 1e-9)
+        if len(d2.centroids) >= 2 and smallest / total >= config.SPLIT_MIN_SHARE and long_enough:
+            d = d2
+            info.update(split="one_to_two", used_threshold=round(t, 3))
+
+    # Two or more voices: one stricter step, kept only if it adds a voice and every voice still has a real share
+    # of the speech. Never changed a real benchmark recording; it separates very similar voices (e.g. two
+    # synthetic voices in the clinic demo).
+    if len(d.centroids) >= 2 and not ward:
+        d2 = _diarize_once(samples, config.CLUSTER_THRESHOLD + 0.05, wp, with_confidence)
+        info["runs"] += 1
+        total = sum(d2.speech_seconds.values()) or 1.0
+        if len(d2.centroids) > len(d.centroids) and min(d2.speech_seconds.values()) / total >= config.SPLIT_MIN_SHARE:
+            d = d2
+            info.update(split="extra_voice", used_threshold=round(config.CLUSTER_THRESHOLD + 0.05, 3))
+
+    if noisy and len(d.centroids) > 1:
+        # In a noisy room, "voices" with a sliver of the speech are almost always background talkers.
+        total = sum(d.speech_seconds.values()) or 1.0
+        drop = {c for c, sec in d.speech_seconds.items() if sec / total < config.NOISY_MIN_SHARE}
+        if drop and len(drop) < len(d.centroids):
+            info["dropped_background"] = len(drop)
+            d = Diarization([t for t in d.turns if t.cluster not in drop],
+                            {c: v for c, v in d.centroids.items() if c not in drop},
+                            {c: v for c, v in d.speech_seconds.items() if c not in drop},
+                            {c: v for c, v in d.best_clip.items() if c not in drop})
+    d.snr_db, d.noisy = round(snr, 1), noisy
+    d.info = info
+    if noisy:
+        info["overlap"] = "off_noisy"
+    elif len(d.centroids) < 2:
+        info["overlap"] = "one_voice"
+
+    if overlaps and not noisy and len(d.centroids) > 1:
+        from . import overlap
+        if overlap.available():
+            info["overlap"] = "on"
+            base = [(t.start, t.end, t.cluster) for t in d.turns]
+            for a, b, c in overlap.second_speakers(samples, base):
+                mid = (a + b) / 2
+                host = min(d.turns, key=lambda t: 0.0 if t.start <= mid < t.end else min(abs(t.start - mid),
+                                                                                         abs(t.end - mid)))
+                if host.cluster != c and host.start - 0.5 <= mid <= host.end + 0.5:
+                    host.overlaps.append((a, b, c))
+                    info["overlap_moments"] += 1
+    return d
+
+
+def _cluster_ward_cap(X: np.ndarray, cut: float, cap: float) -> np.ndarray:
+    """Ward-style grouping whose size term stops growing at `cap` windows per cluster.
+    Merge cost = sqrt(2*mi*mj/(mi+mj)) * |mean_i - mean_j| with m = min(size, cap): small clusters merge readily,
+    which pulls a person's noise-scattered windows together; big clusters are compared by the distance between
+    their mean voiceprints only, so two real people stay apart and the cut does not drift with recording length.
+    Stops when the cheapest merge costs >= cut. Used in noisy rooms (babble and hall: wrong names roughly
+    halved against average linkage on the held-out test set, 11 Dec 2026)."""
+    n = len(X)
+    labels = np.arange(n)
+    if n <= 1:
+        return labels
+    S = X.astype(np.float64).copy()
+    cnt = np.ones(n)
+    G = S @ S.T
+    sq = np.diag(G)
+    D = np.sqrt(np.maximum(sq[:, None] + sq[None, :] - 2 * G, 0.0))
+    np.fill_diagonal(D, np.inf)
+    active = np.ones(n, dtype=bool)
+    while True:
+        i, j = np.unravel_index(np.argmin(D), D.shape)
+        if not D[i, j] < cut:
+            break
+        S[i] += S[j]
+        cnt[i] += cnt[j]
+        active[j] = False
+        D[j, :] = np.inf
+        D[:, j] = np.inf
+        dist = np.linalg.norm(S / cnt[:, None] - S[i] / cnt[i], axis=1)
+        m = np.minimum(cnt, cap)
+        row = np.sqrt(2 * m[i] * m / (m[i] + m)) * dist
+        row[~active] = np.inf
+        row[i] = np.inf
+        D[i, :] = row
+        D[:, i] = row
+        labels[labels == j] = i
+    return np.unique(labels, return_inverse=True)[1]
+
+
+def _diarize_once(samples: np.ndarray, threshold: float, wp: WindowPrints, with_confidence: bool,
+                  ward: bool = False) -> Diarization:
     regions, wins, X = wp.regions, wp.wins, wp.X
     if not wins:
         return Diarization([], {}, {})
-    labels = _cluster(X, threshold)
+    labels = _cluster_ward_cap(X, threshold, config.NOISY_WARD_CAP) if ward else _cluster(X, threshold)
 
     # Clusters with too little speech never become a speaker of their own
     # (under MIN_SPEAKER_SECONDS, or under 3% of all speech). Then refine: every

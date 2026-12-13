@@ -59,181 +59,261 @@
   .cover { justify-content: center; }
   .cover .title { font-size: 96px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; margin: 0 0 14px; }
   .cover .tag { font-size: 36px; font-weight: 600; margin: 0 0 22px; letter-spacing: -0.01em; }
+  .yes { color: #15803d; font-weight: 600; }
+  .no { color: #5f5f69; }
+  .small { font-size: 15px; }
+  table.tight { font-size: 16.5px; } table.tight td { padding: 6px 12px 6px 0; }
+  table.tight td:first-child { width: 190px; }
+  .flow { display: flex; gap: 8px; align-items: stretch; }
+  .flow > div { flex: 1; border: 1px solid #e4e4e7; border-radius: 10px; padding: 9px 11px; font-size: 15px; line-height: 1.3; }
+  .flow > div b { display: block; font-size: 16px; margin-bottom: 2px; }
+  .flow > div.own { background: #18181b; color: #fafafa; border-color: #18181b; }
   .cover .pitch { font-size: 22px; max-width: 980px; margin: 0 0 34px; }
   .meta { display: grid; grid-template-columns: 170px 1fr; gap: 8px 16px; font-size: 19px; }
   .meta dt { color: #5f5f69; }
   .meta dd { margin: 0; }
+  .steps.one { grid-template-columns: 1fr; gap: 7px; }
+  .steps.one .step { padding: 7px 12px 7px 48px; font-size: 16px; line-height: 1.3; }
+  .steps.one .step::before { left: 12px; top: 9px; width: 24px; height: 24px; font-size: 14px; }
+  .shot { display: block; width: 100%; border: 1px solid #e4e4e7; border-radius: 10px; }
+  .cap { font-size: 13.5px; color: #5f5f69; line-height: 1.4; margin: 8px 0 0; }
+  .stats6 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .stats6 .card { padding: 10px 14px; }
+  .stats6 .stat b { font-size: 27px; }
+  .stats6 .stat span { font-size: 15.5px; line-height: 1.3; display: block; }
 </style>
 </head>
 <body>
 
 <!-- 1. Cover -->
 <section class="slide cover">
-  <p class="kicker">Scaler × Wispr Flow · Build for Bharat · Round 2</p>
+  <p class="kicker">Scaler × Wispr Flow · Build for Bharat · Finale, 13 Dec 2026</p>
   <div class="title">WhoSaid</div>
   <div class="tag">Know who said what, in any conversation.</div>
-  <p class="pitch">Put one phone on the table. WhoSaid separates every voice, puts a real name on each line,
-    and lets anyone ask out loud what was said, in Hindi, Telugu, English or a mix.</p>
+  <p class="pitch">Put one phone on the table. WhoSaid tells the voices apart, puts a real name on every line,
+    and lets anyone ask out loud what was said, in Hindi, Telugu, English or a mix. Nobody has to read or type.</p>
   <dl class="meta">
     <dt>Theme</dt><dd>Everyday access for all</dd>
-    <dt>Built by</dt><dd>Mokshagna Manduva · Andhra Pradesh</dd>
-    <dt>Live link</dt><dd class="link">{{LIVE_URL}}</dd>
-    <dt>Code</dt><dd class="link">https://github.com/MokshagnaManduva/wispr-WhoSaid</dd>
-    <dt>In this deck</dt><dd>The problem · Our users · What it does · What it depends on · Launch plan</dd>
+    <dt>Built by</dt><dd>Mokshagna Manduva · solo</dd>
+    <dt>Runs with</dt><dd class="link">docker compose up</dd>
+    <dt>In this deck</dt><dd>Problem and market · Edge and adoption · Technical depth · Risks</dd>
   </dl>
 </section>
 
 <!-- 2. Problem -->
 <section class="slide">
-  <p class="kicker">The problem</p>
+  <p class="kicker">1 · The problem</p>
   <h1>In India, important things are decided out loud, and nothing records who said what.</h1>
-  <div class="grid g3" style="margin-bottom:18px">
+  <div class="grid g3" style="margin-bottom:16px">
     <div class="card fill"><h2>At the clinic</h2><p style="margin:0">A family leaves unsure whether the doctor said two tablets a day or three.</p></div>
     <div class="card fill"><h2>On a work site</h2><p style="margin:0">A contractor and five workers agree a daily wage. A week later, everyone remembers a different rate.</p></div>
     <div class="card fill"><h2>In a society meeting</h2><p style="margin:0">The meeting ends with “someone” responsible for the repair. Nobody knows who.</p></div>
   </div>
   <ul>
     <li>When it matters later, there is only memory and argument: <span class="q">“Maine aisa kab bola?”</span> (When did I ever say that?)</li>
-    <li>These conversations happen in person, around one phone, with several people talking, switching between Hindi, Telugu and English mid-sentence.</li>
-    <li>Most transcription tools are built for English video calls, where each person has their own microphone. A room full of people speaking mixed languages is left out.</li>
+    <li>These conversations happen in person, around one phone, with several people switching between Hindi, Telugu and English mid-sentence. Meeting tools are built for calls where each person has their own microphone.</li>
     <li>It hurts most for people who don’t read or write comfortably. They can’t even take their own notes.</li>
   </ul>
+  <div class="grid g3" style="margin-top:14px">
+    <div class="card stat"><b>40%</b><span>of 380 outpatients in a Kolkata study understood how often to take their medicine</span></div>
+    <div class="card stat"><b>40–80%</b><span>of what a doctor says is forgotten straight away (Kessels, 2003)</span></div>
+    <div class="card stat"><b>58%</b><span>of regular salaried workers have no written contract (PLFS 2023-24)</span></div>
+  </div>
   <div class="foot"><span>WhoSaid</span><span>2</span></div>
 </section>
 
-<!-- 3. Users -->
+<!-- 3. Market -->
 <section class="slide">
-  <p class="kicker">Our users</p>
+  <p class="kicker">1 · Market opportunity</p>
   <h1>Anyone who decides things out loud. We start with three groups.</h1>
-  <table style="margin-bottom:16px">
-    <tr><th>Who</th><th>Where</th><th>How often, and why it matters</th></tr>
-    <tr><td>Families at doctor visits</td><td style="width:230px">Clinics and hospitals</td>
-        <td>Every visit. They must remember doses and pass them on to relatives who weren’t there.</td></tr>
-    <tr><td>Informal workers and the people who hire them</td><td>Work sites, shops, homes</td>
-        <td>Every day. Wages, rates and deadlines are agreed by voice. 31.89 crore unorganised workers are registered on e-Shram.</td></tr>
-    <tr><td>Students, teams, housing societies, committees</td><td>Classrooms, offices, society halls</td>
-        <td>Every week. Decisions and tasks live in one person’s memory, or in nobody’s.</td></tr>
+  <table style="margin-bottom:14px">
+    <tr><th>Who</th><th style="width:400px">How big</th><th>Why they need it</th></tr>
+    <tr><td>Families at doctor visits</td><td>About 4.3 billion doctor consultations a year (FY2021, Praxis estimate)</td>
+        <td>Doses and next steps must reach relatives who weren’t in the room.</td></tr>
+    <tr><td>Informal workers and the people who hire them</td><td>31.89 crore workers registered on e-Shram</td>
+        <td>Wages, rates and deadlines are agreed by voice, with nothing to point to later.</td></tr>
+    <tr><td>Groups that meet and decide</td><td>94.4 lakh self-help groups (10.13 crore members); about 2.6 lakh gram panchayats</td>
+        <td>Decisions and tasks live in one person’s memory, or in nobody’s.</td></tr>
   </table>
   <div class="grid g4">
-    <div class="card stat"><b>800M+</b><span>internet users in India</span></div>
-    <div class="card stat"><b>57%</b><span>of urban internet users prefer content in Indian languages</span></div>
-    <div class="card" style="grid-column: span 2"><b>Languages and literacy.</b> Hindi, Telugu and English first, often mixed in one sentence.
-      Many users don’t read or type comfortably, so every step works by voice, with large buttons as backup.</div>
+    <div class="card stat"><b>958M</b><span>active internet users in India (IAMAI–Kantar, 2025)</span></div>
+    <div class="card stat"><b>1 in 5</b><span>people aged 7+ cannot read (literacy 80.9%, PLFS 2023-24)</span></div>
+    <div class="card stat"><b>14%</b><span>of Wispr Flow installs came from India, its second-largest market (TechCrunch, May 2026)</span></div>
+    <div class="card dark"><b>What that says.</b> India already types by voice. What is missing is the record of a room full of people, in their languages, that someone who can’t read can still use.</div>
   </div>
-  <p style="margin-top:14px"><b>First users for the pilot:</b> a clinic, a college and a small construction site.</p>
-  <div class="foot"><span>WhoSaid</span><span>3</span></div>
+  <div class="foot"><span>Market size, a vendor estimate to treat with caution: India speech and voice recognition $366M (2025) to $954M (2030), MarketsandMarkets.</span><span>3</span></div>
 </section>
 
 <!-- 4. What it does -->
 <section class="slide">
-  <p class="kicker">What it does, as built today</p>
-  <h1>One phone, every voice named, every answer by voice.</h1>
-  <div class="steps">
-    <div class="step"><b>Record or upload</b>Say “WhoSaid, start” or tap the mic, with the phone on the table. Or upload a voice note or audio file.</div>
-    <div class="step"><b>Separate the voices</b>WhoSaid finds each different voice in the room: Speaker 1, Speaker 2, and so on.</div>
-    <div class="step"><b>Registered voices are named automatically</b>Anyone who read three sentences once (about 10 seconds) is recognised by name.</div>
-    <div class="step"><b>Name the rest by speaking</b>It plays a clip and asks “Who is this?” Say “This is Ramesh”, “Ye Ramesh hai” or “Idi Ramesh”. Every line is relabelled and the voice is remembered.</div>
-    <div class="step"><b>Results</b>A named transcript with a play button on every line, a summary per person, and decisions and tasks with their owners.</div>
-    <div class="step"><b>Ask out loud</b><span class="q">“When did Sharma-ji say the deadline is?”</span> WhoSaid answers aloud, highlights the lines and plays the original clip.</div>
-  </div>
-  <div class="card fill" style="margin-top:14px"><b>Try it with no keys:</b> 4 demos are bundled. A scripted clinic visit, plus 3 real Hindi and Telugu
-    conversations with 2 to 4 people from Indic DiarBench.</div>
-  <div class="foot"><span>WhoSaid</span><span>4</span></div>
-</section>
-
-<!-- 5. Depends on: technology -->
-<section class="slide">
-  <p class="kicker">What it depends on · Technology</p>
-  <h1>Our own pipeline does the core. Keys only add words and summaries.</h1>
-  <table>
-    <tr><th>Part</th><th>What we use</th><th style="width:150px">Key needed?</th><th style="width:200px">Cost</th></tr>
-    <tr><td>Telling voices apart</td><td>Our own pipeline: Silero VAD finds speech, 3D-Speaker ERes2NetV2 voiceprints (via sherpa-onnx) tell people apart. Runs on a normal CPU. Models are in the repo.</td><td>No</td><td>Free, open source</td></tr>
-    <tr><td>Words (speech-to-text)</td><td>Sarvam AI saaras: Indian languages, including code-mixed speech like Hinglish.</td><td>Sarvam, optional</td><td>₹45 per hour of audio (list price)</td></tr>
-    <tr><td>Summaries, answers, translation</td><td>Claude Haiku, or Sarvam’s LLM.</td><td>Either one, optional</td><td>Pay per use</td></tr>
-    <tr><td>Voice commands</td><td>The browser’s speech recognition (Chrome), with Sarvam as a fallback.</td><td>No</td><td>Free</td></tr>
-    <tr><td>Running it</td><td>One Docker container on one server: <span class="link" style="font-size:18px">docker compose up</span>. Live link on Hugging Face Spaces.</td><td>No</td><td>Free tier for the prototype</td></tr>
-  </table>
-  <div class="card dark" style="margin-top:16px"><b>Without any keys:</b> voice separation, registered voices, naming by voice and all 4 demos work.
-    A new recording shows who spoke when, but without the words. Questions fall back to keyword search.</div>
-  <div class="foot"><span>WhoSaid</span><span>5</span></div>
-</section>
-
-<!-- 6. Depends on: conditions + evidence -->
-<section class="slide">
-  <p class="kicker">What it depends on · Accuracy and conditions</p>
-  <h1>Tested on 20 real Hindi and Telugu recordings (41 minutes, 2 to 8 people).</h1>
-  <div class="grid" style="grid-template-columns: 1.15fr 1fr; gap: 20px">
+  <p class="kicker">The product, as built today</p>
+  <h1>One phone on the table. Every voice named. Answers you can hear.</h1>
+  <div class="grid" style="grid-template-columns: 1fr 560px; gap: 22px; align-items: start">
     <div>
-      <div class="grid g2" style="gap:12px">
-        <div class="card stat"><b>8.7%</b><span>of speech given to the wrong person</span></div>
-        <div class="card stat"><b>80%</b><span>of recordings: number of people counted within ±1</span></div>
-        <div class="card stat"><b>72%</b><span>of registered people named automatically (14% more suggested as “Name?”)</span></div>
-        <div class="card stat"><b>4.3%</b><span>wrong automatic names, before the one-name-per-voice rule</span></div>
+      <div class="steps one">
+        <div class="step"><b>Record</b>Say “WhoSaid, start” with the phone on the table, and “WhoSaid, stop” when done. Hands-free works on every screen.</div>
+        <div class="step"><b>Voices told apart without the internet</b>On our own computer, not in a cloud. Measured with 2 to 8 people.</div>
+        <div class="step"><b>Saved voices named automatically</b>Read three sentences once and say “I agree”.</div>
+        <div class="step"><b>Name the rest by speaking</b>It plays a clip and asks “Who is this?” Say “Ye Ramesh hai” or “Idi Ramesh”.</div>
+        <div class="step"><b>Who said what, who promised what</b>A play button on every line; promises with owner and date.</div>
+        <div class="step"><b>Ask out loud, hear the proof</b>The answer, the line, and the original clip. Shared as a WhatsApp voice note.</div>
       </div>
-      <p style="margin-top:12px">Overall error (DER) is 35%, mostly from overlapping speech: about 20% of the speech had two people
-        talking at once, and WhoSaid gives each moment to one person. Data: Indic DiarBench, human-labelled.</p>
+      <p class="small" style="margin:10px 0 0"><b>Why voice wins:</b> the conversation is already spoken, in mixed languages, by people who won’t stop to type and some who can’t. Prompts in 9 languages; buttons stay as a backup.</p>
     </div>
     <div>
-      <h2>It works best when</h2>
-      <ul style="margin-bottom:14px">
-        <li>One phone sits near the centre of the group.</li>
-        <li>Background noise is moderate.</li>
-        <li>People mostly take turns. Overlapping talk is the biggest gap; overlap detection is next.</li>
-        <li>Voice commands use Chrome’s speech recognition. Buttons always work.</li>
-        <li>A registered voice reads about 10 seconds of clean speech once.</li>
+      <img class="shot" src="img/conversation.png" alt="The WhoSaid conversation page for the clinic demo">
+      <p class="cap">The bundled clinic demo with no key and no internet. Dr Rao is named from a saved voice (0.96 match); Rahul and Kamala were named by the user.
+        <span class="q">“Doctor ne kitni tablets boli?”</span> is answered with the doctor’s line and a button to play it. The demo’s words and summary come with it; in a real recording they come from Sarvam or the models on our computer.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Screenshot of the app as built, 12 Dec 2026</span><span>4</span></div>
+</section>
+
+<!-- 5. Competitive edge -->
+<section class="slide">
+  <p class="kicker">2 · Competitive edge</p>
+  <h1>Others transcribe meetings. None is built for a room where some can’t read.</h1>
+  <table class="tight">
+    <tr><th>Product</th><th>In person, one device</th><th>Indian languages, mixed</th><th>Real names, remembered next time</th><th style="width:150px">Usable by voice, without reading</th></tr>
+    <tr><td>WhoSaid</td><td class="yes">Yes, a phone</td><td class="yes">Yes; Hindi, Telugu and English also with no internet</td><td class="yes">Yes: saved voices, or say “This is Ramesh”</td><td class="yes">Yes</td></tr>
+    <tr><td>Wispr Flow Notetaker</td><td>Yes, on Mac and Windows</td><td>21 languages; Telugu not listed</td><td>Names from the calendar, your dictionary and names said aloud. No voiceprints, by design</td><td class="no">No</td></tr>
+    <tr><td>Microsoft Teams Intelligent Speaker</td><td>Yes, in Teams Rooms</td><td>Hindi yes, Telugu no</td><td>Yes, enrolled voiceprints, with enterprise licences</td><td class="no">No</td></tr>
+    <tr><td>Otter</td><td>Yes</td><td>Hindi “coming soon”</td><td>Not confirmed in its own docs</td><td class="no">No</td></tr>
+    <tr><td>Fireflies</td><td>Yes, mobile app</td><td>Hindi, Telugu, Tamil and more; mixing in beta</td><td>Not confirmed</td><td class="no">No</td></tr>
+    <tr><td>Google Pixel Recorder</td><td>Yes</td><td>Hindi transcription; speaker labels in US English only</td><td class="no">No, renamed by hand each time</td><td class="no">No</td></tr>
+  </table>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card dark"><b>Our edge.</b> Everyone in the room is remembered, on an ordinary phone. Naming, asking and hearing the answer all work by speaking. Every answer comes with the original clip.</div>
+    <div class="card"><b>Said plainly.</b> Enrolled voiceprints are not new: Teams has them for Hindi rooms. Wispr chose not to store voiceprints at all. Our case is reach, price and consent, on the next pages.</div>
+  </div>
+  <div class="foot"><span>Read from each product’s own pages, 12 Dec 2026. “Not confirmed” means we could not verify it. WhoSaid’s no-internet path runs on the computer serving the app.</span><span>5</span></div>
+</section>
+
+<!-- 6. Adoption -->
+<section class="slide">
+  <p class="kicker">2 · Adoption potential</p>
+  <h1>It spreads through the people who weren’t in the room.</h1>
+  <div class="grid g3" style="margin-bottom:14px">
+    <div class="card"><h2>Every share is an invitation</h2><p style="margin:0">The summary goes out as a WhatsApp message or voice note to relatives, workers and members who missed the conversation. They see names on lines and hear the proof.</p></div>
+    <div class="card"><h2>It gets better with use</h2><p style="margin:0">Each saved voice is recognised in every later conversation. Promises collect per person, with dates that go into a calendar with one tap.</p></div>
+    <div class="card"><h2>Groups that already meet</h2><p style="margin:0">Self-help groups, clinics, housing societies and contractor groups have a fixed set of voices and a reason to keep a record. One organiser brings the whole group.</p></div>
+  </div>
+  <div class="grid g2" style="gap:16px">
+    <div class="card fill">
+      <h2>Proof that voice records get adopted in India</h2>
+      <ul>
+        <li>SabhaSaar (gram sabha minutes): 1,11,486 gram panchayats by Jan 2026 (PIB).</li>
+        <li>Adalat AI (courtrooms): about 6,000 courtrooms in 11 states (Semafor, Oct 2026).</li>
+        <li>Both serve one institution each. The everyday conversations around them are open, and that is where we start.</li>
       </ul>
-      <div class="card fill"><b>Trust rule: a wrong name is worse than an empty one.</b> Uncertain lines are faded with a “?”,
-        weak matches are asked as “Priya?” first, and the original audio is one tap away on every line.</div>
+    </div>
+    <div class="card">
+      <h2>Who pays, and what it costs to run <span class="muted" style="font-weight:400">(a plan, not tested yet)</span></h2>
+      <ul>
+        <li>Free for a family.</li>
+        <li>A monthly fee for the organiser who runs a group: a clinic, a contractor, a society, a self-help group federation.</li>
+        <li>Voices, names and the no-internet fallbacks cost nothing per use.</li>
+        <li>Sarvam’s words cost about ₹30 per recorded hour (list price, before GST).</li>
+      </ul>
     </div>
   </div>
   <div class="foot"><span>WhoSaid</span><span>6</span></div>
 </section>
 
-<!-- 7. Launch plan -->
+<!-- 7. Technical depth: pipeline + fallbacks -->
 <section class="slide">
-  <p class="kicker">Launch plan</p>
-  <h1>Prove it in a small pilot, make it private, then grow through partners.</h1>
-  <div class="grid g4" style="align-items: stretch; min-height: 400px">
-    <div class="card dark phase"><div class="when" style="color:#a1a1aa">Now · 30 Nov 2026</div><h2>Working prototype</h2>
-      <ul><li>Open source on GitHub.</li><li>Starts with one command, no keys needed.</li><li>Live link:<br><span class="link" style="font-size:15px">{{LIVE_URL}}</span></li></ul></div>
-    <div class="card phase"><div class="when">Phase 1 · Dec 2026 – Jan 2027</div><h2>4-week pilot</h2>
-      <ul><li>100 users at a clinic, a college and a small construction site.</li><li>Tune the name thresholds on their real recordings.</li><li>Measure the targets on the next page.</li></ul></div>
-    <div class="card phase"><div class="when">Phase 2 · Feb – Mar 2027</div><h2>Before public launch</h2>
-      <ul><li>Accounts, so each person’s recordings are private.</li><li>Spoken consent before a voice is saved; encrypted voiceprints.</li><li>Overlap detection.</li><li>Installable phone app (PWA) and WhatsApp sharing.</li></ul></div>
-    <div class="card phase"><div class="when">Phase 3 · From Apr 2027</div><h2>Grow through partners</h2>
-      <ul><li>Clinics, colleges, worker and contractor groups, housing societies.</li><li>More Indian languages for the spoken prompts.</li></ul></div>
+  <p class="kicker">3 · Technical depth</p>
+  <h1>Our own voice pipeline, and a fallback for every other step.</h1>
+  <div class="flow" style="margin-bottom:14px">
+    <div class="own"><b>1 Hear</b>Silero VAD finds speech; a room check rates the noise.</div>
+    <div class="own"><b>2 Voiceprints</b>ERes2NetV2 on 1.5 s windows, chosen from 6 models we benchmarked.</div>
+    <div class="own"><b>3 Group</b>Our clustering: one rule for quiet rooms, another for noisy ones.</div>
+    <div class="own"><b>4 Overlap</b>Marks where two people talk at once.</div>
+    <div class="own"><b>5 Names</b>Match against saved voices: 0.75 names, 0.65 asks “Priya?”.</div>
+    <div><b>6 Words</b>Sarvam, per turn.</div>
+    <div><b>7 Meaning</b>Summary, promises, answers.</div>
   </div>
-  <div class="card fill" style="margin-top:14px"><b>Cost basis:</b> about ₹45 per recorded hour for speech-to-text (Sarvam list price).
-    Telling voices apart runs on our own server, with no per-use fee.</div>
-  <div class="foot"><span>WhoSaid</span><span>7</span></div>
+  <table class="tight">
+    <tr><th>Step</th><th>First choice</th><th>If that fails</th><th>Last fallback, on this computer</th></tr>
+    <tr><td>Voices and names</td><td colspan="3">Always on this computer. No key, no internet, CPU only, several times faster than real time.</td></tr>
+    <tr><td>Words</td><td>Sarvam speech-to-text</td><td>Retries, then a rule for giving up</td><td>IndicConformer (Hindi, Telugu), Parakeet (English); unsure lines left empty</td></tr>
+    <tr><td>English</td><td>Claude</td><td>Sarvam translate</td><td>IndicTrans2, marked on the page, redone later</td></tr>
+    <tr><td>Summary, promises</td><td>Claude</td><td>Sarvam language model</td><td>Our rules: counts and people’s own words, never paraphrased</td></tr>
+    <tr><td>Answers</td><td>Claude</td><td>Sarvam language model</td><td>Keyword search that weighs rare words and named people</td></tr>
+    <tr><td>Voice commands</td><td>Our rules: 98.9% of 565 test sentences</td><td>Language model (4 s limit)</td><td>Heard by this computer’s models and the browser</td></tr>
+  </table>
+  <div class="card dark" style="margin-top:12px"><b>Tested against bad Wi-Fi.</b> A fake Sarvam plays 9 failures: no credit, a wrong key, a Wi-Fi sign-in page, rate limits, server errors,
+    refused clips, Wi-Fi with no traffic, no answer at all, dying mid-recording. Each time the conversation still comes out with words: 30 s of Hindi is ready in 4 to 15 s, about 51 s at worst. The page says what ran where.</div>
+  <div class="foot"><span>Dark boxes: built by us. Details: “How this was worked out” on every conversation, and docs/ARCHITECTURE.md.</span><span>7</span></div>
 </section>
 
-<!-- 8. Measures + risk -->
+<!-- 8. Technical depth: evidence -->
 <section class="slide">
-  <p class="kicker">How we’ll know it worked · Main risk</p>
-  <h1>Pilot targets, and what could go wrong.</h1>
-  <div class="grid g2" style="gap:20px">
-    <div class="card">
-      <h2>Pilot targets <span class="muted" style="font-weight:400">(goals we set, not results yet)</span></h2>
-      <ul>
-        <li><b>Names:</b> at least 90% of lines carry the correct name for registered voices, and 80% for voices named afterwards.</li>
-        <li><b>Effort:</b> all new speakers named in under 60 seconds.</li>
-        <li><b>Recall:</b> a day later, users answer at least 30% more questions about the conversation correctly than people without WhoSaid.</li>
-        <li><b>Habit:</b> at least 40% record a second conversation within two weeks.</li>
-        <li><b>Trust:</b> fewer “I never said that” disputes than the month before.</li>
-      </ul>
+  <p class="kicker">3 · Technical depth · Measured, not claimed</p>
+  <h1>Tuned on real Hindi and Telugu recordings, confirmed on recordings it never saw.</h1>
+  <div class="grid" style="grid-template-columns: 1.1fr 1fr; gap: 20px">
+    <div>
+      <div class="stats6">
+        <div class="card stat"><b>2.9%</b><span>of speech given the wrong name in a quiet room (test set)</span></div>
+        <div class="card stat"><b>7.8%</b><span>in a simulated hall with echo and a crowd; 35.0% before the noise work</span></div>
+        <div class="card stat"><b>85%</b><span>of saved voices named automatically in a quiet room, none wrongly (tuning set)</span></div>
+        <div class="card stat"><b>9 of 12</b><span>clips in six more Indian languages got the right number of voices</span></div>
+        <div class="card stat"><b>16% · 13%</b><span>characters wrong, Hindi · Telugu, written with no internet (quiet room)</span></div>
+        <div class="card stat"><b>13% · 23%</b><span>words wrong, Indian-accented English with no internet (read · lectures)</span></div>
+      </div>
+      <p class="small muted" style="margin-top:8px">Data: Indic DiarBench (Sarvam AI and AI4Bharat, human-labelled, CC BY 4.0): 20 recordings to tune, 10 others to confirm,
+        each with 5 noisy copies; English from Common Voice and NPTEL clips. Small samples: a point or two is noise.</p>
     </div>
-    <div class="card">
-      <h2><span class="dot"></span>Main risk: a wrong name</h2>
-      <p>A wrong name on a line could start an argument instead of settling one. Accuracy drops with noise, overlapping talk and similar voices.
-        So WhoSaid marks uncertain lines instead of guessing, and keeps the original audio on every line.</p>
-      <h2 style="margin-top:10px"><span class="dot"></span>Second risk: secret recording</h2>
-      <p style="margin:0">Today WhoSaid announces recording aloud and shows it on screen. Before a public launch we add spoken consent
-        before saving a voice, and private accounts.</p>
+    <div>
+      <h2>What the tests changed</h2>
+      <ul style="margin-bottom:10px; font-size:17px">
+        <li>The first grouping threshold split people up: 46% of speech went to the wrong person. Synthetic test voices had hidden it.</li>
+        <li>Noise removal made names worse (4 tools), and so did a simulated browser suppressor: hall errors 7.8% without, 24.5% with. Both are off.</li>
+        <li>One person alone was heard as two in 21 of 59 clips. A stricter second look: 6 of 59.</li>
+        <li>Against the real service, answers came back as “...” for 9 of 16 questions. New prompts: 20 of 20 answered or rightly “not found”.</li>
+        <li>A translation model that reads better was rejected: “no sweets” became “stop eating salt”.</li>
+      </ul>
+      <div class="card fill"><b>Rule behind every choice: a wrong name is worse than an empty one.</b> Weak matches are asked as “Priya?”, unsure lines are faded, and the original audio is one tap away.</div>
     </div>
   </div>
-  <div class="sources">Sources: IAMAI, Internet in India report (800M+ users, 57% Indic preference) · PIB, e-Shram registrations, Aug 2026 ·
-    Sarvam AI pricing, docs.sarvam.ai · Indic DiarBench by Sarvam AI and AI4Bharat, CC BY 4.0 · Full benchmark: docs/benchmark.md in the repo.</div>
+  <div class="foot"><span>Full tables: docs/benchmark.md and the decision log in docs/ARCHITECTURE.md</span><span>8</span></div>
+</section>
+
+<!-- 9. Risks -->
+<section class="slide">
+  <p class="kicker">4 · Risks and challenges</p>
+  <h1>What could go wrong, what we do today, and what is not built yet.</h1>
+  <table class="tight">
+    <tr><th>Risk</th><th>Today</th><th style="width:410px">Still open</th></tr>
+    <tr><td>A wrong name starts an argument</td><td>Uncertain matches are asked, not assumed. Every line plays its original audio and can be moved by voice.</td><td>Similar voices and short turns are the hardest cases.</td></tr>
+    <tr><td>Noisy rooms, people talking at once</td><td>A room check switches to a noisy-room rule. Saving a voice in the same room raised automatic naming there from 5% to 35%.</td><td>Even the best commercial system scores 16% error on Indic DiarBench. Halls stay hard.</td></tr>
+    <tr><td>A voiceprint is personal data</td><td>Saved only after the person says “I agree”. Only voiceprints (192 numbers each), never the audio. Deleting a person erases them everywhere.</td><td>Accounts and encryption at rest. India’s DPDP rules bring notice and consent duties from May 2027.</td></tr>
+    <tr><td>Recording people who don’t know</td><td>Recording is shown on screen the whole time, and announced aloud when spoken replies are on.</td><td>A spoken notice others can hear at the start, in their language.</td></tr>
+    <tr><td>Depending on Sarvam</td><td>Words (Hindi, Telugu, English), translation, summary and commands fall back to our own computer.</td><td>Rougher words (1 character in 6 wrong in Hindi), three languages, none in noisy rooms.</td></tr>
+    <tr><td>One laptop today</td><td>The phone records in its browser; the laptop does the work: voices and names for 4 minutes of audio in 10 to 15 s.</td><td>A shared server with accounts, or the models on the phone itself: not built.</td></tr>
+    <tr><td>A bigger player adds naming</td><td>Teams already has it for offices. Our ground is the phone on the table, mixed languages, people who don’t read.</td><td>Speed: we still have to show that people come back.</td></tr>
+  </table>
+  <div class="card fill" style="margin-top:10px; padding:10px 18px"><b>On voiceprints.</b> Wispr Flow’s Notetaker stores none, on purpose. We store one only after a spoken “I agree”, because for someone who can’t read, a remembered voice is the simplest way to a named record with nothing to set up.</div>
+  <div class="foot"><span>WhoSaid</span><span>9</span></div>
+</section>
+
+<!-- 10. Close -->
+<section class="slide">
+  <p class="kicker">In one page</p>
+  <h1>WhoSaid turns “Maine aisa kab bola?” into something you can check.</h1>
+  <div class="grid g4" style="margin-bottom:16px">
+    <div class="card dark"><h2>Problem and market</h2><p style="margin:0">Spoken decisions with no record. Clinics, work sites, groups. 1 in 5 can’t read.</p></div>
+    <div class="card dark"><h2>Edge and adoption</h2><p style="margin:0">Everyone’s voice remembered on one phone, used by speaking, shared on WhatsApp.</p></div>
+    <div class="card dark"><h2>Technical depth</h2><p style="margin:0">Our own voice pipeline, measured on real recordings. The core flow still works with no internet.</p></div>
+    <div class="card dark"><h2>Risks</h2><p style="margin:0">Wrong names, noise, consent. Each has a rule in the product and an honest gap.</p></div>
+  </div>
+  <div class="card" style="margin-bottom:14px"><b>Try it now:</b> register your voice in 10 seconds, record a short conversation, and ask it a question out loud. Then turn the Wi-Fi off and do it again.</div>
+  <div class="sources">Sources: IAMAI–Kantar Internet in India 2025 (958M users) · PLFS 2023-24 (literacy 80.9%; 58% of regular salaried workers without a written contract) ·
+    PIB e-Shram backgrounder, 25 Aug 2026 (31.89 crore) · PIB via YourStory, Nov 2026 (94.4 lakh self-help groups) · PIB, 2026 (about 2.6 lakh gram panchayats; counts vary by release) ·
+    Praxis Global Alliance via Statista (4.3 billion doctor consultations, FY2021, an estimate) · Indian Journal of Pharmacology 2025 (Kolkata outpatients) · Kessels, J R Soc Med 2003 ·
+    TechCrunch, 9 May 2026 (Wispr Flow in India) · wisprflow.ai/notetaker · Microsoft Learn, Teams Rooms voice recognition, Sep 2026 · Otter, Fireflies and Google help pages ·
+    PIB, 29 Jan 2026 (SabhaSaar) · Semafor, 26 Oct 2026 (Adalat AI) · Indic DiarBench paper, arXiv 2607.23808 (16.0% best commercial error) · DPDP Rules 2025 (PIB) ·
+    Sarvam AI pricing page, Dec 2026 (speech-to-text ₹0.49 a minute) · MarketsandMarkets India speech and voice recognition (vendor estimate) · Our own numbers: docs/benchmark.md and docs/ARCHITECTURE.md.</div>
   <div class="foot" style="display:none"></div>
 </section>
 

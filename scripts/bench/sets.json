@@ -1,0 +1,36 @@
+{
+ "dev": [
+  "hindi_015",
+  "hindi_023",
+  "hindi_094",
+  "hindi_093",
+  "hindi_073",
+  "hindi_066",
+  "hindi_067",
+  "hindi_042",
+  "hindi_048",
+  "hindi_043",
+  "telugu_009",
+  "telugu_086",
+  "telugu_021",
+  "telugu_085",
+  "telugu_063",
+  "telugu_065",
+  "telugu_068",
+  "telugu_036",
+  "telugu_034",
+  "telugu_037"
+ ],
+ "test": [
+  "hindi_092",
+  "hindi_089",
+  "hindi_072",
+  "hindi_064",
+  "hindi_049",
+  "telugu_079",
+  "telugu_087",
+  "telugu_064",
+  "telugu_067",
+  "telugu_041"
+ ]
+}

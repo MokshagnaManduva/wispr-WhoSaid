@@ -11,9 +11,21 @@ services:
       ANTHROPIC_MODEL: ${ANTHROPIC_MODEL:-claude-haiku-5-5}
       # Public-deployment guards (defaults are safe; see .env.example)
       MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-50}
+      MAX_VIDEO_MB: ${MAX_VIDEO_MB:-500}
       MAX_RECORDING_MINUTES: ${MAX_RECORDING_MINUTES:-30}
       RATE_LIMIT_SCALE: ${RATE_LIMIT_SCALE:-1}
       TRUST_PROXY_HEADERS: ${TRUST_PROXY_HEADERS:-0}
+      # Promises in the calendar: the time zone dates are worked out in, and the address events link back to
+      # Translation on this computer when no key is set or the services can't be reached ("off" disables it)
+      LOCAL_TRANSLATE: ${LOCAL_TRANSLATE:-on}
+      # Speech-to-text on this computer (Hindi, Telugu, English) when no Sarvam key is set or it can't be reached ("off" disables it)
+      LOCAL_STT: ${LOCAL_STT:-on}
+      LOCAL_STT_MIN_CONF: ${LOCAL_STT_MIN_CONF:--0.5}
+      LOCAL_STT_EN_MIN_CONF: ${LOCAL_STT_EN_MIN_CONF:--0.30}
+      LOCAL_STT_EN_MARGIN: ${LOCAL_STT_EN_MARGIN:-0.05}
+      LOCAL_STT_LANG_FLOOR: ${LOCAL_STT_LANG_FLOOR:--0.45}
+      TIMEZONE: ${TIMEZONE:-Asia/Kolkata}
+      PUBLIC_URL: ${PUBLIC_URL:-}
     volumes:
       - whosaid-data:/data
     restart: unless-stopped

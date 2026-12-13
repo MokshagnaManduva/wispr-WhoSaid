@@ -45,9 +45,10 @@ def provider() -> str | None:
     return None
 
 
-def _claude_json(system: str, user: str, schema: dict, effort: str) -> dict:
+def _claude_json(system: str, user: str, schema: dict, effort: str, timeout: float | None = None) -> dict:
     try:
-        resp = _claude().messages.create(
+        client = _claude().with_options(timeout=timeout, max_retries=0) if timeout else _claude()
+        resp = client.messages.create(
             model=config.ANTHROPIC_MODEL,
             max_tokens=16000,
             system=system,
@@ -67,15 +68,20 @@ def _claude_json(system: str, user: str, schema: dict, effort: str) -> dict:
     if resp.stop_reason == "max_tokens":
         raise ClaudeError("the reply was too long; try a shorter conversation")
     text = next((b.text for b in resp.content if b.type == "text"), "")
-    return json.loads(text)
+    try:
+        return json.loads(text)
+    except ValueError:   # a reply that is not JSON is a failure like any other: the caller goes on to its next choice
+        raise ClaudeError("Claude's reply was not valid JSON") from None
 
 
-def chat_json(system: str, user: str, schema: dict, effort: str = "low", sarvam_max_tokens: int = 2000) -> dict:
-    """A JSON reply from whichever LLM is configured."""
+def chat_json(system: str, user: str, schema: dict, effort: str = "low", sarvam_max_tokens: int = 2000,
+              timeout: float | None = None) -> dict:
+    """A JSON reply from whichever LLM is configured. `timeout`: seconds to wait for one reply (a service that
+    takes the connection and never answers must not hold the fallback back for two minutes)."""
     if config.claude_enabled():
-        return _claude_json(system, user, schema, effort)
+        return _claude_json(system, user, schema, effort, timeout)
     if config.sarvam_enabled():
-        return sarvam.chat_json(system, user, max_tokens=sarvam_max_tokens)
+        return sarvam.chat_json(system, user, max_tokens=sarvam_max_tokens, timeout=timeout or 120)
     raise sarvam.KeyNotSet(NO_KEY)
 
 
@@ -109,33 +115,8 @@ def translate_lines(lines: list[dict], target: str) -> dict[int, str]:
 
 # ---- voice commands -------------------------------------------------------
 
-INTENTS = ["start", "stop", "demo", "addPerson", "people", "settings", "home", "name", "unknown"]
-
-UNDERSTAND_SCHEMA = {
-    "type": "object",
-    "properties": {"intent": {"type": "string", "enum": INTENTS}, "name": {"type": "string"}},
-    "required": ["intent", "name"], "additionalProperties": False,
-}
-
-UNDERSTAND_SYSTEM = """You understand short voice commands spoken to WhoSaid, an app that records a conversation and labels every line with who said it. People speak Indian English, Hindi, Telugu, Tamil, Kannada and other Indian languages, often mixed, in any script. Speech recognition may have misheard a word or two.
-Pick the single intent that matches:
-- start: start recording a conversation
-- stop: stop the recording
-- demo: open the sample conversation
-- addPerson: register or save a new person's voice
-- people: open the list of saved voices
-- settings: open settings or change the app's language
-- home: go back to the home screen
-- name: the user is telling you a person's name ("This is Ramesh", "ye Ramesh hai", "idi Ramesh", "uska naam Priya hai")
-- unknown: anything else
-For "name", put the person's name in "name" in Latin letters with normal capitalisation, keeping titles like "Dr" (e.g. "Ramesh", "Dr Rao", "Lakshmi aunty" -> "Lakshmi"). Otherwise leave "name" empty."""
-
-
-def understand(text: str, expect: str = "command") -> dict:
-    hint = ("The app just asked \"Who is this?\" or \"What's their name?\", so a reply that is only a name "
-            "means intent \"name\".\n" if expect == "name" else "")
-    res = _claude_json(UNDERSTAND_SYSTEM, f"{hint}User said: {text}", UNDERSTAND_SCHEMA, effort="low")
-    if res.get("intent") not in INTENTS:
-        res["intent"] = "unknown"
-    res["name"] = (res.get("name") or "").strip()[:60]
-    return res
+def understand(body: dict) -> dict:
+    """What a spoken utterance means: rules first, then the model, with the screen and names as context.
+    The work is in nlu.py; kept here so callers of llm.understand still find it."""
+    from . import nlu
+    return nlu.understand(body)

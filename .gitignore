@@ -22,6 +22,11 @@ Screen Shot*.png
 Screen Recording*.mov
 screenshots/
 
+# ---- offline translation model: 847 MB, fetched by backend/get_translate_model.py ----
+backend/models/translate/
+# ---- offline speech-to-text models: 132-138 MB each, fetched by backend/get_stt_models.py ----
+backend/models/stt/
+
 # ---- build output ----
 node_modules/
 frontend/dist/
@@ -40,3 +45,14 @@ venv/
 .idea/
 *.swp
 *.log
+
+# ---- benchmark output and browser-test artefacts ----
+scripts/bench/results/
+.playwright-mcp/
+scripts/voice/node_modules/
+
+# ---- not part of the app: assistant worktrees, exported copies, screen recordings ----
+.claude/
+frontend/dist-static/
+saved/
+video/

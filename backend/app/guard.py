@@ -20,9 +20,13 @@ from . import config
 ALLOWED_EXTENSIONS = {
     ".webm", ".ogg", ".oga", ".opus", ".mp3", ".m4a", ".mp4", ".aac", ".wav", ".flac", ".3gp", ".amr",
     ".mov", ".mkv", ".caf",
+    ".m4v", ".avi", ".mpg", ".mpeg", ".wmv", ".flv", ".ts", ".3g2",      # more video containers (13 Dec)
 }
+# Files that are a video (their sound track is taken out; they may be as big as MAX_VIDEO_MB). .webm and .ogg
+# are usually sound only (a browser recording, a WhatsApp voice note), so they keep the audio limit.
+VIDEO_EXTENSIONS = {".mp4", ".mov", ".mkv", ".m4v", ".avi", ".mpg", ".mpeg", ".wmv", ".flv", ".ts", ".3gp", ".3g2"}
 # ffmpeg demuxers allowed to open an upload (no playlists, concat lists, image sequences or network).
-FFMPEG_FORMATS = "mov,mp4,m4a,3gp,matroska,webm,ogg,wav,mp3,flac,aac,amr,caf"
+FFMPEG_FORMATS = "mov,mp4,m4a,3gp,3g2,matroska,webm,ogg,wav,mp3,flac,aac,amr,caf,avi,mpeg,mpegts,asf,flv"
 
 
 def client_key(request: Request) -> str:
@@ -104,9 +108,9 @@ class GuardMiddleware(BaseHTTPMiddleware):
     async def dispatch(self, request: Request, call_next):
         if request.method == "POST" and request.url.path in UPLOAD_PATHS:
             length = request.headers.get("content-length")
-            if length and length.isdigit() and int(length) > config.MAX_UPLOAD_BYTES + 1_000_000:
+            if length and length.isdigit() and int(length) > max(config.MAX_UPLOAD_BYTES, config.MAX_VIDEO_BYTES) + 1_000_000:
                 return JSONResponse(status_code=413, content={
-                    "detail": f"That file is too big. The limit is {config.MAX_UPLOAD_MB} MB."})
+                    "detail": f"That file is too big. The limit is {config.MAX_UPLOAD_MB} MB for audio and {config.MAX_VIDEO_MB} MB for video."})
         response = await call_next(request)
         response.headers.setdefault("X-Content-Type-Options", "nosniff")
         response.headers.setdefault("Referrer-Policy", "no-referrer")

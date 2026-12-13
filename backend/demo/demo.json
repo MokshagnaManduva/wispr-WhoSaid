@@ -1,134 +1,300 @@
 {
-  "title": "Clinic visit (demo)",
-  "registered": [
-    {
-      "who": "B",
-      "name": "Dr Rao",
-      "audio": "enrol_dr_rao.wav"
-    }
-  ],
-  "lines": [
-    {
-      "who": "A",
-      "start": 0.6,
-      "end": 6.74,
-      "text": "Doctor sahab, mummy ki sugar kal se zyada aa rahi hai. Morning mein two hundred ten thi.",
-      "language": "hi-IN",
-      "translation": "Doctor, Mom's sugar has been high since yesterday. It was 210 this morning."
-    },
-    {
-      "who": "B",
-      "start": 7.34,
-      "end": 11.62,
-      "text": "मैं रिपोर्ट देख लेती हूँ। दवाई अभी दिन में कितनी बार ले रही हैं?",
-      "language": "hi-IN",
-      "translation": "Let me look at the report. How many times a day is she taking the medicine now?"
-    },
-    {
-      "who": "C",
-      "start": 12.22,
-      "end": 16.12,
-      "text": "Subah ek tablet leti hoon. Raat ko kabhi kabhi bhool jaati hoon.",
-      "language": "hi-IN",
-      "translation": "I take one tablet in the morning. Sometimes I forget at night."
-    },
-    {
-      "who": "B",
-      "start": 16.72,
-      "end": 22.48,
-      "text": "ठीक है। अब से दिन में दो टैबलेट, एक सुबह नाश्ते के बाद और एक रात को खाने के बाद।",
-      "language": "hi-IN",
-      "translation": "Okay. From now on, two tablets a day: one in the morning after breakfast and one at night after dinner."
-    },
-    {
-      "who": "A",
-      "start": 23.08,
-      "end": 27.0,
-      "text": "Okay, two tablets a day. Aur khaane mein kya change karna hai?",
-      "language": "hi-IN",
-      "translation": "Okay, two tablets a day. And what should change in her food?"
-    },
-    {
-      "who": "B",
-      "start": 27.6,
-      "end": 34.57,
-      "text": "मीठा बिल्कुल बंद, चावल कम, और रोज़ बीस मिनट चलना है। दो हफ्ते बाद फिर से शुगर टेस्ट करवाइए।",
-      "language": "hi-IN",
-      "translation": "No sweets at all, less rice, and a 20-minute walk every day. Get the sugar test done again after two weeks."
-    },
-    {
-      "who": "C",
-      "start": 35.17,
-      "end": 39.16,
-      "text": "Theek hai doctor, main roz walk karungi. Rahul, tum test book kar dena.",
-      "language": "hi-IN",
-      "translation": "Okay doctor, I will walk every day. Rahul, you book the test."
-    },
-    {
-      "who": "A",
-      "start": 39.76,
-      "end": 45.33,
-      "text": "Haan, main Saturday ka test book kar dunga, aur report aapko WhatsApp kar dunga.",
-      "language": "hi-IN",
-      "translation": "Yes, I will book the test for Saturday and WhatsApp you the report."
-    },
-    {
-      "who": "B",
-      "start": 45.93,
-      "end": 51.27,
-      "text": "बढ़िया। अगर चक्कर आए या शुगर तीन सौ से ऊपर जाए, तो तुरंत फ़ोन कीजिए।",
-      "language": "hi-IN",
-      "translation": "Great. If she feels dizzy or the sugar goes above 300, call immediately."
-    }
-  ],
-  "insights": {
-    "overview": "A follow-up clinic visit about [C]'s high blood sugar. [B] increased the dose and set a food and walking plan.",
-    "people": [
-      {
-        "speaker": "[A]",
-        "points": [
-          "Reported the sugar reading was 210 this morning",
-          "Asked what food changes are needed",
-          "Will book Saturday's test and WhatsApp the report"
-        ]
-      },
-      {
-        "speaker": "[B]",
-        "points": [
-          "Two tablets a day: after breakfast and after dinner",
-          "No sweets, less rice, a 20-minute walk every day",
-          "Repeat the sugar test in two weeks; call at once if dizzy or above 300"
-        ]
-      },
-      {
-        "speaker": "[C]",
-        "points": [
-          "Takes one tablet in the morning, sometimes forgets at night",
-          "Agreed to walk every day"
-        ]
-      }
-    ],
-    "decisions": [
-      "[B] increased the dose to two tablets a day, after breakfast and after dinner",
-      "No sweets, less rice and a 20-minute walk every day",
-      "Repeat the sugar test after two weeks"
-    ],
-    "tasks": [
-      {
-        "owner": "[A]",
-        "task": "Book the sugar test and WhatsApp the report to [B]",
-        "due": "Saturday"
-      },
-      {
-        "owner": "[C]",
-        "task": "Walk for 20 minutes",
-        "due": "Every day"
-      },
-      {
-        "owner": "[C]",
-        "task": "Take the second tablet after dinner",
-        "due": "Every night"
-      }
-    ]
+ "title": "Doctor visit",
+ "subtitle": "A doctor and a patient talk through a headache and its medicine, in English. Real voices; the patient is role-played. The doctor's voice is already registered.",
+ "language": "en-IN",
+ "people": 2,
+ "duration": 125.0,
+ "source": "PriMock57 by Babylon Health (Korfiatis et al., 2022), consultation day1_consultation13, 7:35 to 9:40, the doctor's and the patient's channels mixed into one. CC BY 4.0: https://github.com/babylonhealth/primock57",
+ "registered": [
+  {
+   "who": "A",
+   "name": "The doctor",
+   "audio": "enrol_doctor.wav"
   }
+ ],
+ "lines": [
+  {
+   "who": "A",
+   "start": 0.22,
+   "end": 4.26,
+   "text": "OK. Is it anything in particular you were hoping I could do for you today?",
+   "language": "en-IN"
+  },
+  {
+   "who": "B",
+   "start": 5.4,
+   "end": 14.17,
+   "text": "Yeah maybe just kinda, if you have any recommendations of … that I can take something stronger. Because apparently, Ibuprofen doesn't help me. Uh",
+   "language": "en-IN"
+  },
+  {
+   "who": "A",
+   "start": 13.07,
+   "end": 13.65,
+   "text": "OK.",
+   "language": "en-IN"
+  },
+  {
+   "who": "B",
+   "start": 14.17,
+   "end": 20.65,
+   "text": "Usually it gets resolved if I have headache in like, after like one or two days. But currently it, it didn't help me.",
+   "language": "en-IN"
+  },
+  {
+   "who": "A",
+   "start": 20.75,
+   "end": 22.6,
+   "text": "How many tablets did you take of Ibuprofen?",
+   "language": "en-IN"
+  },
+  {
+   "who": "B",
+   "start": 23.72,
+   "end": 27.05,
+   "text": "Uh, three a day.",
+   "language": "en-IN"
+  },
+  {
+   "who": "A",
+   "start": 27.5,
+   "end": 39.78,
+   "text": "Three a day, OK. All right. Um, so uh, Adriana, so um, really what I think is going on here. I … uh, unfortunately I do think this could be, a headache very similar to a migraine.",
+   "language": "en-IN"
+  },
+  {
+   "who": "A",
+   "start": 40.55,
+   "end": 49.64,
+   "text": "Um, the reason I say that is because the history is very suggestive of it, given your mum and your sister also migraines. I think it's something for us to think about.",
+   "language": "en-IN"
+  },
+  {
+   "who": "A",
+   "start": 49.64,
+   "end": 59.75,
+   "text": "Um, now I'm not saying it's gonna, keep happening, but, it may just be a one-off. But it's certainly worth treating it today stronger analgesia or painkillers.",
+   "language": "en-IN"
+  },
+  {
+   "who": "A",
+   "start": 60.63,
+   "end": 73.86,
+   "text": "Um, now moving forward, we have some options which we can discuss. Uh, you tried the Ibuprofen. Now, my only worry is, I'm not sure whether you're taking, the correct dose. You can take up to two tablets, three times a day.",
+   "language": "en-IN"
+  },
+  {
+   "who": "B",
+   "start": 74.62,
+   "end": 75.86,
+   "text": "Ohh right.",
+   "language": "en-IN"
+  },
+  {
+   "who": "A",
+   "start": 74.86,
+   "end": 85.25,
+   "text": "So, so … there's definitely room for, improvement there. Or, I can prescribe you something stronger, like Naproxen, which is another anti-inflammatory, which can be helpful.",
+   "language": "en-IN"
+  },
+  {
+   "who": "B",
+   "start": 85.87,
+   "end": 86.87,
+   "text": "Mm-hmm.",
+   "language": "en-IN"
+  },
+  {
+   "who": "A",
+   "start": 86.0,
+   "end": 93.35,
+   "text": "Um, we can also add in other, painkillers like, Paracetamol, or Codeine. Which might be helpful as well.",
+   "language": "en-IN"
+  },
+  {
+   "who": "B",
+   "start": 94.17,
+   "end": 101.3,
+   "text": "Mm, yeah. I think … is what my mom takes for when she has um, um migraines.",
+   "language": "en-IN"
+  },
+  {
+   "who": "A",
+   "start": 100.71,
+   "end": 117.47,
+   "text": "OK. And I think it's … certainly worth looking into that, so I can give you a … prescription for that today. Um, with regards to um, the next few days. It may be worth keeping a headache diary so we can try and work out what's, you know, if there's any triggers which could be causing your headaches to become worse.",
+   "language": "en-IN"
+  },
+  {
+   "who": "B",
+   "start": 117.84,
+   "end": 119.26,
+   "text": "Mm-hmm.",
+   "language": "en-IN"
+  },
+  {
+   "who": "A",
+   "start": 118.03,
+   "end": 124.8,
+   "text": "And, and, you know I'd like you to come back and see me, in about uh, a week's time, week to two weeks' time.",
+   "language": "en-IN"
+  }
+ ],
+ "insights": {
+  "overview": "[B] came in about a headache that ibuprofen has not helped. [A] thinks it is very like a migraine, given the family history, and offers a stronger painkiller, a headache diary and a visit in a week or two.",
+  "people": [
+   {
+    "speaker": "[A]",
+    "points": [
+     "Thinks the headache is very similar to a migraine: her mum and her sister have them too",
+     "Ibuprofen can be taken up to two tablets, three times a day; she may not be on the right dose",
+     "Can prescribe something stronger, like Naproxen, and add Paracetamol or Codeine",
+     "A headache diary for the next few days, to look for triggers; come back in one to two weeks"
+    ]
+   },
+   {
+    "speaker": "[B]",
+    "points": [
+     "Asked for something stronger, because Ibuprofen has not helped this time",
+     "Headaches usually go after one or two days; this one has not",
+     "Has been taking three Ibuprofen tablets a day"
+    ]
+   }
+  ],
+  "decisions": [
+   "[A] will write a prescription for a stronger painkiller today",
+   "[B] keeps a headache diary for the next few days, to look for triggers",
+   "[B] comes back to see [A] in one to two weeks"
+  ],
+  "tasks": [
+   {
+    "owner": "[A]",
+    "task": "Write the prescription for a stronger painkiller",
+    "due": "Today",
+    "to": "[B]",
+    "due_offset_days": 0,
+    "line_at": 104.0
+   },
+   {
+    "owner": "[B]",
+    "task": "Keep a headache diary to look for triggers",
+    "due": "The next few days",
+    "line_at": 110.0
+   },
+   {
+    "owner": "[B]",
+    "task": "Come back to see [A]",
+    "due": "In one to two weeks",
+    "to": "[A]",
+    "line_at": 121.0
+   }
+  ]
+ },
+ "report": {
+  "clinical": true,
+  "visit": "[B] saw [A] about a headache that ibuprofen has not helped.",
+  "people": [
+   {
+    "speaker": "[A]",
+    "role": "doctor"
+   },
+   {
+    "speaker": "[B]",
+    "role": "patient"
+   }
+  ],
+  "reason": [
+   {
+    "text": "[B] wants something stronger, because Ibuprofen does not help.",
+    "line_at": 9.0,
+    "quote": "that I can take something stronger. Because apparently, Ibuprofen doesn't help me"
+   },
+   {
+    "text": "Her headaches usually go after one or two days; this one has not.",
+    "line_at": 17.0,
+    "quote": "Usually it gets resolved if I have headache in like, after like one or two days"
+   },
+   {
+    "text": "She has been taking three Ibuprofen tablets a day.",
+    "line_at": 25.0,
+    "quote": "three a day"
+   }
+  ],
+  "doctor_said": [
+   {
+    "text": "[A] thinks this is a headache very similar to a migraine.",
+    "line_at": 39.3,
+    "quote": "very similar to a migraine"
+   },
+   {
+    "text": "The history points to it: her mum and her sister also have migraines.",
+    "line_at": 45.0,
+    "quote": "the history is very suggestive of it, given your mum and your sister also migraines"
+   },
+   {
+    "text": "It may be a one-off, but it is worth treating today with stronger painkillers.",
+    "line_at": 55.0,
+    "quote": "it may just be a one-off. But it's certainly worth treating it today stronger analgesia or painkillers"
+   },
+   {
+    "text": "She may not be on the right dose of the tablets she tried: up to two tablets, three times a day, can be taken.",
+    "line_at": 71.0,
+    "quote": "You can take up to two tablets, three times a day"
+   }
+  ],
+  "medicines": [
+   {
+    "name": "Ibuprofen",
+    "dose": "",
+    "when": "",
+    "how_long": "",
+    "line_at": 64.0,
+    "quote": "you tried the Ibuprofen"
+   },
+   {
+    "name": "Naproxen",
+    "dose": "",
+    "when": "",
+    "how_long": "",
+    "line_at": 80.0,
+    "quote": "I can prescribe you something stronger, like Naproxen, which is another anti-inflammatory"
+   },
+   {
+    "name": "Paracetamol or Codeine",
+    "dose": "",
+    "when": "",
+    "how_long": "",
+    "line_at": 91.0,
+    "quote": "painkillers like, Paracetamol, or Codeine. Which might be helpful as well"
+   }
+  ],
+  "tests": [],
+  "advice": [
+   {
+    "text": "Keep a headache diary over the next few days, to work out whether anything triggers the headaches.",
+    "line_at": 114.0,
+    "quote": "keeping a headache diary so we can try and work out what's"
+   }
+  ],
+  "follow_up": [
+   {
+    "text": "[A] will give a prescription today.",
+    "line_at": 104.0,
+    "quote": "so I can give you a … prescription for that today"
+   },
+   {
+    "text": "Come back to see [A] in one to two weeks.",
+    "line_at": 121.0,
+    "quote": "I'd like you to come back and see me, in about uh, a week's time, week to two weeks' time"
+   }
+  ],
+  "warning_signs": [],
+  "unclear": [
+   {
+    "text": "Which medicine the prescription is for was not said in this part of the visit.",
+    "line_at": 104.0,
+    "quote": "so I can give you a … prescription for that today"
+   }
+  ]
+ }
 }

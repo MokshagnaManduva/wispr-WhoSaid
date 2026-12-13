@@ -6,3 +6,7 @@ anthropic==2.7.0
 numpy==2.2.1
 soundfile==0.13.0
 sherpa-onnx==2.0.3
+onnxruntime==1.32.0
+ctranslate2==4.9.2
+sentencepiece==0.2.3
+onnx-asr==0.13.0

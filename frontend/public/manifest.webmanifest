@@ -1,0 +1,22 @@
+{
+  "name": "WhoSaid",
+  "short_name": "WhoSaid",
+  "description": "Know who said what in any conversation, in any mix of Indian languages.",
+  "id": "/",
+  "start_url": "/home",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0b0c0e",
+  "theme_color": "#0b0c0e",
+  "categories": ["productivity", "utilities"],
+  "icons": [
+    { "src": "/icons/icon-192.png?v=2", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png?v=2", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/maskable-512.png?v=2", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Record a conversation", "short_name": "Record", "url": "/record", "icons": [{ "src": "/icons/shortcut-96.png?v=2", "sizes": "96x96" }] },
+    { "name": "Search everything said", "short_name": "Search", "url": "/search", "icons": [{ "src": "/icons/shortcut-96.png?v=2", "sizes": "96x96" }] },
+    { "name": "Promises", "short_name": "Promises", "url": "/tasks", "icons": [{ "src": "/icons/shortcut-96.png?v=2", "sizes": "96x96" }] }
+  ]
+}

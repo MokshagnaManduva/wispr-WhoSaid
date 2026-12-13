@@ -1,0 +1,13 @@
+# Main benchmark venv (Python 3.12), separate from the app. Other systems use their own venvs (see README.md).
+numpy
+scipy
+soundfile
+pyarrow
+psutil
+sherpa-onnx==2.0.3
+onnxruntime==1.32.0
+pyroomacoustics
+pyrnnoise
+fastapi
+httpx
+anthropic
